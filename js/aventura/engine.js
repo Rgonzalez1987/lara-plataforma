@@ -473,62 +473,93 @@ A.burstAt = function (elem, xpText) {
 A.toast = (t, m) => { if (window.app) window.app.notify(t, m); };
 
 /* =========================================================
-   MASCOTA ANIMADA "LUMI" (SVG EXPRESIVO ESTILO DUOLINGO)
+   MASCOTA ANIMADA PERRITO SALCHICHA GORDITO (SVG EXPRESIVO)
    ========================================================= */
 function lumiSvg(mood, size) {
   const sz = size || 74;
   const isHappy = mood === 'happy' || mood === 'fire';
   const isSad = mood === 'sad';
   const isFire = mood === 'fire';
-  const bodyCol = isFire ? '#f59e0b' : (isSad ? '#6366f1' : '#8b5cf6');
-  const bellyCol = isFire ? '#fef3c7' : '#ede9fe';
+  const coatCol = isFire ? '#b45309' : (isSad ? '#6b2c1a' : '#853816');
+  const darkCol = '#451a03';
+  const tanCol = isFire ? '#fde68a' : '#f59e0b';
+  const glowCol = isFire ? '#f59e0b' : (isSad ? '#6366f1' : '#fb923c');
   return `
   <svg class="adv-lumi-svg mood-${mood || 'idle'}" viewBox="0 0 120 120" width="${sz}" height="${sz}" aria-hidden="true">
     <defs>
-      <radialGradient id="lumiGlow" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stop-color="${bodyCol}" stop-opacity="0.45"/>
-        <stop offset="100%" stop-color="${bodyCol}" stop-opacity="0"/>
+      <radialGradient id="lumiGlow" cx="50%" cy="55%" r="50%">
+        <stop offset="0%" stop-color="${glowCol}" stop-opacity="0.45"/>
+        <stop offset="100%" stop-color="${glowCol}" stop-opacity="0"/>
       </radialGradient>
     </defs>
     <circle cx="60" cy="64" r="54" fill="url(#lumiGlow)"/>
-    ${isFire ? `<path class="lumi-flame" d="M60 6 C72 22, 88 26, 82 44 C78 54, 42 54, 38 44 C32 26, 48 22, 60 6 Z" fill="#fbbf24" opacity="0.85"/>` : ''}
-    <ellipse cx="60" cy="108" rx="28" ry="6" fill="rgba(0,0,0,0.35)"/>
+    ${isFire ? `<path class="lumi-flame" d="M76 4 C86 16, 98 20, 93 34 C90 42, 62 42, 59 34 C54 20, 66 16, 76 4 Z" fill="#fbbf24" opacity="0.85"/>` : ''}
+    <ellipse cx="58" cy="105" rx="38" ry="6.5" fill="rgba(0,0,0,0.35)"/>
     <g class="lumi-body">
-      <path d="M32 34 L22 18 L44 28 Z" fill="${bodyCol}"/>
-      <path d="M88 34 L98 18 L76 28 Z" fill="${bodyCol}"/>
-      <rect x="24" y="24" width="72" height="74" rx="34" fill="${bodyCol}"/>
-      <ellipse cx="60" cy="72" rx="23" ry="20" fill="${bellyCol}"/>
-      <path d="M50 66 Q60 72 70 66" stroke="${bodyCol}" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.45"/>
-      <path d="M53 75 Q60 80 67 75" stroke="${bodyCol}" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.45"/>
-      <path class="lumi-wing-l" d="M24 52 C12 56, 12 78, 26 82 Z" fill="#6d28d9"/>
-      <path class="lumi-wing-r" d="M96 52 C108 56, 108 78, 94 82 Z" fill="#6d28d9"/>
-      <circle cx="44" cy="48" r="13" fill="#ffffff"/>
-      <circle cx="76" cy="48" r="13" fill="#ffffff"/>
+      <!-- Colita alegre -->
+      <path class="lumi-tail" d="M22 68 Q6 52 13 40" stroke="${coatCol}" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <!-- Patitas traseras -->
+      <ellipse cx="29" cy="94" rx="6.5" ry="5" fill="${darkCol}"/>
+      <ellipse cx="30" cy="96" rx="5.5" ry="3.5" fill="${tanCol}"/>
+      <!-- Cuerpo salchicha gordito -->
+      <rect x="18" y="56" width="64" height="36" rx="18" fill="${coatCol}"/>
+      <!-- Barriguita redonda -->
+      <ellipse cx="48" cy="84" rx="22" ry="9.5" fill="${tanCol}" opacity="0.92"/>
+      <!-- Patitas delanteras -->
+      <ellipse cx="64" cy="94" rx="6.5" ry="5" fill="${coatCol}"/>
+      <ellipse cx="65" cy="96" rx="5.5" ry="3.5" fill="${tanCol}"/>
+      <ellipse cx="77" cy="94" rx="6.5" ry="5" fill="${coatCol}"/>
+      <ellipse cx="78" cy="96" rx="5.5" ry="3.5" fill="${tanCol}"/>
+      <!-- Collar con chapita -->
+      <path d="M58 60 Q72 68 82 62" stroke="#ec4899" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+      <circle cx="71" cy="69" r="4" fill="#fbbf24" stroke="#92400e" stroke-width="1"/>
+      <!-- Oreja trasera -->
+      <path class="lumi-wing-l" d="M62 34 C50 40, 48 64, 58 68 C65 70, 69 56, 67 40 Z" fill="${darkCol}"/>
+      <!-- Cabeza gordita -->
+      <circle cx="78" cy="45" r="22" fill="${coatCol}"/>
+      <!-- Hocico salchicha -->
+      <ellipse cx="94" cy="51" rx="13.5" ry="10" fill="${tanCol}"/>
+      <ellipse cx="93" cy="54" rx="11" ry="7" fill="${tanCol}"/>
+      <!-- Manchas de cejas -->
+      <ellipse cx="72" cy="34" rx="4.5" ry="2.6" fill="${tanCol}" transform="rotate(-12 72 34)"/>
+      <ellipse cx="89" cy="34" rx="4" ry="2.4" fill="${tanCol}" transform="rotate(10 89 34)"/>
+      <!-- Ojos expresivos -->
       ${isHappy ? `
-        <path d="M36 49 Q44 39 52 49" stroke="#1e1b4b" stroke-width="4" fill="none" stroke-linecap="round"/>
-        <path d="M68 49 Q76 39 84 49" stroke="#1e1b4b" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M68 43 Q73 36 78 43" stroke="#1c1917" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+        <path d="M84 43 Q89 36 94 43" stroke="#1c1917" stroke-width="3.2" fill="none" stroke-linecap="round"/>
       ` : isSad ? `
-        <circle cx="44" cy="50" r="6.5" fill="#1e1b4b"/>
-        <circle cx="76" cy="50" r="6.5" fill="#1e1b4b"/>
-        <circle cx="42" cy="48" r="2.2" fill="#ffffff"/>
-        <circle cx="74" cy="48" r="2.2" fill="#ffffff"/>
-        <path d="M33 36 L52 41" stroke="#1e1b4b" stroke-width="3" stroke-linecap="round"/>
-        <path d="M87 36 L68 41" stroke="#1e1b4b" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="73" cy="43" r="4.2" fill="#1c1917"/>
+        <circle cx="88" cy="43" r="4.2" fill="#1c1917"/>
+        <circle cx="71.8" cy="41.5" r="1.5" fill="#ffffff"/>
+        <circle cx="86.8" cy="41.5" r="1.5" fill="#ffffff"/>
+        <path d="M66 36 L77 39" stroke="#1c1917" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M94 36 L83 39" stroke="#1c1917" stroke-width="2.4" stroke-linecap="round"/>
       ` : `
         <g class="lumi-pupils">
-          <circle cx="45" cy="48" r="6.8" fill="#1e1b4b"/>
-          <circle cx="75" cy="48" r="6.8" fill="#1e1b4b"/>
-          <circle cx="42.5" cy="45.5" r="2.5" fill="#ffffff"/>
-          <circle cx="72.5" cy="45.5" r="2.5" fill="#ffffff"/>
+          <circle cx="73" cy="43" r="4.5" fill="#1c1917"/>
+          <circle cx="88" cy="43" r="4.5" fill="#1c1917"/>
+          <circle cx="71.5" cy="41.2" r="1.7" fill="#ffffff"/>
+          <circle cx="86.5" cy="41.2" r="1.7" fill="#ffffff"/>
         </g>
       `}
-      <ellipse cx="31" cy="58" rx="5.5" ry="3" fill="#f472b6" opacity="${isHappy ? 0.85 : 0.45}"/>
-      <ellipse cx="89" cy="58" rx="5.5" ry="3" fill="#f472b6" opacity="${isHappy ? 0.85 : 0.45}"/>
-      <polygon points="55,53 65,53 60,61" fill="#fbbf24"/>
-      <ellipse cx="47" cy="99" rx="7" ry="4" fill="#fbbf24"/>
-      <ellipse cx="73" cy="99" rx="7" ry="4" fill="#fbbf24"/>
+      <!-- Naricita brillante -->
+      <ellipse cx="104" cy="48" rx="4.8" ry="3.6" fill="#1c1917"/>
+      <circle cx="102.5" cy="46.8" r="1.3" fill="#ffffff" opacity="0.8"/>
+      <!-- Boca y lengüita -->
+      ${isHappy ? `
+        <path d="M90 55 Q95 60 100 55" stroke="#451a03" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M93 57 Q96 65 99 57 Z" fill="#fb7185"/>
+      ` : isSad ? `
+        <path d="M90 58 Q95 54 100 58" stroke="#451a03" stroke-width="2" fill="none" stroke-linecap="round"/>
+      ` : `
+        <path d="M91 55 Q95 58 99 55" stroke="#451a03" stroke-width="2" fill="none" stroke-linecap="round"/>
+      `}
+      <!-- Mofletes -->
+      <ellipse cx="69" cy="50" rx="4" ry="2.4" fill="#f472b6" opacity="${isHappy ? 0.75 : 0.4}"/>
+      <!-- Oreja delantera caída -->
+      <path class="lumi-wing-r" d="M65 36 C54 44, 52 68, 63 72 C71 74, 74 56, 71 40 Z" fill="${darkCol}"/>
     </g>
-    ${isHappy ? `<text x="14" y="26" font-size="16" class="lumi-star">✨</text><text x="94" y="24" font-size="15" class="lumi-star">⭐</text>` : ''}
+    ${isHappy ? `<text x="14" y="26" font-size="16" class="lumi-star">✨</text><text x="98" y="24" font-size="15" class="lumi-star">⭐</text>` : ''}
   </svg>`;
 }
 A.lumiSvg = lumiSvg;
@@ -611,15 +642,18 @@ function ensureCss() {
 .adv-lumi-svg .lumi-body{animation:lumiFloat 2.4s ease-in-out infinite;transform-origin:60px 64px}
 .adv-lumi-svg.mood-happy .lumi-body,.adv-lumi-svg.mood-fire .lumi-body{animation:lumiJump .55s cubic-bezier(.34,1.56,.64,1) 2}
 .adv-lumi-svg.mood-sad .lumi-body{animation:lumiTilt .5s ease}
-.adv-lumi-svg .lumi-pupils{animation:lumiBlink 4.2s infinite;transform-origin:60px 48px}
-.adv-lumi-svg .lumi-wing-l{animation:lumiWingL 1.8s ease-in-out infinite;transform-origin:26px 60px}
-.adv-lumi-svg .lumi-wing-r{animation:lumiWingR 1.8s ease-in-out infinite;transform-origin:94px 60px}
+.adv-lumi-svg .lumi-pupils{animation:lumiBlink 4.2s infinite;transform-origin:80px 43px}
+.adv-lumi-svg .lumi-wing-l{animation:lumiWingL 2s ease-in-out infinite;transform-origin:62px 36px}
+.adv-lumi-svg .lumi-wing-r{animation:lumiWingR 2s ease-in-out infinite;transform-origin:66px 38px}
+.adv-lumi-svg .lumi-tail{animation:lumiTail 0.6s ease-in-out infinite;transform-origin:22px 68px}
+.adv-lumi-svg.mood-happy .lumi-tail,.adv-lumi-svg.mood-fire .lumi-tail{animation:lumiTail 0.28s ease-in-out infinite;transform-origin:22px 68px}
 @keyframes lumiFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 @keyframes lumiJump{0%,100%{transform:translateY(0) scale(1)}45%{transform:translateY(-14px) scale(1.07,.95)}}
 @keyframes lumiTilt{0%{transform:rotate(0)}35%{transform:rotate(-8deg)}75%{transform:rotate(6deg)}100%{transform:rotate(0)}}
 @keyframes lumiBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
-@keyframes lumiWingL{0%,100%{transform:rotate(0)}50%{transform:rotate(10deg)}}
-@keyframes lumiWingR{0%,100%{transform:rotate(0)}50%{transform:rotate(-10deg)}}
+@keyframes lumiWingL{0%,100%{transform:rotate(0)}50%{transform:rotate(6deg)}}
+@keyframes lumiWingR{0%,100%{transform:rotate(0)}50%{transform:rotate(-6deg)}}
+@keyframes lumiTail{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(14deg)}}
 
 .adv-body{flex:1;overflow-y:auto;padding:.8rem 1.2rem 1.2rem;max-width:760px;width:100%;margin:0 auto;-webkit-overflow-scrolling:touch}
 .adv-stage-enter{animation:advStageIn .36s cubic-bezier(.22,1,.36,1)}
