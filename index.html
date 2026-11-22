@@ -2702,18 +2702,17 @@
             },
 
             async adminUpdateStudentPassword(studentId, studentUsername) {
-                const newPass = prompt(`Introduce la nueva contraseña para '${studentUsername}' (se guardará cifrada):`);
+                const newPass = prompt(`Introduce la nueva contraseña para '${studentUsername}' (mínimo 8 caracteres):`);
                 if(newPass === null) return;
                 const trimmed = newPass.trim();
-                if(trimmed.length < 3) {
-                    this.notify("❌ Error", "La contraseña debe tener al menos 3 caracteres.");
+                if(trimmed.length < 8) {
+                    this.notify("❌ Error", "La contraseña debe tener al menos 8 caracteres.");
                     return;
                 }
                 try {
-                    const hashed = await this.hashPassword(studentUsername, trimmed);
-                    const { error } = await sb.from('profiles').update({ password: hashed }).eq('id', studentId);
-                    if(error) throw error;
-                    this.notify("✅ Contraseña Reseteada", `Nueva contraseña de ${studentUsername} guardada de forma cifrada.`);
+                    if (!window.LaraSec) throw new Error("Servicio de seguridad no disponible.");
+                    await window.LaraSec.adminUpdateUserPassword(studentId, trimmed);
+                    this.notify("✅ Contraseña Reseteada", `Nueva contraseña de ${studentUsername} guardada.`);
                     await this.loadAdminStudents();
                 } catch(e) {
                     this.notify("❌ Error", "No se pudo actualizar la contraseña: " + e.message);
@@ -2783,23 +2782,20 @@
                 const msgEl = document.getElementById('super-admin-pass-change-msg');
                 if(!newPassInput) return;
                 const newPass = newPassInput.value.trim();
-                if(newPass.length < 4) {
+                if(newPass.length < 8) {
                     if(msgEl) {
-                        msgEl.textContent = "❌ La contraseña debe tener al menos 4 caracteres.";
+                        msgEl.textContent = "❌ La contraseña debe tener al menos 8 caracteres.";
                         msgEl.style.color = "var(--error)";
                     }
                     return;
                 }
                 if(!this.cloudUser) return;
                 try {
-                    const hashed = await this.hashPassword(this.cloudUser.username, newPass);
-                    const { error } = await sb.from('profiles').update({ password: hashed }).eq('id', this.cloudUser.id);
+                    const { error } = await sb.auth.updateUser({ password: newPass });
                     if(error) throw error;
-                    this.cloudUser.password = hashed;
-                    localStorage.setItem('lara_cloud_session', JSON.stringify(this.cloudUser));
                     newPassInput.value = '';
                     if(msgEl) {
-                        msgEl.textContent = "✅ ¡Contraseña de Administrador actualizada y cifrada con éxito!";
+                        msgEl.textContent = "✅ ¡Contraseña de Administrador actualizada con éxito!";
                         msgEl.style.color = "var(--success)";
                     }
                     this.notify("🔐 Seguridad", "Contraseña de Admin actualizada.");

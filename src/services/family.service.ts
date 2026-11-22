@@ -75,3 +75,10 @@ export async function adminCreateUser(
 export async function adminDeleteUser(userId: string): Promise<{ ok: boolean; id: string }> {
   return invokeEdgeFunction('admin-delete-user', { userId });
 }
+
+export async function adminUpdateUserPassword(
+  userId: string,
+  password: string,
+): Promise<{ ok: boolean; id: string }> {
+  return invokeEdgeFunction('admin-update-password', { userId, password });
+}

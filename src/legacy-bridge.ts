@@ -1,7 +1,13 @@
 import { escapeHtml, sanitizePedagogicalHtml } from './core/sanitize';
 import { getSupabaseClient } from './core/supabase';
 import { getCurrentProfile, loginWithUsername, logout } from './services/auth.service';
-import { adminCreateUser, adminDeleteUser, getFamilyMembers, setRecommendedMissions } from './services/family.service';
+import {
+  adminCreateUser,
+  adminDeleteUser,
+  adminUpdateUserPassword,
+  getFamilyMembers,
+  setRecommendedMissions,
+} from './services/family.service';
 import {
   awardXpFromSession,
   buyStreakShield,
@@ -27,6 +33,7 @@ const LaraSec = {
   submitChallengeScore,
   adminCreateUser,
   adminDeleteUser,
+  adminUpdateUserPassword,
   getFamilyMembers,
   setRecommendedMissions,
 };
