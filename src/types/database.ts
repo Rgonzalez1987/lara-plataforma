@@ -76,3 +76,11 @@ export interface Challenge {
   created_at: string;
   completed_at: string | null;
 }
+
+export interface UserUsageSummary {
+  user_id: string;
+  total_seconds: number;
+  today_seconds: number;
+  last_7d_seconds: number;
+  last_usage_at: string | null;
+}

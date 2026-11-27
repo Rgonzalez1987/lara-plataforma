@@ -46,8 +46,7 @@ export async function saveStudentProgress(
   const sb = requireSupabase();
   const { error } = await sb
     .from('student_progress')
-    .update(patch)
-    .eq('user_id', userId);
+    .upsert({ user_id: userId, ...patch }, { onConflict: 'user_id' });
 
   if (error) {
     throw new Error(error.message);

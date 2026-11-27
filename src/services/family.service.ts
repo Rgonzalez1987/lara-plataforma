@@ -82,3 +82,49 @@ export async function adminUpdateUserPassword(
 ): Promise<{ ok: boolean; id: string }> {
   return invokeEdgeFunction('admin-update-password', { userId, password });
 }
+
+export async function adminSetStudentXp(
+  studentId: string,
+  newXp: number,
+): Promise<{ new_xp: number; new_level: number }> {
+  const sb = requireSupabase();
+  const { data, error } = await sb.rpc('admin_set_student_xp', {
+    p_student_id: studentId,
+    p_new_xp: Math.max(0, Math.round(newXp)),
+  });
+
+  if (error) {
+    throw new Error(error.message);
+  }
+
+  const row = Array.isArray(data)
+    ? (data[0] as { new_xp: number; new_level: number } | undefined)
+    : (data as { new_xp: number; new_level: number } | null);
+  if (!row) {
+    throw new Error('Respuesta inválida al modificar XP');
+  }
+  return row;
+}
+
+export async function adminAdjustStreakShields(
+  studentId: string,
+  delta: number,
+): Promise<{ new_shields: number }> {
+  const sb = requireSupabase();
+  const { data, error } = await sb.rpc('admin_adjust_streak_shields', {
+    p_student_id: studentId,
+    p_delta: Math.round(delta),
+  });
+
+  if (error) {
+    throw new Error(error.message);
+  }
+
+  const row = Array.isArray(data)
+    ? (data[0] as { new_shields: number } | undefined)
+    : (data as { new_shields: number } | null);
+  if (!row) {
+    throw new Error('Respuesta inválida al ajustar protectores');
+  }
+  return row;
+}

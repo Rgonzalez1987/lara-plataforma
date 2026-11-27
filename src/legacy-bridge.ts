@@ -2,8 +2,10 @@ import { escapeHtml, sanitizePedagogicalHtml } from './core/sanitize';
 import { getSupabaseClient } from './core/supabase';
 import { getCurrentProfile, loginWithUsername, logout } from './services/auth.service';
 import {
+  adminAdjustStreakShields,
   adminCreateUser,
   adminDeleteUser,
+  adminSetStudentXp,
   adminUpdateUserPassword,
   getFamilyMembers,
   setRecommendedMissions,
@@ -16,6 +18,7 @@ import {
   syncDailyStreak,
 } from './services/progress.service';
 import { createChallenge, getLeaderboard, submitChallengeScore } from './services/social.service';
+import { adminGetUsageSummary, recordAppUsage } from './services/usage.service';
 
 const sb = getSupabaseClient();
 
@@ -34,8 +37,12 @@ const LaraSec = {
   adminCreateUser,
   adminDeleteUser,
   adminUpdateUserPassword,
+  adminSetStudentXp,
+  adminAdjustStreakShields,
   getFamilyMembers,
   setRecommendedMissions,
+  recordAppUsage,
+  adminGetUsageSummary,
 };
 
 declare global {

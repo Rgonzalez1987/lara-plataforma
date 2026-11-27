@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lara Platform · Redirigiendo</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #070b14;
+      color: #f8fafc;
+      font-family: system-ui, -apple-system, sans-serif;
+      text-align: center;
+      padding: 1.5rem;
+    }
+    .card {
+      max-width: 420px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 24px;
+      padding: 2rem;
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.75rem 1.4rem;
+      border-radius: 14px;
+      background: #8b5cf6;
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+    }
+  </style>
+  <script>
+    (function () {
+      try {
+        var path = window.location.pathname || '/';
+        if (path.indexOf('/assets/') !== -1) {
+          var cleanRoot = path.replace(/\/assets\/.*$/, '/');
+          window.location.replace(cleanRoot + window.location.search + window.location.hash);
+          return;
+        }
+        var match = path.match(/^\/([^/]+)\/.+/);
+        if (match && !sessionStorage.getItem('lara_404_tried')) {
+          sessionStorage.setItem('lara_404_tried', '1');
+          window.location.replace('/' + match[1] + '/');
+          return;
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <div class="card">
+    <div style="font-size:2.5rem;">⚡</div>
+    <h1 style="margin:0.5rem 0;">Lara Platform</h1>
+    <p style="opacity:0.75;">Abriendo la pantalla principal...</p>
+    <a class="btn" id="home-link" href="./">Ir a Lara Platform</a>
+  </div>
+  <script>
+    (function () {
+      var a = document.getElementById('home-link');
+      if (!a) return;
+      var path = window.location.pathname || '/';
+      if (path.indexOf('/assets/') !== -1) {
+        a.href = path.replace(/\/assets\/.*$/, '/');
+      } else {
+        var m = path.match(/^\/([^/]+)\//);
+        a.href = m ? '/' + m[1] + '/' : '/';
+      }
+    })();
+  </script>
+</body>
+</html>
