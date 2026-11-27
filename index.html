@@ -98,17 +98,28 @@
         .memory-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 1rem;
-            max-width: 520px;
-            margin: 1.5rem auto;
+            gap: 0.85rem;
+            max-width: 560px;
+            margin: 1.2rem auto;
             perspective: 1000px;
+        }
+        .memory-grid.cols-5 {
+            grid-template-columns: repeat(5, 1fr);
+            max-width: 680px;
+        }
+        @media (max-width: 600px) {
+            .memory-grid,
+            .memory-grid.cols-5 {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 0.55rem;
+            }
         }
         .memory-card {
             width: 100%;
             aspect-ratio: 1;
             position: relative;
             transform-style: preserve-3d;
-            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
             cursor: pointer;
         }
         .memory-card.flipped {
@@ -122,11 +133,19 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 2.2rem;
-            border-radius: 20px;
+            font-size: 2.1rem;
+            border-radius: 18px;
             border: 2px solid var(--glass-border);
             transition: 0.3s;
             padding: 0 !important;
+        }
+        .memory-card.is-text .card-back {
+            font-size: clamp(0.72rem, 2.1vw, 0.98rem);
+            font-weight: 800;
+            line-height: 1.22;
+            padding: 0.45rem !important;
+            text-align: center;
+            word-break: break-word;
         }
         .memory-card .card-front {
             background: var(--glass-strong);
@@ -139,19 +158,85 @@
             transform: scale(1.03);
         }
         .memory-card .card-back {
-            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(6, 182, 212, 0.1));
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(6, 182, 212, 0.12));
             transform: rotateY(180deg);
             color: var(--success);
             box-shadow: 0 10px 20px rgba(0,0,0,0.3);
         }
+        .memory-card.is-text.side-a .card-back {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.22), rgba(139, 92, 246, 0.08));
+            border-color: rgba(167, 139, 250, 0.65);
+            color: #ede9fe;
+        }
+        .memory-card.is-text.side-b .card-back {
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.22), rgba(6, 182, 212, 0.08));
+            border-color: rgba(56, 189, 248, 0.65);
+            color: #cffafe;
+        }
         .memory-card.matched .card-back {
-            border-color: var(--success);
-            background: rgba(16, 185, 129, 0.15);
+            border-color: var(--success) !important;
+            background: rgba(16, 185, 129, 0.2) !important;
+            color: #a7f3d0 !important;
             animation: pulseSuccess 0.5s ease;
         }
         @keyframes pulseSuccess {
             0%, 100% { transform: rotateY(180deg) scale(1); }
             50% { transform: rotateY(180deg) scale(1.08); }
+        }
+        .mem-mode-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+        .mem-mode-card {
+            background: rgba(255,255,255,0.04);
+            border: 2px solid var(--glass-border);
+            border-radius: 18px;
+            padding: 0.9rem 0.85rem;
+            text-align: left;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .mem-mode-card:hover {
+            background: rgba(255,255,255,0.08);
+            transform: translateY(-2px);
+        }
+        .mem-mode-card.active {
+            border-color: var(--xp-color);
+            background: rgba(251, 191, 36, 0.14);
+            box-shadow: 0 8px 20px rgba(251, 191, 36, 0.18);
+        }
+        .lang-meta-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+            margin-bottom: 0.75rem;
+            padding: 0.55rem 0.9rem;
+            border-radius: 14px;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            font-size: 0.82rem;
+        }
+        .lang-select {
+            background: rgba(7, 11, 20, 0.85);
+            color: var(--text-light);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            padding: 0.3rem 0.6rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            outline: none;
+            cursor: pointer;
+        }
+        .lang-rule-tip {
+            min-height: 1.4rem;
+            margin-top: 0.8rem;
+            font-size: 0.9rem;
+            color: #fde68a;
+            opacity: 0.92;
         }
 
         /* Estilos Duolingo Social & Auth */
@@ -981,17 +1066,17 @@
                 <div class="glass-card" style="text-align:center; cursor:pointer;" onclick="app.showArcadeConfig('ortografia')">
                     <div style="font-size:4rem; margin-bottom:1rem;">✍️</div>
                     <h2 style="color:var(--accent);">Ortografía</h2>
-                    <p style="opacity:0.6; font-size:0.9rem;">Supera retos de ortografía y reglas del lenguaje.</p>
+                    <p style="opacity:0.6; font-size:0.9rem;">Más de 210 retos adaptativos de tildes, B/V, G/J, H y homófonos.</p>
                 </div>
                 <div class="glass-card" style="text-align:center; cursor:pointer;" onclick="app.showArcadeConfig('memoria')">
                     <div style="font-size:4rem; margin-bottom:1rem;">🧠</div>
                     <h2 style="color:var(--xp-color);">Memoria</h2>
-                    <p style="opacity:0.6; font-size:0.9rem;">Encuentra parejas de ciencia y espacio en el menor tiempo.</p>
+                    <p style="opacity:0.6; font-size:0.9rem;">Visual y Parejas Inteligentes: cálculo, inglés, capitales, sinónimos y ciencia.</p>
                 </div>
                 <div class="glass-card" style="text-align:center; cursor:pointer;" onclick="app.showArcadeConfig('vocabulario')">
                     <div style="font-size:4rem; margin-bottom:1rem;">🗣️</div>
                     <h2 style="color:var(--success);">Vocabulario</h2>
-                    <p style="opacity:0.6; font-size:0.9rem;">Mejora tu vocabulario con sinónimos y antónimos.</p>
+                    <p style="opacity:0.6; font-size:0.9rem;">Más de 210 retos de sinónimos, antónimos, prefijos, definiciones y expresiones.</p>
                 </div>
                 <div class="glass-card" style="text-align:center; cursor:pointer;" onclick="app.showArcadeConfig('problemas')">
                     <div style="font-size:4rem; margin-bottom:1rem;">💡</div>
@@ -1028,6 +1113,27 @@
                 <div style="display:flex; gap:1rem;">
                     <button class="btn" style="flex:1; justify-content:center;" onclick="app.startMathGame()">🚀 Iniciar Partida</button>
                     <button class="btn" style="flex:1; justify-content:center; background:var(--glass-strong);" onclick="app.switchScreen('arcade')">Atrás</button>
+                </div>
+            </div>
+
+            <!-- Configuración rápida de Memoria -->
+            <div id="arcade-config-memoria" class="glass-card" style="display:none; max-width:720px; margin: 0 auto; text-align:center;">
+                <h2 style="margin-bottom:0.4rem; color:var(--xp-color);">🧠 Configura tu Memoria</h2>
+                <p style="opacity:0.65; font-size:0.88rem; margin-bottom:1.3rem;">Elige qué quieres emparejar hoy y el tamaño del tablero</p>
+
+                <div id="mem-mode-grid" class="mem-mode-grid"></div>
+
+                <p style="text-align:left; font-size:0.8rem; opacity:0.6; margin-bottom:0.5rem;">Tamaño del tablero:</p>
+                <div style="display:flex; gap:0.5rem; background:rgba(0,0,0,0.3); padding:0.4rem; border-radius:16px; margin-bottom:1.6rem;">
+                    <div class="segment" data-mem-pairs="6" onclick="app.setMemCfg('pairs', 6)">🟢 Fácil (6 parejas)</div>
+                    <div class="segment active" data-mem-pairs="8" onclick="app.setMemCfg('pairs', 8)">🟡 Normal (8 parejas)</div>
+                    <div class="segment" data-mem-pairs="10" onclick="app.setMemCfg('pairs', 10)">🔴 Experto (10 parejas)</div>
+                </div>
+
+                <div style="display:flex; gap:0.8rem; flex-wrap:wrap;">
+                    <button class="btn" style="flex:1.4; justify-content:center;" onclick="app.startMemoriaGame()">🚀 Jugar</button>
+                    <button class="btn" style="flex:1; justify-content:center; background:linear-gradient(135deg, #06b6d4, #8b5cf6);" onclick="app.startRandomMemoria()">🎲 Sorpresa</button>
+                    <button class="btn" style="flex:0.8; justify-content:center; background:var(--glass-strong);" onclick="app.switchScreen('arcade')">Atrás</button>
                 </div>
             </div>
 
@@ -1070,20 +1176,43 @@
 
                 <!-- ORTOGRAFÍA ZONE -->
                 <div id="arcade-ortografia-zone" style="display:none; text-align:center;">
+                    <div class="lang-meta-bar">
+                        <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+                            <span id="ortografia-cat-badge" style="font-weight:800; color:var(--accent);">✍️ Ortografía</span>
+                            <span id="ortografia-lvl-badge" style="background:rgba(139,92,246,0.22); border:1px solid rgba(139,92,246,0.45); color:#ddd6fe; padding:0.15rem 0.55rem; border-radius:999px; font-weight:700;">Nivel 1 · Base</span>
+                        </div>
+                        <select id="ortografia-cat-filter" class="lang-select" onchange="app.setOrtografiaFilter(this.value)">
+                            <option value="all">🔀 Todos los bloques</option>
+                        </select>
+                    </div>
                     <div id="ortografia-question" class="text-question">Cargando...</div>
                     <div id="ortografia-options" class="choice-grid"></div>
+                    <div id="ortografia-rule-tip" class="lang-rule-tip"></div>
                 </div>
 
                 <!-- MEMORIA ZONE -->
                 <div id="arcade-memoria-zone" style="display:none; text-align:center;">
-                    <p id="memoria-stats" style="font-size: 1.1rem; opacity: 0.9; margin-bottom: 1.5rem;">Parejas: <span id="mem-pairs" style="color:var(--success); font-weight:700;">0 / 6</span> | Intentos: <span id="mem-attempts" style="color:var(--accent); font-weight:700;">0</span></p>
+                    <div style="display:flex; justify-content:center; align-items:center; gap:1rem; flex-wrap:wrap; margin-bottom:1rem;">
+                        <span id="mem-mode-badge" style="background:rgba(251,191,36,0.14); border:1px solid rgba(251,191,36,0.35); color:#fde68a; padding:0.25rem 0.75rem; border-radius:999px; font-size:0.82rem; font-weight:800;">🎨 Clásico</span>
+                        <p id="memoria-stats" style="font-size: 1.05rem; opacity: 0.9; margin: 0;">Parejas: <span id="mem-pairs" style="color:var(--success); font-weight:700;">0 / 8</span> | Intentos: <span id="mem-attempts" style="color:var(--accent); font-weight:700;">0</span></p>
+                    </div>
                     <div id="memoria-grid" class="memory-grid"></div>
                 </div>
 
                 <!-- VOCABULARIO ZONE -->
                 <div id="arcade-vocabulario-zone" style="display:none; text-align:center;">
+                    <div class="lang-meta-bar">
+                        <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+                            <span id="vocabulario-cat-badge" style="font-weight:800; color:var(--success);">🗣️ Vocabulario</span>
+                            <span id="vocabulario-lvl-badge" style="background:rgba(16,185,129,0.18); border:1px solid rgba(16,185,129,0.45); color:#a7f3d0; padding:0.15rem 0.55rem; border-radius:999px; font-weight:700;">Nivel 1 · Base</span>
+                        </div>
+                        <select id="vocabulario-cat-filter" class="lang-select" onchange="app.setVocabularioFilter(this.value)">
+                            <option value="all">🔀 Todos los retos</option>
+                        </select>
+                    </div>
                     <div id="vocabulario-question" class="text-question">Cargando...</div>
                     <div id="vocabulario-options" class="choice-grid"></div>
+                    <div id="vocabulario-rule-tip" class="lang-rule-tip"></div>
                 </div>
 
                 <!-- EXPLORA ZONE -->
@@ -1531,6 +1660,9 @@
     </main>
 
     <script src="js/problemas_db.js"></script>
+    <script src="js/ortografia_db.js"></script>
+    <script src="js/vocabulario_db.js"></script>
+    <script src="js/memoria_db.js"></script>
     <script src="js/aventura/meta.js"></script>
     <script src="js/aventura/engine.js"></script>
     <script src="js/aventura/content.js"></script>
@@ -1668,265 +1800,9 @@
         const phrases = ["¡Eres una genia, Lara!", "¡Hoy tu cerebro va a brillar!", "¡Aprender es tu superpoder!", "¡Increíble trabajo el de ayer!", "¡Hoy es un gran día para mejorar!"];
         const badges = [ {id:'bolt', icon:'zap', name:'Relámpago'}, {id:'fire', icon:'flame', name:'Racha'}, {id:'book', icon:'book', name:'Lectora'}, {id:'target', icon:'target', name:'Maestra'} ];
 
-        // --- BASES DE DATOS DE LENGUAJE ---
-        const ORTOGRAFIA_DB = [
-            {
-                q: "Lara ________ un examen de matemáticas ayer.",
-                o: ["tuvo", "tubo"],
-                a: "tuvo",
-                desc: "Tuvo es del verbo tener. Tubo es una pieza hueca y cilíndrica."
-            },
-            {
-                q: "Por favor, ve a ________ si ha venido el correo.",
-                o: ["a ver", "haber"],
-                a: "a ver",
-                desc: "'A ver' se usa para mirar o comprobar. 'Haber' es el verbo de existencia."
-            },
-            {
-                q: "En el parque ________ muchos árboles con flores.",
-                o: ["hay", "ahí", "ay"],
-                a: "hay",
-                desc: "'Hay' viene del verbo haber (existencia). 'Ahí' indica lugar. 'Ay' es una exclamación."
-            },
-            {
-                q: "¡________! Me he dado un golpe en el dedo.",
-                o: ["Ay", "Ahí", "Hay"],
-                a: "Ay",
-                desc: "'Ay' es la exclamación de dolor o sorpresa."
-            },
-            {
-                q: "Mi pelota de baloncesto está ________, al lado de la silla.",
-                o: ["ahí", "hay", "ay"],
-                a: "ahí",
-                desc: "'Ahí' es el adverbio que indica ese lugar."
-            },
-            {
-                q: "El agua está ________ en una gran cacerola.",
-                o: ["hirviendo", "irviendo"],
-                a: "hirviendo",
-                desc: "El verbo hervir se escribe con H."
-            },
-            {
-                q: "Se escribe con b antes de l y r, como en la palabra ________.",
-                o: ["blanco", "vlanco"],
-                a: "blanco",
-                desc: "Siempre se escribe B antes de L y R."
-            },
-            {
-                q: "Las palabras esdrújulas ________ llevan tilde.",
-                o: ["siempre", "nunca"],
-                a: "siempre",
-                desc: "Todas las palabras esdrújulas se acentúan siempre."
-            },
-            {
-                q: "La palabra 'música' lleva tilde porque es ________.",
-                o: ["esdrújula", "llana", "aguda"],
-                a: "música", // wait, the options are "esdrújula", "llana", "aguda", let's make the answer "esdrújula"
-                a: "esdrújula",
-                desc: "Mú-si-ca tiene el acento en la antepenúltima sílaba, por eso es esdrújula."
-            },
-            {
-                q: "La palabra 'balón' lleva tilde porque es aguda y termina en ________.",
-                o: ["N", "vocal", "S"],
-                a: "N",
-                desc: "Las palabras agudas llevan tilde cuando terminan en N, S o vocal."
-            },
-            {
-                q: "La palabra 'árbol' lleva tilde porque es llana y no termina en N, S ni ________.",
-                o: ["vocal", "consonante"],
-                a: "vocal",
-                desc: "Las palabras llanas llevan tilde cuando no terminan en N, S o vocal."
-            },
-            {
-                q: "Mi madre me ha comprado un ________ de dibujo.",
-                o: ["álbum", "album"],
-                a: "álbum",
-                desc: "'Álbum' es una palabra llana terminada en M (diferente de N o S), por lo que lleva tilde."
-            },
-            {
-                q: "Me encanta comer ________ con chocolate por la mañana.",
-                o: ["nueces", "nuezes"],
-                a: "nueces",
-                desc: "El plural de las palabras terminadas en Z se escribe con C (nuez -> nueces)."
-            },
-            {
-                q: "Lara sacó punta a todos sus ________.",
-                o: ["lápices", "lápizes"],
-                a: "lápices",
-                desc: "El plural de lápiz es lápices, con C y tilde por ser esdrújula."
-            },
-            {
-                q: "La ensalada lleva aceite y ________.",
-                o: ["vinagre", "binagre"],
-                a: "vinagre",
-                desc: "Vinagre se escribe con V."
-            },
-            {
-                q: "El animal volador más rápido es el ________.",
-                o: ["halcón", "alcón"],
-                a: "halcón",
-                desc: "Halcón se escribe con H inicial y tilde en la o por ser aguda terminada en N."
-            },
-            {
-                q: "Mañana ________ que terminar los deberes temprano.",
-                o: ["habrá", "abrá"],
-                a: "habrá",
-                desc: "Viene del verbo haber, por lo que lleva H e inicia con tilde en la á."
-            },
-            {
-                q: "No ________ tirar papeles al suelo del colegio.",
-                o: ["debemos", "devemos"],
-                a: "debemos",
-                desc: "El verbo deber se escribe con B."
-            },
-            {
-                q: "Ayer me ________ una manzana muy sabrosa.",
-                o: ["comí", "comi"],
-                a: "comí",
-                desc: "Comí lleva tilde en la i por ser aguda terminada en vocal (pasado del verbo comer)."
-            },
-            {
-                q: "Los agricultores cultivan ________ de patatas.",
-                o: ["campos", "canpos"],
-                a: "campos",
-                desc: "Antes de P y B siempre se escribe M, nunca N."
-            },
-            {
-                q: "Lara vio un ________ en el zoológico de Madrid.",
-                o: ["avestruz", "abestruz"],
-                a: "avestruz",
-                desc: "Avestruz se escribe con V y termina con Z."
-            },
-            {
-                q: "El tren hace un ________ muy largo hacia París.",
-                o: ["viaje", "viage"],
-                a: "viaje",
-                desc: "Las palabras que terminan en -aje se escriben con J."
-            }
-        ];
-
-        const VOCABULARIO_DB = [
-            {
-                q: "¿Cuál es el sinónimo de 'rápido'?",
-                o: ["Veloz", "Lento", "Pesado", "Tranquilo"],
-                a: "Veloz",
-                desc: "Sinónimo significa palabra con significado igual o parecido."
-            },
-            {
-                q: "¿Cuál es el antónimo de 'valiente'?",
-                o: ["Cobarde", "Fuerte", "Atrevido", "Feliz"],
-                a: "Cobarde",
-                desc: "Antónimo significa palabra con significado opuesto."
-            },
-            {
-                q: "¿Cuál es el sinónimo de 'comenzar'?",
-                o: ["Empezar", "Terminar", "Parar", "Acabar"],
-                a: "Empezar",
-                desc: "Comenzar y empezar significan dar inicio a algo."
-            },
-            {
-                q: "¿Cuál es el antónimo de 'oscuro'?",
-                o: ["Claro", "Negro", "Sombrío", "Gris"],
-                a: "Claro",
-                desc: "Claro es el opuesto de oscuro."
-            },
-            {
-                q: "¿Cuál es el sinónimo de 'alegre'?",
-                o: ["Contento", "Triste", "Enojado", "Asustado"],
-                a: "Contento",
-                desc: "Alegre y contento expresan felicidad."
-            },
-            {
-                q: "¿Cuál es el antónimo de 'subir'?",
-                o: ["Bajar", "Escalar", "Elevar", "Saltar"],
-                a: "Bajar",
-                desc: "Bajar es la acción contraria a subir."
-            },
-            {
-                q: "Un lugar muy seco donde casi no llueve y hay mucha arena se llama ________.",
-                o: ["desierto", "selva", "bosque", "pradera"],
-                a: "desierto",
-                desc: "El desierto se caracteriza por la aridez y escasez de lluvias."
-            },
-            {
-                q: "¿Cuál es el sinónimo de 'estudiante'?",
-                o: ["Alumno", "Profesor", "Director", "Médico"],
-                a: "Alumno",
-                desc: "Ambos términos se referirán al estudiante."
-            },
-            {
-                q: "¿Cuál es el antónimo de 'fácil'?",
-                o: ["Difícil", "Sencillo", "Cómodo", "Rápido"],
-                a: "Difícil",
-                desc: "Difícil es lo contrario de fácil."
-            },
-            {
-                q: "La persona que cura a los animales enfermos es el ________.",
-                o: ["veterinario", "médico", "dentista", "bombero"],
-                a: "veterinario",
-                desc: "El veterinario cura a los animales."
-            },
-            {
-                q: "¿Cuál es el sinónimo de 'gigante'?",
-                o: ["Enorme", "Diminuto", "Bajo", "Delgado"],
-                a: "Enorme",
-                desc: "Gigante y enorme significan de tamaño muy grande."
-            },
-            {
-                q: "¿Cuál es el antónimo de 'ancho'?",
-                o: ["Estrecho", "Amplio", "Largo", "Grueso"],
-                a: "Estrecho",
-                desc: "Estrecho es lo contrario de ancho."
-            },
-            {
-                q: "El instrumento óptico para ver objetos muy lejanos en el espacio se llama ________.",
-                o: ["telescopio", "microscopio", "lupa", "gafas"],
-                a: "telescopio",
-                desc: "El telescopio nos permite observar estrellas y planetas distantes."
-            },
-            {
-                q: "¿Cuál es el sinónimo de 'bonito'?",
-                o: ["Hermoso", "Feo", "Horrible", "Sucio"],
-                a: "Hermoso",
-                desc: "Hermoso es sinónimo de bonito."
-            },
-            {
-                q: "¿Cuál es el antónimo de 'caliente'?",
-                o: ["Frío", "Templado", "Hirviendo", "Cálido"],
-                a: "Frío",
-                desc: "Frío es lo opuesto de caliente."
-            },
-            {
-                q: "¿Cuál es el sinónimo de 'caminar'?",
-                o: ["Andar", "Correr", "Saltar", "Volar"],
-                a: "Andar",
-                desc: "Andar y caminar son sinónimos."
-            },
-            {
-                q: "¿Cuál es el antónimo de 'comprar'?",
-                o: ["Vender", "Regalar", "Prestar", "Adquirir"],
-                a: "Vender",
-                desc: "Vender es la acción opuesta a comprar."
-            },
-            {
-                q: "El recipiente de vidrio o arcilla para poner flores se llama ________.",
-                o: ["florero", "plato", "cuchara", "vaso"],
-                a: "florero",
-                desc: "Un florero se usa para colocar flores."
-            },
-            {
-                q: "¿Cuál es el sinónimo de 'escuchar'?",
-                o: ["Oír", "Hablar", "Ver", "Gritar"],
-                a: "Oír",
-                desc: "Oír y escuchar son sinónimos."
-            },
-            {
-                q: "¿Cuál es el antónimo de 'silencio'?",
-                o: ["Ruido", "Paz", "Calma", "Música"],
-                a: "Ruido",
-                desc: "El ruido es el opuesto del silencio."
-            }
-        ];
+        // --- BASES DE DATOS DE LENGUAJE (cargadas desde js/ortografia_db.js y js/vocabulario_db.js) ---
+        const ORTOGRAFIA_DB = window.ORTOGRAFIA_DB || [];
+        const VOCABULARIO_DB = window.VOCABULARIO_DB || [];
 
         // --- SOLUCIONES DATABASE (PROBLEMAS REALISTAS PROGRESIVOS) ---
         // La variable PROBLEMAS_DB se carga desde js/problemas_db.js
@@ -3138,6 +3014,8 @@
                 if(id==='arcade') {
                     document.getElementById('arcade-menu').style.display = 'grid';
                     document.getElementById('arcade-config-math').style.display = 'none';
+                    const memCfgEl = document.getElementById('arcade-config-memoria');
+                    if (memCfgEl) memCfgEl.style.display = 'none';
                     document.getElementById('arcade-play-zone').style.display = 'none';
                     document.getElementById('arcade-results').style.display = 'none';
                 }
@@ -3569,16 +3447,65 @@
             notify(t, m) { const box = document.getElementById('notification-box'); const toast = document.createElement('div'); toast.className='toast'; toast.innerHTML=`<strong>${this.esc(t)}</strong><br><small>${this.esc(m)}</small>`; box.appendChild(toast); setTimeout(()=>toast.remove(), 4000); },
 
             // --- APRENDO JUGANDO ---
+            memCfg: { mode: 'classic', pairs: 8 },
+            ortografiaFilter: 'all',
+            vocabularioFilter: 'all',
+
             showArcadeConfig(type) {
                 document.getElementById('arcade-menu').style.display = 'none';
-                if(type === 'math') {
-                    document.getElementById('arcade-config-math').style.display = 'block';
+                const mathCfg = document.getElementById('arcade-config-math');
+                const memCfg = document.getElementById('arcade-config-memoria');
+                if (mathCfg) mathCfg.style.display = 'none';
+                if (memCfg) memCfg.style.display = 'none';
+
+                if (type === 'math') {
+                    if (mathCfg) mathCfg.style.display = 'block';
                     this.cfg = { m: 'time', o: ['+'], i: this.input || 'pad' };
                     this.updateCfgUI();
+                } else if (type === 'memoria') {
+                    if (memCfg) memCfg.style.display = 'block';
+                    this.renderMemoriaConfig();
                 } else {
                     this.mode = type;
                     this.startArcade();
                 }
+            },
+            renderMemoriaConfig() {
+                const grid = document.getElementById('mem-mode-grid');
+                if (grid && window.MEMORIA_DB) {
+                    grid.innerHTML = '';
+                    window.MEMORIA_DB.MODES.forEach(m => {
+                        const card = document.createElement('div');
+                        card.className = `mem-mode-card ${this.memCfg.mode === m.id ? 'active' : ''}`;
+                        card.innerHTML = `
+                            <div style="font-size:1.7rem; margin-bottom:0.35rem;">${this.esc(m.icon)}</div>
+                            <div style="font-weight:800; font-size:0.95rem; margin-bottom:0.2rem;">${this.esc(m.title)}</div>
+                            <div style="font-size:0.75rem; opacity:0.68; line-height:1.3;">${this.esc(m.sub)}</div>
+                        `;
+                        card.onclick = () => this.setMemCfg('mode', m.id);
+                        grid.appendChild(card);
+                    });
+                }
+                document.querySelectorAll('[data-mem-pairs]').forEach(el => {
+                    el.classList.toggle('active', Number(el.dataset.memPairs) === Number(this.memCfg.pairs));
+                });
+            },
+            setMemCfg(key, val) {
+                if (key === 'mode') this.memCfg.mode = val;
+                if (key === 'pairs') this.memCfg.pairs = Number(val) || 8;
+                this.renderMemoriaConfig();
+            },
+            startMemoriaGame() {
+                this.mode = 'memoria';
+                this.startArcade();
+            },
+            startRandomMemoria() {
+                if (window.MEMORIA_DB && window.MEMORIA_DB.MODES.length) {
+                    const pick = window.MEMORIA_DB.MODES[Math.floor(Math.random() * window.MEMORIA_DB.MODES.length)];
+                    this.memCfg.mode = pick.id;
+                }
+                this.mode = 'memoria';
+                this.startArcade();
             },
             setCfg(k, v) { 
                 if(k === 'o') {
@@ -3624,6 +3551,8 @@
                 
                 document.getElementById('arcade-menu').style.display = 'none';
                 document.getElementById('arcade-config-math').style.display = 'none';
+                const memCfgEl = document.getElementById('arcade-config-memoria');
+                if (memCfgEl) memCfgEl.style.display = 'none';
                 document.getElementById('arcade-play-zone').style.display = 'block';
                 document.getElementById('arcade-results').style.display = 'none';
                 
@@ -3670,18 +3599,47 @@
                     this.nextOp();
                 }
             },
+
+            pickAdaptiveLangQuestion(db, targetLevel, filterCat, seenSet) {
+                const scoped = (filterCat && filterCat !== 'all') ? db.filter(x => x.cat === filterCat) : db;
+                const poolBase = scoped.length ? scoped : db;
+                let candidates = poolBase.filter(x => x.level === targetLevel && !seenSet.has(x.id));
+                if (!candidates.length) {
+                    candidates = poolBase.filter(x => !seenSet.has(x.id));
+                }
+                if (!candidates.length) {
+                    poolBase.forEach(x => seenSet.delete(x.id));
+                    candidates = poolBase.filter(x => x.level === targetLevel);
+                    if (!candidates.length) candidates = poolBase;
+                }
+                const picked = candidates[Math.floor(Math.random() * candidates.length)];
+                if (picked) seenSet.add(picked.id);
+                return picked;
+            },
+
+            populateLangFilter(selectId, cats, currentVal, allLabel) {
+                const sel = document.getElementById(selectId);
+                if (!sel) return;
+                sel.innerHTML = `<option value="all">${allLabel}</option>` +
+                    (cats || []).map(c => `<option value="${this.esc(c.id)}">${this.esc(c.icon)} ${this.esc(c.label)}</option>`).join('');
+                sel.value = currentVal || 'all';
+            },
             
-            // --- ORTOGRAFÍA VELOZ ---
+            // --- ORTOGRAFÍA VELOZ (ADAPTATIVA 6.º) ---
             startOrtografia() {
                 this.sCorr = 0;
                 this.opsDone = 0;
                 this.totalTime = 0;
                 this.streak = 0;
-                this.ortografiaIdx = 0;
-                
-                // Barajar el pool de preguntas
-                this.ortografiaPool = [...ORTOGRAFIA_DB].sort(() => Math.random() - 0.5);
-                
+                this.ortografiaWrongStreak = 0;
+                this.ortografiaLock = false;
+                if (!this._seenOrtografia) this._seenOrtografia = new Set();
+                if (!this.curr.mastery) this.curr.mastery = {};
+                this.ortografiaLevel = this.curr.mastery.ortografiaLevel || 1;
+                this.populateLangFilter('ortografia-cat-filter', window.ORTOGRAFIA_CATS, this.ortografiaFilter, '🔀 Todos los bloques');
+                const tip = document.getElementById('ortografia-rule-tip');
+                if (tip) tip.textContent = '';
+
                 let t = 60;
                 document.getElementById('arcade-timer').textContent = "60.00";
                 this.timer = setInterval(() => {
@@ -3692,15 +3650,26 @@
                 
                 this.nextOrtografia();
             },
+            setOrtografiaFilter(val) {
+                this.ortografiaFilter = val || 'all';
+                this.nextOrtografia();
+            },
             nextOrtografia() {
-                if (this.ortografiaIdx >= this.ortografiaPool.length) {
-                    this.ortografiaPool = [...ORTOGRAFIA_DB].sort(() => Math.random() - 0.5);
-                    this.ortografiaIdx = 0;
-                }
-                
-                this.currOrtografiaQ = this.ortografiaPool[this.ortografiaIdx];
-                this.ortografiaIdx++;
-                
+                this.ortografiaLock = false;
+                const tip = document.getElementById('ortografia-rule-tip');
+                if (tip) tip.textContent = '';
+
+                const db = window.ORTOGRAFIA_DB || ORTOGRAFIA_DB;
+                this.currOrtografiaQ = this.pickAdaptiveLangQuestion(db, this.ortografiaLevel, this.ortografiaFilter, this._seenOrtografia);
+                if (!this.currOrtografiaQ) return;
+
+                const catObj = (window.ORTOGRAFIA_CATS || []).find(c => c.id === this.currOrtografiaQ.cat);
+                const catEl = document.getElementById('ortografia-cat-badge');
+                if (catEl) catEl.textContent = catObj ? `${catObj.icon} ${catObj.label}` : '✍️ Ortografía';
+                const lvlEl = document.getElementById('ortografia-lvl-badge');
+                const lvlNames = { 1: 'Nivel 1 · Base', 2: 'Nivel 2 · 6.º', 3: 'Nivel 3 · Reto' };
+                if (lvlEl) lvlEl.textContent = lvlNames[this.ortografiaLevel] || 'Nivel 1';
+
                 document.getElementById('ortografia-question').textContent = this.currOrtografiaQ.q;
                 
                 const optsContainer = document.getElementById('ortografia-options');
@@ -3711,51 +3680,81 @@
                     const btn = document.createElement('button');
                     btn.className = 'choice-btn';
                     btn.textContent = opt;
-                    btn.onclick = () => this.procOrtografiaAns(opt);
+                    btn.onclick = () => this.procOrtografiaAns(opt, btn);
                     optsContainer.appendChild(btn);
                 });
                 
                 this.st = performance.now();
             },
-            procOrtografiaAns(opt) {
+            procOrtografiaAns(opt, btnEl) {
+                if (this.ortografiaLock) return;
+                this.ortografiaLock = true;
                 const time = performance.now() - this.st;
                 this.totalTime += time;
                 this.opsDone++;
-                
+
+                const tip = document.getElementById('ortografia-rule-tip');
                 const isCorrect = (opt === this.currOrtografiaQ.a);
                 if (isCorrect) {
                     sfx.ok();
+                    if (btnEl) btnEl.style.background = 'var(--success)';
                     this.sCorr++;
                     this.streak++;
+                    this.ortografiaWrongStreak = 0;
                     expl(window.innerWidth/2, window.innerHeight/2, '#10b981');
-                    this.addXP(10);
+                    this.addXP(10 + (this.ortografiaLevel - 1) * 3);
                     if (this.streak >= 5) this.unlockBadge('target');
+
+                    if (this.streak > 0 && this.streak % 3 === 0 && this.ortografiaLevel < 3) {
+                        this.ortografiaLevel++;
+                        this.curr.mastery.ortografiaLevel = this.ortografiaLevel;
+                        this.save();
+                        this.notify("⬆️ ¡Sube el Reto!", `Ortografía pasa al Nivel ${this.ortografiaLevel}`);
+                    }
                 } else {
                     sfx.err();
+                    if (btnEl) btnEl.style.background = 'var(--error)';
                     this.streak = 0;
+                    this.ortografiaWrongStreak++;
                     document.getElementById('arcade-feedback').textContent = `¡Era: ${this.currOrtografiaQ.a}!`;
-                    setTimeout(() => document.getElementById('arcade-feedback').textContent = '', 1200);
-                    
+                    setTimeout(() => document.getElementById('arcade-feedback').textContent = '', 1400);
+                    if (tip) tip.textContent = `💡 ${this.currOrtografiaQ.desc}`;
+
+                    if (this.ortografiaWrongStreak >= 2 && this.ortografiaLevel > 1) {
+                        this.ortografiaLevel--;
+                        this.ortografiaWrongStreak = 0;
+                        this.curr.mastery.ortografiaLevel = this.ortografiaLevel;
+                        this.save();
+                    }
+
                     // Registrar error para repasar en la biblioteca
                     const sentence = this.currOrtografiaQ.q.replace("________", `[${opt} ❌ / ${this.currOrtografiaQ.a} ✅]`);
                     this.curr.fails.push([sentence, this.currOrtografiaQ.desc]);
                     if (this.curr.fails.length > 30) this.curr.fails.shift();
                 }
                 
-                setTimeout(() => this.nextOrtografia(), isCorrect ? 300 : 1200);
+                setTimeout(() => {
+                    if (this.mode === 'ortografia' && document.getElementById('arcade-ortografia-zone').style.display !== 'none') {
+                        this.nextOrtografia();
+                    }
+                }, isCorrect ? 320 : 1400);
             },
             
-            // --- RETO DE VOCABULARIO ---
+            // --- RETO DE VOCABULARIO (ADAPTATIVO 6.º) ---
             startVocabulario() {
                 this.sCorr = 0;
                 this.opsDone = 0;
                 this.totalTime = 0;
                 this.streak = 0;
-                this.vocabIdx = 0;
-                
-                // Barajar el pool de preguntas
-                this.vocabPool = [...VOCABULARIO_DB].sort(() => Math.random() - 0.5);
-                
+                this.vocabWrongStreak = 0;
+                this.vocabLock = false;
+                if (!this._seenVocabulario) this._seenVocabulario = new Set();
+                if (!this.curr.mastery) this.curr.mastery = {};
+                this.vocabularioLevel = this.curr.mastery.vocabularioLevel || 1;
+                this.populateLangFilter('vocabulario-cat-filter', window.VOCABULARIO_CATS, this.vocabularioFilter, '🔀 Todos los retos');
+                const tip = document.getElementById('vocabulario-rule-tip');
+                if (tip) tip.textContent = '';
+
                 let t = 60;
                 document.getElementById('arcade-timer').textContent = "60.00";
                 this.timer = setInterval(() => {
@@ -3766,61 +3765,97 @@
                 
                 this.nextVocabulario();
             },
+            setVocabularioFilter(val) {
+                this.vocabularioFilter = val || 'all';
+                this.nextVocabulario();
+            },
             nextVocabulario() {
-                if (this.vocabIdx >= this.vocabPool.length) {
-                    this.vocabPool = [...VOCABULARIO_DB].sort(() => Math.random() - 0.5);
-                    this.vocabIdx = 0;
-                }
-                
-                this.currVocabQ = this.vocabPool[this.vocabIdx];
-                this.vocabIdx++;
-                
+                this.vocabLock = false;
+                const tip = document.getElementById('vocabulario-rule-tip');
+                if (tip) tip.textContent = '';
+
+                const db = window.VOCABULARIO_DB || VOCABULARIO_DB;
+                this.currVocabQ = this.pickAdaptiveLangQuestion(db, this.vocabularioLevel, this.vocabularioFilter, this._seenVocabulario);
+                if (!this.currVocabQ) return;
+
+                const catObj = (window.VOCABULARIO_CATS || []).find(c => c.id === this.currVocabQ.cat);
+                const catEl = document.getElementById('vocabulario-cat-badge');
+                if (catEl) catEl.textContent = catObj ? `${catObj.icon} ${catObj.label}` : '🗣️ Vocabulario';
+                const lvlEl = document.getElementById('vocabulario-lvl-badge');
+                const lvlNames = { 1: 'Nivel 1 · Base', 2: 'Nivel 2 · 6.º', 3: 'Nivel 3 · Reto' };
+                if (lvlEl) lvlEl.textContent = lvlNames[this.vocabularioLevel] || 'Nivel 1';
+
                 document.getElementById('vocabulario-question').textContent = this.currVocabQ.q;
                 
                 const optsContainer = document.getElementById('vocabulario-options');
                 optsContainer.innerHTML = '';
                 
-                // Mezclar las opciones
                 const options = [...this.currVocabQ.o].sort(() => Math.random() - 0.5);
                 options.forEach(opt => {
                     const btn = document.createElement('button');
                     btn.className = 'choice-btn';
                     btn.textContent = opt;
-                    btn.onclick = () => this.procVocabularioAns(opt);
+                    btn.onclick = () => this.procVocabularioAns(opt, btn);
                     optsContainer.appendChild(btn);
                 });
                 
                 this.st = performance.now();
             },
-            procVocabularioAns(opt) {
+            procVocabularioAns(opt, btnEl) {
+                if (this.vocabLock) return;
+                this.vocabLock = true;
                 const time = performance.now() - this.st;
                 this.totalTime += time;
                 this.opsDone++;
-                
+
+                const tip = document.getElementById('vocabulario-rule-tip');
                 const isCorrect = (opt === this.currVocabQ.a);
                 if (isCorrect) {
                     sfx.ok();
+                    if (btnEl) btnEl.style.background = 'var(--success)';
                     this.sCorr++;
                     this.streak++;
+                    this.vocabWrongStreak = 0;
                     expl(window.innerWidth/2, window.innerHeight/2, '#10b981');
-                    this.addXP(10);
+                    this.addXP(10 + (this.vocabularioLevel - 1) * 3);
                     if (this.streak >= 5) this.unlockBadge('target');
+
+                    if (this.streak > 0 && this.streak % 3 === 0 && this.vocabularioLevel < 3) {
+                        this.vocabularioLevel++;
+                        this.curr.mastery.vocabularioLevel = this.vocabularioLevel;
+                        this.save();
+                        this.notify("⬆️ ¡Sube el Reto!", `Vocabulario pasa al Nivel ${this.vocabularioLevel}`);
+                    }
                 } else {
                     sfx.err();
+                    if (btnEl) btnEl.style.background = 'var(--error)';
                     this.streak = 0;
+                    this.vocabWrongStreak++;
                     document.getElementById('arcade-feedback').textContent = `¡Era: ${this.currVocabQ.a}!`;
-                    setTimeout(() => document.getElementById('arcade-feedback').textContent = '', 1200);
-                    
+                    setTimeout(() => document.getElementById('arcade-feedback').textContent = '', 1400);
+                    if (tip) tip.textContent = `💡 ${this.currVocabQ.desc}`;
+
+                    if (this.vocabWrongStreak >= 2 && this.vocabularioLevel > 1) {
+                        this.vocabularioLevel--;
+                        this.vocabWrongStreak = 0;
+                        this.curr.mastery.vocabularioLevel = this.vocabularioLevel;
+                        this.save();
+                    }
+
                     // Registrar error para repasar en la biblioteca
                     const questionInfo = `${this.currVocabQ.q} (Elegiste: ${opt})`;
                     this.curr.fails.push([questionInfo, `Respuesta correcta: ${this.currVocabQ.a}. ${this.currVocabQ.desc}`]);
                     if (this.curr.fails.length > 30) this.curr.fails.shift();
                 }
                 
-                setTimeout(() => this.nextVocabulario(), isCorrect ? 300 : 1200);
+                setTimeout(() => {
+                    if (this.mode === 'vocabulario' && document.getElementById('arcade-vocabulario-zone').style.display !== 'none') {
+                        this.nextVocabulario();
+                    }
+                }, isCorrect ? 320 : 1400);
             },
             
-            // --- GIMNASIA DE MEMORIA ---
+            // --- GIMNASIA DE MEMORIA (CLÁSICO + PAREJAS INTELIGENTES) ---
             startMemoria() {
                 this.sCorr = 0;
                 this.opsDone = 0;
@@ -3829,25 +3864,40 @@
                 this.memAttempts = 0;
                 this.memFlippedCards = [];
                 this.memLock = false;
-                
-                document.getElementById('mem-pairs').textContent = "0 / 6";
+
+                const deck = (window.MEMORIA_DB && typeof window.MEMORIA_DB.buildDeck === 'function')
+                    ? window.MEMORIA_DB.buildDeck(this.memCfg.mode, this.memCfg.pairs)
+                    : {
+                        modeId: 'classic',
+                        modeTitle: '🎨 Clásico',
+                        smart: false,
+                        pairs: 6,
+                        cards: ['🪐', '🧬', '🦖', '🦁', '🧮', '🧠'].flatMap((e, i) => [
+                            { pairId: `c_${i}`, text: e, side: 'a', isText: false },
+                            { pairId: `c_${i}`, text: e, side: 'a', isText: false }
+                        ]).sort(() => Math.random() - 0.5)
+                    };
+
+                this.memTotalPairs = deck.pairs;
+                this.memSmartMode = deck.smart;
+                document.getElementById('mem-pairs').textContent = `0 / ${this.memTotalPairs}`;
                 document.getElementById('mem-attempts').textContent = "0";
+                const badgeEl = document.getElementById('mem-mode-badge');
+                if (badgeEl) badgeEl.textContent = deck.modeTitle;
                 
                 const grid = document.getElementById('memoria-grid');
                 grid.innerHTML = '';
+                grid.className = `memory-grid ${this.memTotalPairs >= 10 ? 'cols-5' : 'cols-4'}`;
                 
-                const emojis = ['🪐', '🧬', '🦖', '🦁', '🧮', '🧠'];
-                const cardPool = [...emojis, ...emojis].sort(() => Math.random() - 0.5);
-                
-                cardPool.forEach((emoji, index) => {
+                deck.cards.forEach((item, index) => {
                     const card = document.createElement('div');
-                    card.className = 'memory-card';
+                    card.className = `memory-card${item.isText ? ` is-text side-${item.side}` : ''}`;
                     card.dataset.index = index;
-                    card.dataset.emoji = emoji;
+                    card.dataset.pairId = item.pairId;
                     
                     card.innerHTML = `
                         <div class="card-face card-front">❓</div>
-                        <div class="card-face card-back">${emoji}</div>
+                        <div class="card-face card-back">${this.esc(item.text)}</div>
                     `;
                     
                     card.onclick = () => this.selectMemoryCard(card);
@@ -3872,10 +3922,9 @@
                     document.getElementById('mem-attempts').textContent = this.memAttempts;
                     
                     const [card1, card2] = this.memFlippedCards;
-                    const emoji1 = card1.dataset.emoji;
-                    const emoji2 = card2.dataset.emoji;
+                    const match = card1 !== card2 && card1.dataset.pairId === card2.dataset.pairId;
                     
-                    if (emoji1 === emoji2) {
+                    if (match) {
                         sfx.ok();
                         card1.classList.add('matched');
                         card2.classList.add('matched');
@@ -3886,12 +3935,12 @@
                         expl(rect2.left + rect2.width/2, rect2.top + rect2.height/2, '#10b981');
                         
                         this.memPairsMatched++;
-                        document.getElementById('mem-pairs').textContent = `${this.memPairsMatched} / 6`;
+                        document.getElementById('mem-pairs').textContent = `${this.memPairsMatched} / ${this.memTotalPairs}`;
                         
                         this.memFlippedCards = [];
                         
-                        if (this.memPairsMatched === 6) {
-                            setTimeout(() => this.endMemoria(), 800);
+                        if (this.memPairsMatched === this.memTotalPairs) {
+                            setTimeout(() => this.endMemoria(), 750);
                         }
                     } else {
                         this.memLock = true;
@@ -3901,19 +3950,20 @@
                             card2.classList.remove('flipped');
                             this.memFlippedCards = [];
                             this.memLock = false;
-                        }, 1000);
+                        }, 950);
                     }
                 }
             },
             endMemoria() {
                 if (this.timer) clearInterval(this.timer);
                 this.timer = null;
+
+                const totalPairs = this.memTotalPairs || 8;
+                const baseXP = totalPairs * 16 + (this.memSmartMode ? 15 : 0);
+                const attemptsPenalty = Math.max(0, this.memAttempts - totalPairs) * 4;
+                const xpEarned = Math.max(40, baseXP - attemptsPenalty);
                 
-                const baseXP = 100;
-                const attemptsPenalty = Math.max(0, this.memAttempts - 6) * 5;
-                const xpEarned = Math.max(30, baseXP - attemptsPenalty);
-                
-                this.sCorr = 6;
+                this.sCorr = totalPairs;
                 this.opsDone = this.memAttempts;
                 
                 this.addXP(xpEarned);
@@ -3938,12 +3988,14 @@
                 this.curr.history.push({
                     d: new Date().toISOString(),
                     type: 'memoria',
+                    pairs: totalPairs,
+                    memMode: this.memCfg.mode,
                     attempts: this.memAttempts,
                     time: parseFloat((this.totalTime / 1000).toFixed(2)),
                     xp: xpEarned
                 });
                 
-                this.notify("🧠 ¡Gran Memoria!", `Completado en ${this.memAttempts} intentos. ¡Ganas ${xpEarned} XP!`);
+                this.notify("🧠 ¡Gran Memoria!", `${totalPairs} parejas en ${this.memAttempts} intentos. ¡Ganas ${xpEarned} XP!`);
                 this.unlockBadge('target');
                 this.save();
             },
@@ -5059,8 +5111,12 @@
                 const memorySessions = hist.filter(h => h.type === 'memoria');
                 let memoryPct = 0;
                 if (memorySessions.length > 0) {
-                    const avgAttempts = memorySessions.reduce((acc, m) => acc + (m.attempts || 12), 0) / memorySessions.length;
-                    memoryPct = Math.max(20, Math.min(100, Math.round(100 - (avgAttempts - 6) * 8)));
+                    const avgEff = memorySessions.reduce((acc, m) => {
+                        const pairs = m.pairs || 6;
+                        const extra = Math.max(0, (m.attempts || pairs) - pairs);
+                        return acc + Math.max(20, Math.min(100, 100 - extra * 7));
+                    }, 0) / memorySessions.length;
+                    memoryPct = Math.round(avgEff);
                 } else {
                     memoryPct = hist.length > 0 ? 75 : 0;
                 }
@@ -5148,7 +5204,7 @@
                         } else if (h.type === 'memoria') {
                             emoji = '🧠';
                             title = 'Gimnasia de Memoria';
-                            sub = `Parejas en ${h.attempts} intentos (${h.time}s) • ${dateStr}`;
+                            sub = `${h.pairs || 6} parejas en ${h.attempts} intentos (${h.time}s) • ${dateStr}`;
                         } else if (h.type === 'explora') {
                             emoji = '🧭';
                             title = `Explora: ${h.title}`;
