@@ -25,6 +25,18 @@ export interface ShieldPurchaseResult {
   new_shields: number;
 }
 
+export interface PurchaseLumiResult {
+  new_bachichas: number;
+  owned: string[];
+}
+
+export interface DailyChestBonusResult {
+  new_bachichas: number;
+  new_shields: number;
+  granted_bachichas: number;
+  granted_shield: boolean;
+}
+
 export async function loadStudentProgress(userId: string): Promise<StudentProgress | null> {
   const sb = requireSupabase();
   const { data, error } = await sb
@@ -97,6 +109,42 @@ export async function syncDailyStreak(): Promise<StreakSyncResult> {
   const row = Array.isArray(data) ? (data[0] as StreakSyncResult | undefined) : (data as StreakSyncResult | null);
   if (!row) {
     throw new Error('Respuesta inválida al sincronizar racha');
+  }
+  return row;
+}
+
+export async function purchaseLumiItem(itemId: string, price: number): Promise<PurchaseLumiResult> {
+  const sb = requireSupabase();
+  const { data, error } = await sb.rpc('purchase_lumi_item', {
+    p_item_id: itemId.trim(),
+    p_price: Math.max(0, Math.round(price)),
+  });
+  if (error) {
+    throw new Error(error.message);
+  }
+  const row = Array.isArray(data)
+    ? (data[0] as { new_bachichas: number; owned: unknown } | undefined)
+    : (data as { new_bachichas: number; owned: unknown } | null);
+  if (!row) {
+    throw new Error('Respuesta inválida al comprar accesorio');
+  }
+  return {
+    new_bachichas: Number(row.new_bachichas) || 0,
+    owned: Array.isArray(row.owned) ? row.owned.map(String) : [],
+  };
+}
+
+export async function claimDailyChestBonus(): Promise<DailyChestBonusResult> {
+  const sb = requireSupabase();
+  const { data, error } = await sb.rpc('claim_daily_chest_bonus');
+  if (error) {
+    throw new Error(error.message);
+  }
+  const row = Array.isArray(data)
+    ? (data[0] as DailyChestBonusResult | undefined)
+    : (data as DailyChestBonusResult | null);
+  if (!row) {
+    throw new Error('Respuesta inválida al abrir cofre diario');
   }
   return row;
 }

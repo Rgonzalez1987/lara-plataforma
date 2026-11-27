@@ -128,3 +128,26 @@ export async function adminAdjustStreakShields(
   }
   return row;
 }
+
+export async function adminSetStudentBachichas(
+  studentId: string,
+  newBachichas: number,
+): Promise<{ new_bachichas: number }> {
+  const sb = requireSupabase();
+  const { data, error } = await sb.rpc('admin_set_student_bachichas', {
+    p_student_id: studentId,
+    p_new_bachichas: Math.max(0, Math.round(newBachichas)),
+  });
+
+  if (error) {
+    throw new Error(error.message);
+  }
+
+  const row = Array.isArray(data)
+    ? (data[0] as { new_bachichas: number } | undefined)
+    : (data as { new_bachichas: number } | null);
+  if (!row) {
+    throw new Error('Respuesta inválida al modificar Bachichas');
+  }
+  return row;
+}

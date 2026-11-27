@@ -27,6 +27,7 @@ export interface Profile {
   account_status: AccountStatus;
   xp: number;
   level: number;
+  bachichas?: number;
   streak_count: number;
   streak_shields: number;
   last_active_date: string;
