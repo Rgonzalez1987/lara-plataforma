@@ -4,11 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Lara Platform">
     <meta name="theme-color" content="#070b14">
-    <link rel="manifest" href="./assets/manifest-mHhgCaGI.json">
-    <link rel="apple-touch-icon" href="./assets/bg-DwP8ISVc.png">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="apple-touch-icon" href="./bg.png">
     <title>Lara | Excellence Learning Platform</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -806,8 +807,19 @@
             from { transform: translateY(-15px) scale(0.95); opacity: 0; }
             to { transform: translateY(0) scale(1); opacity: 1; }
         }
+        body.is-impersonating {
+            padding-top: 48px;
+        }
+        @media (max-width: 900px) {
+            body.is-impersonating {
+                padding-top: 52px;
+            }
+            #btn-header-logout span {
+                display: none;
+            }
+        }
     </style>
-  <script type="module" crossorigin src="./assets/main-BA3Y6Y0Z.js"></script>
+  <script type="module" crossorigin src="./assets/main-CIZho_Iw.js"></script>
 </head>
 <body>
     <div class="animated-bg"></div>
@@ -835,13 +847,13 @@
             <div class="nav-item" data-nav="stats" onclick="app.switchScreen('stats', this)"><i data-lucide="bar-chart-3"></i> Progreso</div>
             <div class="nav-item" data-nav="papi" style="display:none;" onclick="app.switchScreen('papi', this)"><i data-lucide="shield-check"></i> Modo Papi</div>
         </nav>
-        <div style="margin-top: auto; padding: 1rem; background: var(--glass); border-radius: 20px; cursor:pointer;" onclick="app.showUserSelection()">
+        <div style="margin-top: auto; padding: 1rem; background: var(--glass); border-radius: 20px;">
             <p style="font-size: 0.6rem; opacity: 0.5; margin-bottom: 0.2rem;">Perfil Activo</p>
             <div style="display:flex; justify-content:space-between; align-items:center;">
                 <h4 id="sidebar-user-name">Lara</h4>
                 <span id="sidebar-user-avatar" style="font-size:1.3rem;">⚡</span>
             </div>
-            <button class="btn" style="padding:0.3rem 0.6rem; font-size:0.65rem; margin-top:0.6rem; background:rgba(239,68,68,0.2); color:#fca5a5; border:1px solid rgba(239,68,68,0.3); width:100%;" onclick="event.stopPropagation(); app.logout()">Cerrar Sesión</button>
+            <button class="btn" style="padding:0.3rem 0.6rem; font-size:0.65rem; margin-top:0.6rem; background:rgba(239,68,68,0.2); color:#fca5a5; border:1px solid rgba(239,68,68,0.3); width:100%;" onclick="app.logout()">🚪 Desconectar</button>
         </div>
     </aside>
 
@@ -860,7 +872,7 @@
                 <span style="opacity:0.3; margin:0 0.1rem;">|</span> 
                 <span>🧊</span> <span id="header-shield-count" style="color:#38bdf8;">1</span>
             </div>
-            <button class="nav-item" style="margin-bottom:0; background:rgba(255,255,255,0.05); padding:0.6rem;" onclick="app.showUserSelection()"><i data-lucide="user"></i></button>
+            <button id="btn-header-logout" class="btn" style="margin-bottom:0; padding:0.45rem 0.85rem; font-size:0.78rem; background:rgba(239,68,68,0.18); color:#fca5a5; border:1px solid rgba(239,68,68,0.35); box-shadow:none;" onclick="app.logout()" title="Desconectar y volver a pedir credenciales"><i data-lucide="log-out" style="width:16px;height:16px;"></i> <span>Desconectar</span></button>
         </header>
 
         <!-- DASHBOARD -->
@@ -1423,7 +1435,7 @@
                 <div style="display:flex; align-items:center; gap:0.8rem; flex-wrap:wrap;">
                     <button class="btn" style="padding:0.5rem 1rem; font-size:0.8rem; background:linear-gradient(135deg, #6366f1, #8b5cf6);" onclick="app.previewAppAsAdmin()">🎮 Probar App</button>
                     <button class="btn" style="padding:0.5rem 1rem; font-size:0.8rem; background:rgba(255,255,255,0.08);" onclick="app.loadAdminStudents()"><i data-lucide="refresh-cw"></i> Actualizar</button>
-                    <button class="btn" style="padding:0.5rem 1rem; font-size:0.8rem; background:rgba(239,68,68,0.2); color:#fca5a5; border:1px solid rgba(239,68,68,0.4);" onclick="app.logout()">🚪 Cerrar Sesión</button>
+                    <button class="btn" style="padding:0.5rem 1rem; font-size:0.8rem; background:rgba(239,68,68,0.2); color:#fca5a5; border:1px solid rgba(239,68,68,0.4);" onclick="app.logout()">🚪 Desconectar</button>
                 </div>
             </div>
 
@@ -1449,6 +1461,10 @@
                     <div class="glass-card" style="padding:1.2rem; text-align:center;">
                         <div style="font-size:0.8rem; opacity:0.6;">Alumna Líder</div>
                         <div id="kpi-super-leader" style="font-size:1.3rem; font-weight:800; color:#38bdf8; margin-top:0.4rem;">-</div>
+                    </div>
+                    <div class="glass-card" style="padding:1.2rem; text-align:center;">
+                        <div style="font-size:0.8rem; opacity:0.6;">⏱️ Tiempo Total de Uso</div>
+                        <div id="kpi-super-total-usage" style="font-size:2.0rem; font-weight:800; color:#34d399;">0m</div>
                     </div>
                 </div>
 
@@ -2267,17 +2283,175 @@
             async init() {
                 window.app = this;
                 this.cleanupLegacyAiKeys();
+                this.bindUsageListeners();
                 lucide.createIcons();
                 document.getElementById('arcade-input').onkeypress = (e) => { if(e.key==='Enter') this.checkArcade(); };
 
-                if (this.cloudUser && this.cloudUser.id) {
-                    await this.syncAndLoadCloudUser(this.cloudUser.id);
-                } else if(this.data.active && this.data.users[this.data.active]) {
-                    this.selectUser(this.data.active);
+                if (sb && window.LaraSec) {
+                    const authProfile = await window.LaraSec.getCurrentProfile().catch(() => null);
+                    if (authProfile && authProfile.id) {
+                        await this.syncAndLoadCloudUser(authProfile.id);
+                    } else {
+                        this.cloudUser = null;
+                        this.curr = null;
+                        this.isAdmin = false;
+                        this.data.active = null;
+                        localStorage.removeItem('lara_cloud_session');
+                        localStorage.setItem('lara_excellence_v10', JSON.stringify(this.data));
+                        this.showUserSelection();
+                    }
                 } else {
                     this.showUserSelection();
                 }
                 console.log("Lara Engine Initialized with Supabase & Duolingo features");
+            },
+
+            // --- CONTADOR SILENCIOSO DE TIEMPO DE USO (VISIBLE SOLO PARA ADMIN) ---
+            _usageInterval: null,
+            _usageLastTickMs: 0,
+            _usageLastActivityMs: 0,
+            _usagePendingSec: 0,
+            _usageFlushing: false,
+            _usageListenersBound: false,
+            _cloudSyncTimer: null,
+            _applyingCloud: false,
+
+            formatUsageDuration(totalSeconds) {
+                const sec = Math.max(0, Math.floor(Number(totalSeconds) || 0));
+                if (sec === 0) return '0m';
+                if (sec < 60) return `${sec}s`;
+                if (sec < 3600) return `${Math.floor(sec / 60)}m`;
+                const h = Math.floor(sec / 3600);
+                const m = Math.floor((sec % 3600) / 60);
+                return m > 0 ? `${h}h ${m}m` : `${h}h`;
+            },
+
+            shouldTrackUsage() {
+                return Boolean(
+                    this.cloudUser &&
+                    this.cloudUser.id &&
+                    !this.isAdmin &&
+                    !this.impersonating &&
+                    (this.cloudUser.app_role || this.cloudUser.role) !== 'admin' &&
+                    window.LaraSec &&
+                    typeof window.LaraSec.recordAppUsage === 'function'
+                );
+            },
+
+            _usageStorageKey() {
+                return this.cloudUser && this.cloudUser.id ? `lara_pending_usage_${this.cloudUser.id}` : null;
+            },
+
+            _savePendingUsage() {
+                const key = this._usageStorageKey();
+                if (!key) return;
+                try {
+                    const val = Math.max(0, Math.floor(this._usagePendingSec));
+                    if (val > 0) localStorage.setItem(key, String(val));
+                    else localStorage.removeItem(key);
+                } catch {}
+            },
+
+            bindUsageListeners() {
+                if (this._usageListenersBound) return;
+                this._usageListenersBound = true;
+                const markActivity = () => { this._usageLastActivityMs = Date.now(); };
+                ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach((ev) => {
+                    window.addEventListener(ev, markActivity, { passive: true });
+                });
+                document.addEventListener('visibilitychange', () => {
+                    if (document.visibilityState === 'hidden') {
+                        this.flushUsageTime(true);
+                    } else {
+                        this._usageLastTickMs = Date.now();
+                        this._usageLastActivityMs = Date.now();
+                    }
+                });
+                window.addEventListener('pagehide', () => {
+                    this.flushUsageTime(true);
+                });
+            },
+
+            _captureUsageTick() {
+                if (!this.shouldTrackUsage()) return;
+                const now = Date.now();
+                if (!this._usageLastTickMs) {
+                    this._usageLastTickMs = now;
+                    return;
+                }
+                const isVisible = document.visibilityState === 'visible';
+                const isActive = (now - (this._usageLastActivityMs || now)) < 5 * 60 * 1000;
+                if (isVisible && isActive) {
+                    const deltaSec = Math.min(15, Math.max(0, (now - this._usageLastTickMs) / 1000));
+                    this._usagePendingSec += deltaSec;
+                    this._savePendingUsage();
+                }
+                this._usageLastTickMs = now;
+            },
+
+            startUsageTracker() {
+                if (this._usageInterval) {
+                    clearInterval(this._usageInterval);
+                    this._usageInterval = null;
+                }
+                if (!this.shouldTrackUsage()) return;
+                const key = this._usageStorageKey();
+                if (key) {
+                    try {
+                        const saved = Number(localStorage.getItem(key) || '0');
+                        this._usagePendingSec = Number.isFinite(saved) && saved > 0 ? saved : 0;
+                    } catch { this._usagePendingSec = 0; }
+                }
+                this._usageLastTickMs = Date.now();
+                this._usageLastActivityMs = Date.now();
+                this._usageInterval = setInterval(() => {
+                    this._captureUsageTick();
+                    if (this._usagePendingSec >= 30) {
+                        this.flushUsageTime(false);
+                    }
+                }, 5000);
+            },
+
+            async flushUsageTime(force = false) {
+                if (!this.shouldTrackUsage()) return;
+                this._captureUsageTick();
+                const whole = Math.floor(this._usagePendingSec);
+                if (whole < 1 || (!force && whole < 5) || this._usageFlushing) return;
+                const toSend = Math.min(300, whole);
+                this._usagePendingSec = Math.max(0, this._usagePendingSec - toSend);
+                this._savePendingUsage();
+                this._usageFlushing = true;
+                try {
+                    await window.LaraSec.recordAppUsage(toSend);
+                } catch {
+                    this._usagePendingSec += toSend;
+                    this._savePendingUsage();
+                } finally {
+                    this._usageFlushing = false;
+                }
+            },
+
+            async stopUsageTracker(shouldFlush = true) {
+                if (this._usageInterval) {
+                    clearInterval(this._usageInterval);
+                    this._usageInterval = null;
+                }
+                if (shouldFlush) {
+                    await this.flushUsageTime(true);
+                }
+                this._usageLastTickMs = 0;
+            },
+
+            scheduleCloudProgressSync() {
+                if (this.impersonating || this.isAdmin || this._applyingCloud) return;
+                if (!this.cloudUser || !this.cloudUser.id || (this.cloudUser.app_role || this.cloudUser.role) === 'admin') return;
+                if (this._cloudSyncTimer) clearTimeout(this._cloudSyncTimer);
+                this._cloudSyncTimer = setTimeout(() => {
+                    this._cloudSyncTimer = null;
+                    if (!this.impersonating && !this.isAdmin && window.Adv && typeof Adv.saveProgress === 'function') {
+                        Adv.saveProgress();
+                    }
+                }, 1500);
             },
 
             // --- ENTRADA TÁCTIL (NUMPAD) Y TECLADO ---
@@ -2478,34 +2652,61 @@
                 const listEl = document.getElementById('super-all-students-list');
                 if(!select || !listEl) return;
 
+                const previousSelection = select.value;
                 select.innerHTML = '<option value="">Cargando alumnas...</option>';
                 listEl.innerHTML = '<div class="loader"></div>';
 
                 try {
-                    const { data: students, error } = await sb
-                        .from('profiles')
-                        .select('*')
-                        .order('xp', { ascending: false });
+                    const [profilesRes, progressRes, usageRows] = await Promise.all([
+                        sb.from('profiles').select('*').order('xp', { ascending: false }),
+                        sb.from('student_progress').select('*'),
+                        (window.LaraSec && typeof window.LaraSec.adminGetUsageSummary === 'function')
+                            ? window.LaraSec.adminGetUsageSummary().catch(() => [])
+                            : Promise.resolve([])
+                    ]);
 
+                    const { data: students, error } = profilesRes;
                     if(error || !students || students.length === 0) {
                         select.innerHTML = '<option value="">No hay alumnas registradas</option>';
                         listEl.innerHTML = '<p style="opacity:0.6; padding:1rem;">Aún no se ha registrado ninguna alumna.</p>';
                         return;
                     }
 
+                    const progressById = new Map();
+                    if (!progressRes.error && Array.isArray(progressRes.data)) {
+                        progressRes.data.forEach(p => progressById.set(p.user_id, p));
+                    }
+                    const usageById = new Map();
+                    if (Array.isArray(usageRows)) {
+                        usageRows.forEach(u => usageById.set(u.user_id, u));
+                    }
+
+                    students.forEach(s => {
+                        const prog = progressById.get(s.id);
+                        s.progress = prog
+                            ? { adv: prog.adv || {}, advMeta: prog.adv_meta || {}, fails: Array.isArray(prog.fails) ? prog.fails : [] }
+                            : { adv: {}, advMeta: {}, fails: [] };
+                        s.metrics = (prog && prog.metrics) ? prog.metrics : {};
+                        s.recommended_missions = (prog && Array.isArray(prog.recommended_missions)) ? prog.recommended_missions : [];
+                        s.usage = usageById.get(s.id) || { total_seconds: 0, today_seconds: 0, last_7d_seconds: 0, last_usage_at: null };
+                    });
+
                     this.adminStudentsList = students;
 
                     const nonAdmins = students.filter(s => (s.app_role || s.role) !== 'admin' && String(s.username || '').toLowerCase() !== 'admin');
                     const totalXP = nonAdmins.reduce((acc, cur) => acc + (cur.xp || 0), 0);
+                    const totalUsageSec = nonAdmins.reduce((acc, cur) => acc + ((cur.usage && cur.usage.total_seconds) || 0), 0);
                     const leader = nonAdmins.length > 0 ? nonAdmins[0] : null;
 
                     const kpiStudents = document.getElementById('kpi-super-total-students');
                     const kpiXP = document.getElementById('kpi-super-total-xp');
                     const kpiLeader = document.getElementById('kpi-super-leader');
+                    const kpiUsage = document.getElementById('kpi-super-total-usage');
 
                     if(kpiStudents) kpiStudents.textContent = nonAdmins.length;
                     if(kpiXP) kpiXP.textContent = totalXP.toLocaleString();
                     if(kpiLeader) kpiLeader.textContent = leader ? `${leader.avatar || '👧'} ${leader.username} (${leader.xp} XP)` : '-';
+                    if(kpiUsage) kpiUsage.textContent = this.formatUsageDuration(totalUsageSec);
 
                     if (nonAdmins.length === 0) {
                         select.innerHTML = '<option value="">No hay alumnas registradas</option>';
@@ -2514,12 +2715,15 @@
                     }
 
                     select.innerHTML = '<option value="">-- Elige una alumna para supervisar --</option>' +
-                        nonAdmins.map(s => `<option value="${this.esc(s.id)}">${this.esc(s.avatar || '👧')} ${this.esc(s.username)} (${this.esc(s.grade)}) - ${Number(s.xp) || 0} XP</option>`).join('');
+                        nonAdmins.map(s => `<option value="${this.esc(s.id)}">${this.esc(s.avatar || '👧')} ${this.esc(s.username)} (${this.esc(s.grade)}) - ${Number(s.xp) || 0} XP · ⏱️ ${this.formatUsageDuration(s.usage.total_seconds)}</option>`).join('');
 
                     let html = '';
                     nonAdmins.forEach(s => {
                         const sid = this.esc(s.id);
                         const uname = this.esc(s.username);
+                        const usageTotal = this.formatUsageDuration(s.usage.total_seconds);
+                        const usageToday = this.formatUsageDuration(s.usage.today_seconds);
+                        const usage7d = this.formatUsageDuration(s.usage.last_7d_seconds);
                         html += `
                             <div class="social-user-row" style="cursor:pointer; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; padding:1rem;" onclick="document.getElementById('super-student-select').value='${sid}'; app.renderAdminStudentDetail('${sid}')">
                                 <div style="display:flex; align-items:center; gap:1rem;">
@@ -2533,6 +2737,7 @@
                                     </div>
                                 </div>
                                 <div style="display:flex; align-items:center; gap:1.2rem; flex-wrap:wrap;">
+                                    <span style="color:#34d399; font-weight:800;" title="Hoy: ${this.esc(usageToday)} · Últimos 7 días: ${this.esc(usage7d)}">⏱️ ${this.esc(usageTotal)}</span>
                                     <span style="color:#fbbf24; font-weight:800;">🔥 ${Number(s.streak_count) || 0}d</span>
                                     <span style="color:#38bdf8; font-weight:800;">🧊 ${Number(s.streak_shields) || 0} esc.</span>
                                     <span style="font-weight:800; font-size:1.1rem; color:white;">${Number(s.xp) || 0} XP</span>
@@ -2548,10 +2753,10 @@
                     });
                     listEl.innerHTML = html;
 
-                    const defaultStudent = nonAdmins[0];
-                    if(defaultStudent) {
-                        select.value = defaultStudent.id;
-                        this.renderAdminStudentDetail(defaultStudent.id);
+                    const selectedStudent = nonAdmins.find(st => st.id === previousSelection) || nonAdmins[0];
+                    if(selectedStudent) {
+                        select.value = selectedStudent.id;
+                        this.renderAdminStudentDetail(selectedStudent.id);
                     }
                 } catch(e) {
                     listEl.innerHTML = `<p style="color:var(--error);">Error al cargar alumnas: ${this.esc(e.message)}</p>`;
@@ -2570,11 +2775,11 @@
                 if(!s) return;
 
                 card.style.display = 'block';
-                const isStudentAdmin = (s.role === 'admin' || s.username.toLowerCase() === 'admin');
-                const isHashed = String(s.password || '').startsWith('sha256:');
+                const isStudentAdmin = ((s.app_role || s.role) === 'admin' || s.username.toLowerCase() === 'admin');
                 const localFails = (this.data.users[s.username] && this.data.users[s.username].fails) || [];
                 const reportHtml = window.Adv ? Adv.renderMetricsReportHtml(s.metrics, s.progress, localFails) : '';
                 const recs = Array.isArray(s.recommended_missions) ? s.recommended_missions : [];
+                const usage = s.usage || { total_seconds: 0, today_seconds: 0, last_7d_seconds: 0, last_usage_at: null };
                 let recBlock = '';
                 if(!isStudentAdmin && window.Adv) {
                     const opts = Adv.meta.map(m => `<option value="${m.id}">${this.esc(Adv.subjectOf(m.subject).short)} · ${this.esc(m.title)}</option>`).join('');
@@ -2618,23 +2823,28 @@
                     <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); gap:1rem; margin-bottom:1.2rem;">
                         <div style="background:rgba(255,255,255,0.04); border-radius:16px; padding:1rem; text-align:center;">
                             <div style="font-size:0.8rem; opacity:0.6;">XP Acumulado</div>
-                            <div style="font-size:1.8rem; font-weight:800; color:#fbbf24;">${s.xp}</div>
+                            <div style="font-size:1.8rem; font-weight:800; color:#fbbf24;">${Number(s.xp) || 0}</div>
                         </div>
                         <div style="background:rgba(255,255,255,0.04); border-radius:16px; padding:1rem; text-align:center;">
                             <div style="font-size:0.8rem; opacity:0.6;">Racha Actual</div>
-                            <div style="font-size:1.8rem; font-weight:800; color:#fbbf24;">🔥 ${s.streak_count} días</div>
+                            <div style="font-size:1.8rem; font-weight:800; color:#fbbf24;">🔥 ${Number(s.streak_count) || 0} días</div>
                         </div>
                         <div style="background:rgba(255,255,255,0.04); border-radius:16px; padding:1rem; text-align:center;">
                             <div style="font-size:0.8rem; opacity:0.6;">Protectores 🧊</div>
                             <div style="font-size:1.8rem; font-weight:800; color:#38bdf8; display:flex; align-items:center; justify-content:center; gap:0.5rem;">
-                                <span>${s.streak_shields}</span>
-                                <button onclick="app.adminAdjustShields('${s.id}', 1)" style="border:none; background:rgba(56,189,248,0.2); color:#38bdf8; border-radius:6px; cursor:pointer; padding:0.1rem 0.5rem; font-size:1rem; font-weight:800;">+</button>
-                                <button onclick="app.adminAdjustShields('${s.id}', -1)" style="border:none; background:rgba(239,68,68,0.2); color:#fca5a5; border-radius:6px; cursor:pointer; padding:0.1rem 0.5rem; font-size:1rem; font-weight:800;">-</button>
+                                <span>${Number(s.streak_shields) || 0}</span>
+                                <button onclick="app.adminAdjustShields('${sidSafe}', 1)" style="border:none; background:rgba(56,189,248,0.2); color:#38bdf8; border-radius:6px; cursor:pointer; padding:0.1rem 0.5rem; font-size:1rem; font-weight:800;">+</button>
+                                <button onclick="app.adminAdjustShields('${sidSafe}', -1)" style="border:none; background:rgba(239,68,68,0.2); color:#fca5a5; border-radius:6px; cursor:pointer; padding:0.1rem 0.5rem; font-size:1rem; font-weight:800;">-</button>
                             </div>
                         </div>
                         <div style="background:rgba(255,255,255,0.04); border-radius:16px; padding:1rem; text-align:center;">
+                            <div style="font-size:0.8rem; opacity:0.6;">⏱️ Tiempo de Uso</div>
+                            <div style="font-size:1.6rem; font-weight:800; color:#34d399;">${this.formatUsageDuration(usage.total_seconds)}</div>
+                            <div style="font-size:0.72rem; opacity:0.65; margin-top:0.2rem;">Hoy: ${this.formatUsageDuration(usage.today_seconds)} · 7d: ${this.formatUsageDuration(usage.last_7d_seconds)}</div>
+                        </div>
+                        <div style="background:rgba(255,255,255,0.04); border-radius:16px; padding:1rem; text-align:center;">
                             <div style="font-size:0.8rem; opacity:0.6;">Última Actividad</div>
-                            <div style="font-size:1.1rem; font-weight:700; color:white; margin-top:0.4rem;">${s.last_active_date || 'Hoy'}</div>
+                            <div style="font-size:1.1rem; font-weight:700; color:white; margin-top:0.4rem;">${this.esc(s.last_active_date || 'Hoy')}</div>
                         </div>
                     </div>
                     ${recBlock}
@@ -2729,11 +2939,12 @@
                     this.notify("❌ Error", "Introduce un número válido mayor o igual a 0.");
                     return;
                 }
-                const newLvl = Math.max(1, Math.floor(newXP / 150) + 1);
                 try {
-                    const { error } = await sb.from('profiles').update({ xp: newXP, level: newLvl }).eq('id', studentId);
-                    if(error) throw error;
-                    this.notify("💎 XP Modificado", `${studentUsername} ahora tiene ${newXP} XP (Nivel ${newLvl}).`);
+                    if (!window.LaraSec || typeof window.LaraSec.adminSetStudentXp !== 'function') {
+                        throw new Error("Servicio de administración no disponible.");
+                    }
+                    const res = await window.LaraSec.adminSetStudentXp(studentId, newXP);
+                    this.notify("💎 XP Modificado", `${studentUsername} ahora tiene ${res.new_xp} XP (Nivel ${res.new_level}).`);
                     await this.loadAdminStudents();
                 } catch(e) {
                     this.notify("❌ Error", "No se pudo actualizar el XP: " + e.message);
@@ -2743,13 +2954,15 @@
             async adminAdjustShields(studentId, delta) {
                 const s = (this.adminStudentsList || []).find(st => st.id === studentId);
                 if(!s) return;
-                const newShields = Math.max(0, (s.streak_shields || 0) + delta);
                 try {
-                    const { error } = await sb.from('profiles').update({ streak_shields: newShields }).eq('id', studentId);
-                    if(error) throw error;
-                    s.streak_shields = newShields;
+                    if (!window.LaraSec || typeof window.LaraSec.adminAdjustStreakShields !== 'function') {
+                        throw new Error("Servicio de administración no disponible.");
+                    }
+                    const res = await window.LaraSec.adminAdjustStreakShields(studentId, delta);
+                    s.streak_shields = res.new_shields;
                     this.renderAdminStudentDetail(studentId);
-                    this.notify("🧊 Protectores", `${s.username} ahora tiene ${newShields} protectores de racha.`);
+                    await this.loadAdminStudents();
+                    this.notify("🧊 Protectores", `${s.username} ahora tiene ${res.new_shields} protectores de racha.`);
                 } catch(e) {
                     this.notify("❌ Error", e.message);
                 }
@@ -2815,40 +3028,49 @@
                     return;
                 }
 
+                await this.stopUsageTracker(false);
+
                 if(!this.impersonating) {
                     this.originalAdminSession = this.cloudUser;
+                    this.originalLocalActive = this.data.active;
                 }
                 this.impersonating = true;
+                document.body.classList.add('is-impersonating');
 
                 const bar = document.getElementById('admin-impersonation-bar');
                 if(bar) bar.style.display = 'flex';
                 const nameEl = document.getElementById('impersonated-student-name');
                 if(nameEl) nameEl.textContent = `${student.avatar || '👧'} ${student.username}`;
 
-                // Show student sidebar & header
-                this.setupStudentInterface();
                 await this.syncAndLoadCloudUser(student.id, true);
-                this.notify("👀 Modo Supervisión", `Ahora estás viendo la app como ${student.username}.`);
+                this.notify("👀 Modo Supervisión", `Ahora estás viendo el progreso real de ${student.username}.`);
             },
 
             async exitImpersonation() {
                 const bar = document.getElementById('admin-impersonation-bar');
                 if(bar) bar.style.display = 'none';
+                document.body.classList.remove('is-impersonating');
 
                 this.impersonating = false;
                 if(this.originalAdminSession) {
                     this.cloudUser = this.originalAdminSession;
                     this.originalAdminSession = null;
                 }
+                this.data.active = this.originalLocalActive || null;
+                this.originalLocalActive = null;
+                this.curr = null;
                 this.setupAdminInterface();
                 this.notify("🏛️ Consola Admin", "Has vuelto al modo administrador.");
             },
 
             previewAppAsAdmin() {
+                this.stopUsageTracker(false);
                 if (!this.impersonating) {
                     this.originalAdminSession = this.cloudUser;
+                    this.originalLocalActive = this.data.active;
                 }
                 this.impersonating = true;
+                document.body.classList.add('is-impersonating');
 
                 const bar = document.getElementById('admin-impersonation-bar');
                 if (bar) bar.style.display = 'flex';
@@ -2888,7 +3110,11 @@
                 return String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
             },
 
-            save() { localStorage.setItem('lara_excellence_v10', JSON.stringify(this.data)); },
+            save() {
+                if (this.impersonating) return;
+                localStorage.setItem('lara_excellence_v10', JSON.stringify(this.data));
+                this.scheduleCloudProgressSync();
+            },
 
             switchScreen(id, el) {
                 const role = this.cloudUser ? (this.cloudUser.app_role || this.cloudUser.role) : null;
@@ -2958,6 +3184,7 @@
 
                     this.cloudUser = profile;
                     localStorage.setItem('lara_cloud_session', JSON.stringify(profile));
+                    document.getElementById('login-password').value = '';
 
                     const isAdmin = (profile.app_role === 'admin' || profile.username.toLowerCase() === 'admin');
                     if(isAdmin) {
@@ -2973,21 +3200,37 @@
                 }
             },
 
-            logout() {
+            async logout() {
+                await this.stopUsageTracker(true);
+                if (this._cloudSyncTimer) {
+                    clearTimeout(this._cloudSyncTimer);
+                    this._cloudSyncTimer = null;
+                }
                 if(this.impersonating) {
                     const bar = document.getElementById('admin-impersonation-bar');
                     if(bar) bar.style.display = 'none';
+                    document.body.classList.remove('is-impersonating');
                     this.impersonating = false;
                     this.originalAdminSession = null;
+                    this.originalLocalActive = null;
                 }
-                if(window.LaraSec) window.LaraSec.logout().catch(() => {});
+                if(window.LaraSec) {
+                    try { await window.LaraSec.logout(); } catch {}
+                }
                 this.cloudUser = null;
+                this.curr = null;
                 this.isAdmin = false;
+                this.data.active = null;
                 localStorage.removeItem('lara_cloud_session');
+                localStorage.setItem('lara_excellence_v10', JSON.stringify(this.data));
+                const uInput = document.getElementById('login-username');
+                const pInput = document.getElementById('login-password');
+                if(uInput) uInput.value = '';
+                if(pInput) pInput.value = '';
                 const navAdmin = document.getElementById('nav-item-admin');
                 if(navAdmin) navAdmin.style.display = 'none';
                 this.showUserSelection();
-                this.notify("🔒 Sesión Cerrada", "Hasta la próxima.");
+                this.notify("🔒 Desconectado", "Introduce tus credenciales para volver a entrar.");
             },
 
             async syncAndLoadCloudUser(userId, isImpersonating = false) {
@@ -3005,6 +3248,7 @@
                         if(isAdmin && !isImpersonating) {
                             this.cloudUser = profile;
                             localStorage.setItem('lara_cloud_session', JSON.stringify(profile));
+                            await this.stopUsageTracker(false);
                             this.setupAdminInterface();
                             return;
                         }
@@ -3018,24 +3262,55 @@
                                     setTimeout(() => this.notify("🧊 ¡Protector de Racha Activado!", `Se consumió 1 protector. ¡Tu racha de ${profile.streak_count} días sigue a salvo!`), 1000);
                                 }
                             } catch {}
+                        }
+
+                        if(window.LaraSec) {
                             try {
                                 const prog = await window.LaraSec.loadStudentProgress(profile.id);
                                 if(prog) {
-                                    profile.progress = { adv: prog.adv, advMeta: prog.adv_meta, fails: prog.fails };
-                                    profile.metrics = prog.metrics;
-                                    profile.recommended_missions = prog.recommended_missions;
+                                    profile.progress = {
+                                        adv: prog.adv || {},
+                                        advMeta: prog.adv_meta || {},
+                                        fails: Array.isArray(prog.fails) ? prog.fails : []
+                                    };
+                                    profile.metrics = prog.metrics || {};
+                                    profile.recommended_missions = Array.isArray(prog.recommended_missions) ? prog.recommended_missions : [];
+                                } else {
+                                    profile.progress = { adv: {}, advMeta: {}, fails: [] };
+                                    profile.metrics = {};
+                                    profile.recommended_missions = [];
                                 }
-                            } catch {}
-                            this.cloudUser = profile;
+                            } catch {
+                                profile.progress = { adv: {}, advMeta: {}, fails: [] };
+                                profile.metrics = {};
+                                profile.recommended_missions = [];
+                            }
+                        }
+
+                        this.cloudUser = profile;
+                        if(!isImpersonating) {
                             localStorage.setItem('lara_cloud_session', JSON.stringify(profile));
                         }
 
                         const n = profile.username;
                         this.data.active = n;
-                        if(!this.data.users[n]) this.data.users[n] = { history:[], achievements:[], fails:[], mastery:{} };
-                        this.curr = this.data.users[n];
+                        if(isImpersonating) {
+                            this.curr = {
+                                history: [],
+                                achievements: [],
+                                fails: [],
+                                mastery: { calcula: { '+': 1, '-': 1, '*': 1, '/': 1 } },
+                                adv: {},
+                                advMeta: null,
+                                metrics: null
+                            };
+                        } else {
+                            if(!this.data.users[n]) this.data.users[n] = { history:[], achievements:[], fails:[], mastery:{} };
+                            this.curr = this.data.users[n];
+                        }
+
                         this.curr.xp = profile.xp || 0;
-                        this.curr.lvl = profile.level || 1;
+                        this.curr.lvl = profile.level || Math.max(1, Math.floor((profile.xp || 0) / 250) + 1);
                         this.curr.grade = profile.grade || '6º Primaria';
                         this.curr.avatar = profile.avatar || '⚡';
                         this.curr.streak = profile.streak_count || 1;
@@ -3044,21 +3319,56 @@
                         if(!this.curr.achievements) this.curr.achievements = [];
                         if(!this.curr.fails) this.curr.fails = [];
                         if(!this.curr.mastery) this.curr.mastery = { calcula: { '+': 1, '-': 1, '*': 1, '/': 1 } };
-                        if(window.Adv) Adv.applyCloudProfile(profile);
-                        this.save();
+
+                        if(window.Adv) {
+                            this._applyingCloud = true;
+                            try {
+                                Adv.applyCloudProfile(profile, isImpersonating);
+                            } finally {
+                                this._applyingCloud = false;
+                            }
+                        }
+
+                        if(isImpersonating && (!this.curr.history || this.curr.history.length === 0) && sb) {
+                            try {
+                                const { data: actRows } = await sb
+                                    .from('activity_log')
+                                    .select('action, xp_earned, created_at')
+                                    .eq('user_id', profile.id)
+                                    .order('created_at', { ascending: false })
+                                    .limit(40);
+                                if(Array.isArray(actRows) && actRows.length > 0) {
+                                    this.curr.history = actRows.map(r => ({
+                                        d: r.created_at,
+                                        type: 'cloud_activity',
+                                        title: r.action,
+                                        xp: Number(r.xp_earned) || 0
+                                    }));
+                                }
+                            } catch {}
+                        }
+
+                        if(!isImpersonating) {
+                            this.save();
+                            if(window.Adv && typeof Adv.saveProgress === 'function') {
+                                Adv.saveProgress();
+                            }
+                        }
 
                         document.getElementById('sidebar-user-name').textContent = n;
                         const avEl = document.getElementById('sidebar-user-avatar'); if(avEl) avEl.textContent = profile.avatar || '⚡';
                         document.getElementById('main-header').style.visibility = 'visible';
                         document.getElementById('sidebar').style.display = 'flex';
-                        
+
+                        this.setupStudentInterface();
+
                         if(!isImpersonating) {
-                            this.setupStudentInterface();
+                            this.startUsageTracker();
                         }
-                        
+
                         this.updateXP();
                         this.updateHeaderStreak();
-                        this.switchScreen('home', document.querySelector('[data-lucide="home"]').parentElement);
+                        this.switchScreen('home', document.querySelector('[data-nav="home"]') || document.querySelector('[data-lucide="home"]').parentElement);
                     }
                 } catch(e) {
                     console.error("Error sync cloud user:", e);
@@ -3083,6 +3393,10 @@
             },
 
             async buyShield() {
+                if(this.impersonating) {
+                    this.notify("👀 Modo Supervisión", "En modo supervisión no se modifican los datos del alumno.");
+                    return;
+                }
                 if(!this.cloudUser || !window.LaraSec) return;
                 try {
                     const res = await window.LaraSec.buyStreakShield();
@@ -3217,8 +3531,12 @@
             },
 
             updateXP() {
-                const l = this.curr.lvl, x = this.curr.xp; const cX = 500*l*(l-1); const nX = 500*(l+1)*l;
-                const p = Math.min(100, Math.max(0, ((x-cX)/(nX-cX))*100));
+                const x = Number(this.curr.xp) || 0;
+                const l = Math.max(1, Math.floor(Math.max(0, x) / 250) + 1);
+                this.curr.lvl = l;
+                const cX = (l - 1) * 250;
+                const nX = l * 250;
+                const p = Math.min(100, Math.max(0, ((x - cX) / (nX - cX)) * 100));
                 document.getElementById('header-level').textContent=l; 
                 document.getElementById('header-xp-val').textContent=`${x} XP`;
                 document.getElementById('header-user-info').textContent = `${this.data.active} | ${this.curr.grade || '6º Primaria'}`;
@@ -3230,8 +3548,8 @@
                 const bonus = this.dailyBonus ? 2 : 1;
                 const earned = Math.max(0, Math.round(a * bonus));
                 this.curr.xp += earned;
-                const old = this.curr.lvl;
-                const nL = Math.floor((500 + Math.sqrt(250000 + 2000 * this.curr.xp)) / 1000);
+                const old = this.curr.lvl || 1;
+                const nL = Math.max(1, Math.floor(Math.max(0, this.curr.xp) / 250) + 1);
                 if(nL > old) { this.curr.lvl = nL; sfx.lvl(); this.notify(`✨ ¡NIVEL ${nL}!`, "¡Tu cerebro está imparable!"); expl(window.innerWidth/2, 100, '#fbbf24'); }
                 this.updateXP(); this.save();
                 if(this.cloudUser && !this.impersonating && window.LaraSec && earned > 0) {
@@ -4845,6 +5163,11 @@
                             title = 'Soluciones';
                             sub = `Retos resueltos: ${h.score} (en ${h.total} pasos lógicos) • ${dateStr}`;
                             xp = h.score * 40;
+                        } else if (h.type === 'cloud_activity') {
+                            emoji = '☁️';
+                            title = h.title || 'Actividad registrada';
+                            sub = `Sincronizado en la nube • ${dateStr}`;
+                            xp = Number(h.xp) || 0;
                         } else {
                             emoji = '➕';
                             title = 'Operación Aritmética';

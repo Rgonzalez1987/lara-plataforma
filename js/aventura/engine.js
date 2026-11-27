@@ -179,12 +179,18 @@ A.hasContent = id => !!(A.content[id] && A.content[id].stations && A.content[id]
 A.buildCloudPayload = function () {
   const c = window.app && window.app.curr;
   if (!c) return null;
+  const metaCopy = JSON.parse(JSON.stringify(A.metaSt()));
+  metaCopy.history = Array.isArray(c.history) ? JSON.parse(JSON.stringify(c.history.slice(-100))) : [];
+  metaCopy.achievements = Array.isArray(c.achievements) ? c.achievements.slice() : [];
+  metaCopy.mastery = c.mastery
+    ? JSON.parse(JSON.stringify(c.mastery))
+    : { calcula: { '+': 1, '-': 1, '*': 1, '/': 1 } };
   return {
     progress: {
       adv: c.adv || {},
-      advMeta: A.metaSt(),
+      advMeta: metaCopy,
       fails: (c.fails || []).slice(-40),
-      history: (c.history || []).slice(-60)
+      history: metaCopy.history
     },
     metrics: A.metricsSt()
   };
@@ -194,8 +200,7 @@ A.saveProgress = function () {
   window.app.save();
   try {
     const u = window.app.cloudUser;
-    if (!u || window.app.impersonating || typeof sb === 'undefined' || !sb) return;
-    if (!('progress' in u) && !('metrics' in u)) return;
+    if (!u || window.app.impersonating || window.app.isAdmin || u.app_role === 'admin' || typeof sb === 'undefined' || !sb) return;
     const payload = A.buildCloudPayload();
     if (!payload) return;
     if (window.LaraSec && typeof window.LaraSec.saveStudentProgress === 'function') {
@@ -209,6 +214,7 @@ A.saveProgress = function () {
       }).catch(() => {});
       return;
     }
+    if (!('progress' in u) && !('metrics' in u)) return;
     const upd = {};
     if ('progress' in u) { u.progress = payload.progress; upd.progress = payload.progress; }
     if ('metrics' in u) { u.metrics = payload.metrics; upd.metrics = payload.metrics; }
@@ -231,30 +237,94 @@ A.mergeProgress = function (local, cloud) {
   });
   return out;
 };
-A.applyCloudProfile = function (profile) {
+A.applyCloudProfile = function (profile, exactCloud = false) {
   if (!window.app || !window.app.curr || !profile) return;
   const curr = window.app.curr;
+  const td = todayStr();
+
+  if (exactCloud) {
+    curr.adv = A.mergeProgress({}, profile.progress);
+    const cm = (profile.progress && profile.progress.advMeta && typeof profile.progress.advMeta === 'object')
+      ? JSON.parse(JSON.stringify(profile.progress.advMeta))
+      : {};
+    const quests = (cm.quests && cm.quests.date === td)
+      ? cm.quests
+      : { date: td, lessons: 0, maxCombo: 0, sprints: 0, chest: false };
+    curr.advMeta = {
+      hearts: (cm.lastDate === td && typeof cm.hearts === 'number') ? cm.hearts : A.MAX_HEARTS,
+      lastDate: cm.lastDate || td,
+      inbox: Array.isArray(cm.inbox) ? cm.inbox : [],
+      exams: Array.isArray(cm.exams) ? cm.exams : [],
+      quests
+    };
+    curr.fails = (profile.progress && Array.isArray(profile.progress.fails))
+      ? JSON.parse(JSON.stringify(profile.progress.fails))
+      : [];
+    curr.history = Array.isArray(cm.history)
+      ? cm.history
+      : ((profile.progress && Array.isArray(profile.progress.history))
+        ? JSON.parse(JSON.stringify(profile.progress.history))
+        : []);
+    curr.achievements = Array.isArray(cm.achievements) ? cm.achievements : [];
+    curr.mastery = (cm.mastery && typeof cm.mastery === 'object')
+      ? cm.mastery
+      : { calcula: { '+': 1, '-': 1, '*': 1, '/': 1 } };
+    curr.metrics = (profile.metrics && typeof profile.metrics === 'object')
+      ? JSON.parse(JSON.stringify(profile.metrics))
+      : { totalSec: 0, daily: {}, questions: { count: 0, totalSec: 0, impulsiveCount: 0, stuckCount: 0 }, missions: {}, alerts: [] };
+    return;
+  }
+
   if (profile.progress && typeof profile.progress === 'object') {
     curr.adv = A.mergeProgress(curr.adv, profile.progress);
     if (profile.progress.advMeta) {
-      const cm = profile.progress.advMeta;
+      const cm = JSON.parse(JSON.stringify(profile.progress.advMeta));
       const lm = A.metaSt();
       if (Array.isArray(cm.exams) && cm.exams.length >= (lm.exams || []).length) lm.exams = cm.exams;
       if (Array.isArray(cm.inbox) && cm.inbox.length > 0 && lm.inbox.length === 0) lm.inbox = cm.inbox;
-      if (cm.quests && cm.quests.date === todayStr()) {
+      if (cm.quests && cm.quests.date === td) {
         lm.quests.lessons = Math.max(lm.quests.lessons || 0, cm.quests.lessons || 0);
         lm.quests.maxCombo = Math.max(lm.quests.maxCombo || 0, cm.quests.maxCombo || 0);
         lm.quests.sprints = Math.max(lm.quests.sprints || 0, cm.quests.sprints || 0);
         lm.quests.chest = !!(lm.quests.chest || cm.quests.chest);
       }
-      if (cm.lastDate === todayStr() && typeof cm.hearts === 'number') lm.hearts = cm.hearts;
+      if (cm.lastDate === td && typeof cm.hearts === 'number') lm.hearts = cm.hearts;
+
+      if (Array.isArray(cm.achievements)) {
+        const mergedBadges = new Set([...(curr.achievements || []), ...cm.achievements]);
+        curr.achievements = Array.from(mergedBadges);
+      }
+      if (cm.mastery && typeof cm.mastery === 'object') {
+        const hasLocalMastery = curr.mastery && curr.mastery.calcula &&
+          (curr.mastery.calcula['+'] > 1 || curr.mastery.calcula['-'] > 1 || curr.mastery.calcula['*'] > 1 || curr.mastery.calcula['/'] > 1 || Object.keys(curr.mastery).length > 1);
+        if (!hasLocalMastery) {
+          curr.mastery = cm.mastery;
+        }
+      }
+      const cloudHist = Array.isArray(cm.history)
+        ? cm.history
+        : (Array.isArray(profile.progress.history) ? JSON.parse(JSON.stringify(profile.progress.history)) : []);
+      if (cloudHist.length > 0) {
+        const seen = new Set();
+        const combined = [];
+        [...(curr.history || []), ...cloudHist].forEach(h => {
+          if (!h) return;
+          const key = `${h.d || ''}|${h.type || ''}|${h.score ?? ''}`;
+          if (!seen.has(key)) {
+            seen.add(key);
+            combined.push(h);
+          }
+        });
+        combined.sort((a, b) => new Date(a.d || 0) - new Date(b.d || 0));
+        curr.history = combined.slice(-100);
+      }
     }
     if (Array.isArray(profile.progress.fails) && profile.progress.fails.length > (curr.fails || []).length) {
-      curr.fails = profile.progress.fails;
+      curr.fails = JSON.parse(JSON.stringify(profile.progress.fails));
     }
   }
   if (profile.metrics && typeof profile.metrics === 'object' && (profile.metrics.totalSec || 0) > ((curr.metrics && curr.metrics.totalSec) || 0)) {
-    curr.metrics = profile.metrics;
+    curr.metrics = JSON.parse(JSON.stringify(profile.metrics));
   }
   window.app.save();
 };
@@ -1811,6 +1881,10 @@ A.resumeNext = function (id, k, subKey) {
   setTimeout(() => A.clickNode(id, k), 120);
 };
 A.claimDailyChest = function () {
+  if (window.app && window.app.impersonating) {
+    A.toast('👀 Modo Supervisión', 'En modo supervisión no se modifican los datos del alumno.');
+    return;
+  }
   const q = A.metaSt().quests;
   if (q.chest) return;
   q.chest = true;
