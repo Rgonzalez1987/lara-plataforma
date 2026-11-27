@@ -903,8 +903,95 @@
                 display: none;
             }
         }
+        /* Mi Lumi · Tienda, Vestidor y Mascota en Arcade */
+        .lumi-shop-layout {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 1.5rem;
+            align-items: start;
+        }
+        @media (max-width: 880px) {
+            .lumi-shop-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+        .lumi-stage-card {
+            background: linear-gradient(155deg, rgba(139,92,246,0.18), rgba(245,158,11,0.12));
+            border: 2px solid rgba(251,191,36,0.35);
+            border-radius: 24px;
+            padding: 1.5rem;
+            text-align: center;
+            position: sticky;
+            top: 1rem;
+        }
+        .lumi-items-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+            gap: 0.9rem;
+        }
+        .lumi-item-card {
+            background: rgba(255,255,255,0.04);
+            border: 2px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 0.85rem 0.65rem;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.18s, border-color 0.2s, background 0.2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.45rem;
+        }
+        .lumi-item-card:hover {
+            transform: translateY(-3px);
+            background: rgba(255,255,255,0.08);
+        }
+        .lumi-item-card.equipped {
+            border-color: var(--success);
+            background: rgba(16,185,129,0.14);
+            box-shadow: 0 6px 18px rgba(16,185,129,0.2);
+        }
+        .lumi-item-card.previewing {
+            border-color: var(--xp-color);
+            background: rgba(251,191,36,0.14);
+        }
+        .lumi-item-card.locked {
+            opacity: 0.88;
+        }
+        .lumi-badge {
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 0.2rem 0.55rem;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.28rem;
+        }
+        .lumi-badge.on { background: rgba(16,185,129,0.25); color: #6ee7b7; }
+        .lumi-badge.owned { background: rgba(139,92,246,0.25); color: #ddd6fe; }
+        .lumi-badge.price { background: rgba(245,158,11,0.2); color: #fde68a; border: 1px solid rgba(251,191,36,0.35); }
+        .lumi-badge.ach { background: rgba(56,189,248,0.18); color: #bae6fd; border: 1px solid rgba(56,189,248,0.3); }
+        .arcade-lumi-wrap {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+        .arcade-lumi-msg {
+            font-size: 0.75rem;
+            font-weight: 800;
+            padding: 0.25rem 0.6rem;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.12);
+            color: #e2e8f0;
+            display: none;
+            white-space: nowrap;
+        }
+        @media (max-width: 600px) {
+            .arcade-lumi-msg { display: none !important; }
+        }
     </style>
-  <script type="module" crossorigin src="./assets/main-CIZho_Iw.js"></script>
+  <script type="module" crossorigin src="./assets/main-B3NgSKgJ.js"></script>
 </head>
 <body>
     <div class="animated-bg"></div>
@@ -952,10 +1039,13 @@
                 </div>
                 <div class="xp-bar-outer"><div class="xp-bar-inner" id="header-xp-bar"></div></div>
             </div>
-            <div id="header-streak-pill" style="display:flex; align-items:center; gap:0.5rem; background:rgba(251,191,36,0.12); border:1px solid rgba(251,191,36,0.3); padding:0.4rem 0.8rem; border-radius:14px; font-weight:800; font-size:0.85rem; color:#fbbf24; cursor:pointer; margin-right:0.8rem;" onclick="app.switchScreen('social', document.querySelector('[data-nav=\'social\']'))" title="Ver Racha y Ranking">
+            <div id="header-streak-pill" style="display:flex; align-items:center; gap:0.5rem; background:rgba(251,191,36,0.12); border:1px solid rgba(251,191,36,0.3); padding:0.4rem 0.8rem; border-radius:14px; font-weight:800; font-size:0.85rem; color:#fbbf24; cursor:pointer; margin-right:0.55rem;" onclick="app.switchScreen('social', document.querySelector('[data-nav=\'social\']'))" title="Ver Racha y Ranking">
                 <span>🔥</span> <span id="header-streak-count">0</span> 
                 <span style="opacity:0.3; margin:0 0.1rem;">|</span> 
                 <span>🧊</span> <span id="header-shield-count" style="color:#38bdf8;">1</span>
+            </div>
+            <div id="header-bachichas-pill" style="display:flex; align-items:center; gap:0.38rem; background:linear-gradient(135deg, rgba(245,158,11,0.18), rgba(217,119,6,0.12)); border:1px solid rgba(251,191,36,0.45); padding:0.35rem 0.72rem; border-radius:14px; font-weight:800; font-size:0.85rem; color:#fde68a; cursor:pointer; margin-right:0.55rem;" onclick="app.switchScreen('lumi')" title="Mis Bachichas · Vestir a Lumi">
+                <span id="header-bachicha-icon"></span> <span id="header-bachichas-count">0</span>
             </div>
             <button id="btn-header-logout" class="btn" style="margin-bottom:0; padding:0.45rem 0.85rem; font-size:0.78rem; background:rgba(239,68,68,0.18); color:#fca5a5; border:1px solid rgba(239,68,68,0.35); box-shadow:none;" onclick="app.logout()" title="Desconectar y volver a pedir credenciales"><i data-lucide="log-out" style="width:16px;height:16px;"></i> <span>Desconectar</span></button>
         </header>
@@ -986,6 +1076,43 @@
                         <h3 style="color:var(--xp-color);">Desafío Diario: Maestro de Tablas</h3>
                         <p style="opacity:0.8;">Completa 20 operaciones sin fallo para ganar bonus de XP.</p>
                     </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MI LUMI: TIENDA Y VESTIDOR -->
+        <div id="screen-lumi" class="screen">
+            <div class="glass-card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; padding:1.2rem 1.6rem;">
+                <div>
+                    <h2 style="margin:0; font-size:1.65rem;">🐶 Mi Lumi · Vestidor y Tienda</h2>
+                    <p style="opacity:0.72; font-size:0.86rem; margin-top:0.2rem;">Gana Bachichas jugando o desbloquea piezas gratis con tus logros</p>
+                </div>
+                <div style="display:flex; align-items:center; gap:0.8rem; flex-wrap:wrap;">
+                    <div style="display:flex; align-items:center; gap:0.45rem; background:rgba(245,158,11,0.18); border:1px solid rgba(251,191,36,0.45); padding:0.5rem 1rem; border-radius:16px; font-weight:800; color:#fde68a;">
+                        <span id="lumi-shop-bachicha-icon"></span>
+                        <span id="lumi-shop-balance" style="font-size:1.15rem;">0</span>
+                        <span style="font-size:0.8rem; opacity:0.85;">Bachichas</span>
+                    </div>
+                    <button class="btn" style="padding:0.55rem 1rem; font-size:0.82rem; background:var(--glass-strong);" onclick="app.switchScreen('home', document.querySelector('[data-nav=\'home\']'))">⬅ Volver</button>
+                </div>
+            </div>
+
+            <div class="lumi-shop-layout">
+                <div class="lumi-stage-card">
+                    <div id="lumi-stage-svg" style="cursor:pointer; display:flex; justify-content:center; margin-bottom:0.6rem;" onclick="app.pokeLumiStage()" title="Toca a Lumi"></div>
+                    <div style="display:flex; justify-content:center; gap:0.4rem; margin-bottom:0.9rem;">
+                        <button class="btn" style="padding:0.3rem 0.65rem; font-size:0.74rem; background:rgba(255,255,255,0.08);" onclick="app.setLumiStageMood('happy')">😊 Feliz</button>
+                        <button class="btn" style="padding:0.3rem 0.65rem; font-size:0.74rem; background:rgba(255,255,255,0.08);" onclick="app.setLumiStageMood('fire')">🔥 Racha</button>
+                        <button class="btn" style="padding:0.3rem 0.65rem; font-size:0.74rem; background:rgba(255,255,255,0.08);" onclick="app.setLumiStageMood('idle')">😌 Normal</button>
+                    </div>
+                    <div id="lumi-preview-bar" style="background:rgba(0,0,0,0.28); border:1px solid rgba(255,255,255,0.1); border-radius:16px; padding:0.85rem; font-size:0.85rem;">
+                        Toca cualquier accesorio para probárselo a Lumi.
+                    </div>
+                </div>
+
+                <div class="glass-card" style="padding:1.3rem;">
+                    <div id="lumi-slot-tabs" style="display:flex; gap:0.45rem; flex-wrap:wrap; background:rgba(0,0,0,0.3); padding:0.4rem; border-radius:16px; margin-bottom:1.2rem;"></div>
+                    <div id="lumi-items-grid" class="lumi-items-grid"></div>
                 </div>
             </div>
         </div>
@@ -1140,8 +1267,14 @@
 
             <!-- Zona de Juego Activa -->
             <div id="arcade-play-zone" style="display:none; text-align: center; max-width: 800px; margin: 0 auto;" class="glass-card">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 1.5rem;">
-                    <button class="btn" style="padding:0.5rem 1rem; font-size:0.7rem; background:var(--glass-strong);" onclick="app.switchScreen('arcade')">❌ Salir</button>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 1.5rem; gap:0.6rem; flex-wrap:wrap;">
+                    <div style="display:flex; align-items:center; gap:0.6rem;">
+                        <button class="btn" style="padding:0.5rem 1rem; font-size:0.7rem; background:var(--glass-strong);" onclick="app.switchScreen('arcade')">❌ Salir</button>
+                        <div id="arcade-lumi-wrap" class="arcade-lumi-wrap">
+                            <div id="arcade-lumi-box"></div>
+                            <span id="arcade-lumi-msg" class="arcade-lumi-msg"></span>
+                        </div>
+                    </div>
                     <div id="arcade-timer" style="font-size: 2.5rem; font-weight: 900; color: var(--secondary); font-variant-numeric: tabular-nums;">60.00</div>
                     <div id="arcade-input-selector" style="display:flex; gap:0.4rem; background:rgba(0,0,0,0.3); padding:0.3rem; border-radius:12px;">
                         <div class="segment active" data-i="pad" onclick="app.setInput('pad')">📱 Numpad</div>
@@ -1329,6 +1462,7 @@
                     </div>
                 </div>
                 <div id="arcade-results" style="display:none; margin-top:2rem; padding:2rem; border-top:1px solid var(--glass-border); text-align: center;">
+                    <div id="arcade-res-lumi" style="display:flex; justify-content:center; margin-bottom:0.6rem;"></div>
                     <h2 id="arcade-res-title" style="color:var(--xp-color); font-size:2.2rem; font-weight: 800; margin-bottom: 1.5rem;">¡Resultado Final!</h2>
                     <div style="display:flex; gap:2.5rem; justify-content:center; flex-wrap: wrap; margin:2rem 0;">
                         <div class="glass-card" style="padding: 1.5rem 2rem; min-width: 140px; background: rgba(255,255,255,0.02);">
@@ -1664,6 +1798,7 @@
     <script src="js/ortografia_db.js"></script>
     <script src="js/vocabulario_db.js"></script>
     <script src="js/memoria_db.js"></script>
+    <script src="js/lumi_catalog.js"></script>
     <script src="js/aventura/meta.js"></script>
     <script src="js/aventura/engine.js"></script>
     <script src="js/aventura/content.js"></script>
@@ -2616,10 +2751,12 @@
                                     <span style="color:#34d399; font-weight:800;" title="Hoy: ${this.esc(usageToday)} · Últimos 7 días: ${this.esc(usage7d)}">⏱️ ${this.esc(usageTotal)}</span>
                                     <span style="color:#fbbf24; font-weight:800;">🔥 ${Number(s.streak_count) || 0}d</span>
                                     <span style="color:#38bdf8; font-weight:800;">🧊 ${Number(s.streak_shields) || 0} esc.</span>
+                                    <span style="display:inline-flex; align-items:center; gap:0.28rem; color:#fcd34d; font-weight:800;" title="Bachichas">${window.LumiCatalog ? window.LumiCatalog.bachichaSvg(16) : '🪙'} ${Number(s.bachichas) || 0}</span>
                                     <span style="font-weight:800; font-size:1.1rem; color:white;">${Number(s.xp) || 0} XP</span>
                                     <div style="display:flex; gap:0.4rem;">
                                         <button class="btn" style="padding:0.3rem 0.7rem; font-size:0.75rem; background:rgba(255,255,255,0.08);" title="Cambiar Contraseña" onclick="event.stopPropagation(); app.adminUpdateStudentPassword('${sid}', '${uname}')">🔑</button>
                                         <button class="btn" style="padding:0.3rem 0.7rem; font-size:0.75rem; background:rgba(255,255,255,0.08);" title="Editar XP" onclick="event.stopPropagation(); app.adminUpdateStudentXP('${sid}', '${uname}')">💎</button>
+                                        <button class="btn" style="padding:0.3rem 0.7rem; font-size:0.75rem; background:rgba(245,158,11,0.16); color:#fcd34d;" title="Editar Bachichas" onclick="event.stopPropagation(); app.adminUpdateStudentBachichas('${sid}', '${uname}')">🪙</button>
                                         <button class="btn" style="padding:0.3rem 0.7rem; font-size:0.75rem; background:rgba(16,185,129,0.2); color:#34d399;" title="Supervisar" onclick="event.stopPropagation(); app.impersonateStudent('${uname}')">👀</button>
                                         <button class="btn" style="padding:0.3rem 0.7rem; font-size:0.75rem; background:rgba(239,68,68,0.2); color:#fca5a5;" title="Eliminar" onclick="event.stopPropagation(); app.adminDeleteStudent('${sid}', '${uname}')">🗑️</button>
                                     </div>
@@ -2691,6 +2828,7 @@
                         <div style="display:flex; flex-wrap:wrap; gap:0.6rem;">
                             <button class="btn" style="padding:0.5rem 1rem; font-size:0.8rem; background:linear-gradient(135deg, #8b5cf6, #ec4899);" onclick="app.adminUpdateStudentPassword('${sidSafe}', '${unameSafe}')">🔑 Resetear Contraseña</button>
                             <button class="btn" style="padding:0.5rem 1rem; font-size:0.8rem; background:linear-gradient(135deg, #f59e0b, #d97706);" onclick="app.adminUpdateStudentXP('${sidSafe}', '${unameSafe}')">💎 Modificar XP</button>
+                            <button class="btn" style="padding:0.5rem 1rem; font-size:0.8rem; background:linear-gradient(135deg, #fbbf24, #b45309); color:#1e1304; font-weight:800;" onclick="app.adminUpdateStudentBachichas('${sidSafe}', '${unameSafe}')">🪙 Bachichas</button>
                             ${!isStudentAdmin ? `<button class="btn" style="padding:0.5rem 1rem; font-size:0.8rem; background:linear-gradient(135deg, #10b981, #059669);" onclick="app.impersonateStudent('${unameSafe}')">👀 Ver como ${unameSafe}</button>` : ''}
                             ${!isStudentAdmin ? `<button class="btn" style="padding:0.5rem 1rem; font-size:0.8rem; background:rgba(239,68,68,0.2); color:#fca5a5; border:1px solid rgba(239,68,68,0.4);" onclick="app.adminDeleteStudent('${sidSafe}', '${unameSafe}')">🗑️ Borrar</button>` : ''}
                         </div>
@@ -2700,6 +2838,10 @@
                         <div style="background:rgba(255,255,255,0.04); border-radius:16px; padding:1rem; text-align:center;">
                             <div style="font-size:0.8rem; opacity:0.6;">XP Acumulado</div>
                             <div style="font-size:1.8rem; font-weight:800; color:#fbbf24;">${Number(s.xp) || 0}</div>
+                        </div>
+                        <div style="background:rgba(255,255,255,0.04); border-radius:16px; padding:1rem; text-align:center;">
+                            <div style="font-size:0.8rem; opacity:0.6; display:flex; align-items:center; justify-content:center; gap:0.3rem;">${window.LumiCatalog ? window.LumiCatalog.bachichaSvg(15) : '🪙'} Bachichas</div>
+                            <div style="font-size:1.8rem; font-weight:800; color:#fcd34d;">${Number(s.bachichas) || 0}</div>
                         </div>
                         <div style="background:rgba(255,255,255,0.04); border-radius:16px; padding:1rem; text-align:center;">
                             <div style="font-size:0.8rem; opacity:0.6;">Racha Actual</div>
@@ -2824,6 +2966,22 @@
                     await this.loadAdminStudents();
                 } catch(e) {
                     this.notify("❌ Error", "No se pudo actualizar el XP: " + e.message);
+                }
+            },
+
+            async adminUpdateStudentBachichas(studentId, studentUsername) {
+                const current = this.adminStudentsList?.find(x => x.id === studentId)?.bachichas ?? 0;
+                const valStr = prompt(`Introduce la nueva cantidad de Bachichas para ${studentUsername} (actual: ${current}):`, String(current));
+                if (valStr === null) return;
+                const val = parseInt(valStr.trim(), 10);
+                if (isNaN(val) || val < 0) return this.notify("❌ Error", "Las Bachichas deben ser un número entero mayor o igual a 0.");
+
+                try {
+                    const res = await window.LaraSec.adminSetStudentBachichas(studentId, val);
+                    this.notify("🪙 ¡Bachichas actualizadas!", `Las Bachichas de ${studentUsername} ahora son ${res.new_bachichas}.`);
+                    await this.loadAdminStudents();
+                } catch(e) {
+                    this.notify("❌ Error", "No se pudieron actualizar las Bachichas: " + e.message);
                 }
             },
 
@@ -3023,6 +3181,7 @@
                 if(id==='study') this.renderLibrary();
                 if(id==='social') this.renderSocial();
                 if(id==='stats') this.renderStats();
+                if(id==='lumi') this.renderLumiShop();
                 if(id==='papi') {
                     this.switchPapiTab('ai');
                     this.renderPapi();
@@ -3189,6 +3348,7 @@
 
                         this.curr.xp = profile.xp || 0;
                         this.curr.lvl = profile.level || Math.max(1, Math.floor((profile.xp || 0) / 250) + 1);
+                        this.curr.bachichas = Number(profile.bachichas) || 0;
                         this.curr.grade = profile.grade || '6º Primaria';
                         this.curr.avatar = profile.avatar || '⚡';
                         this.curr.streak = profile.streak_count || 1;
@@ -3246,6 +3406,7 @@
 
                         this.updateXP();
                         this.updateHeaderStreak();
+                        this.updateBachichasUI();
                         this.switchScreen('home', document.querySelector('[data-nav="home"]') || document.querySelector('[data-lucide="home"]').parentElement);
                     }
                 } catch(e) {
@@ -3384,10 +3545,11 @@
                 if(!this.curr.xp) this.curr.xp=0; if(!this.curr.lvl) this.curr.lvl=1; if(!this.curr.history) this.curr.history=[];
                 if(!this.curr.achievements) this.curr.achievements=[]; if(!this.curr.fails) this.curr.fails=[]; if(!this.curr.mastery) this.curr.mastery={};
                 if(!this.curr.mastery.calcula) this.curr.mastery.calcula = { '+': 1, '-': 1, '*': 1, '/': 1 };
+                if(this.curr.bachichas === undefined) this.curr.bachichas = 0;
                 this.save();
                 document.getElementById('sidebar-user-name').textContent = n;
                 document.getElementById('main-header').style.visibility='visible'; document.getElementById('sidebar').style.display='flex';
-                this.updateXP(); this.switchScreen('home', document.querySelector('[data-lucide="home"]').parentElement);
+                this.updateXP(); this.updateBachichasUI(); this.switchScreen('home', document.querySelector('[data-lucide="home"]').parentElement);
             },
 
             renderHome() {
@@ -3429,15 +3591,25 @@
                 const old = this.curr.lvl || 1;
                 const nL = Math.max(1, Math.floor(Math.max(0, this.curr.xp) / 250) + 1);
                 if(nL > old) { this.curr.lvl = nL; sfx.lvl(); this.notify(`✨ ¡NIVEL ${nL}!`, "¡Tu cerebro está imparable!"); expl(window.innerWidth/2, 100, '#fbbf24'); }
+                if((!this.cloudUser || this.impersonating === false && !window.LaraSec) && earned > 0) {
+                    this.curr.bachichas = (Number(this.curr.bachichas) || 0) + Math.max(1, Math.round(earned / 5));
+                    this.updateBachichasUI();
+                }
                 this.updateXP(); this.save();
                 if(this.cloudUser && !this.impersonating && window.LaraSec && earned > 0) {
                     window.LaraSec.awardXpFromSession({ sourceType: 'arcade', sourceRef: 'session', rawXp: earned })
                         .then((res) => {
                             this.curr.xp = res.new_xp;
                             this.curr.lvl = res.new_level;
+                            const gainedBach = res.granted_xp > 0 ? Math.max(1, Math.round(res.granted_xp / 5)) : 0;
+                            if (gainedBach > 0) {
+                                this.curr.bachichas = (Number(this.curr.bachichas) || 0) + gainedBach;
+                                this.cloudUser.bachichas = this.curr.bachichas;
+                            }
                             this.cloudUser.xp = res.new_xp;
                             this.cloudUser.level = res.new_level;
                             this.updateXP();
+                            this.updateBachichasUI();
                             localStorage.setItem('lara_cloud_session', JSON.stringify(this.cloudUser));
                         })
                         .catch((err) => { console.error('Error guardando XP en servidor:', err); });
@@ -3445,6 +3617,263 @@
             },
 
             notify(t, m) { const box = document.getElementById('notification-box'); const toast = document.createElement('div'); toast.className='toast'; toast.innerHTML=`<strong>${this.esc(t)}</strong><br><small>${this.esc(m)}</small>`; box.appendChild(toast); setTimeout(()=>toast.remove(), 4000); },
+
+            // --- MI LUMI: BACHICHAS, TIENDA Y MASCOTA REACTIVA ---
+            lumiShopSlot: 'coat',
+            lumiPreviewGear: null,
+            lumiStageMood: 'happy',
+            _arcadeLumiTimer: null,
+            _buyingLumi: false,
+
+            updateBachichasUI() {
+                const count = Math.max(0, Number(this.curr && this.curr.bachichas) || 0);
+                const iconEl = document.getElementById('header-bachicha-icon');
+                const cntEl = document.getElementById('header-bachichas-count');
+                if (iconEl && window.LumiCatalog && !iconEl.dataset.inited) {
+                    iconEl.innerHTML = window.LumiCatalog.bachichaSvg(19);
+                    iconEl.dataset.inited = '1';
+                }
+                if (cntEl) cntEl.textContent = String(count);
+
+                const shopIcon = document.getElementById('lumi-shop-bachicha-icon');
+                const shopBal = document.getElementById('lumi-shop-balance');
+                if (shopIcon && window.LumiCatalog && !shopIcon.dataset.inited) {
+                    shopIcon.innerHTML = window.LumiCatalog.bachichaSvg(22);
+                    shopIcon.dataset.inited = '1';
+                }
+                if (shopBal) shopBal.textContent = String(count);
+            },
+
+            renderLumiShop() {
+                const cat = window.LumiCatalog;
+                if (!cat) return;
+                this.updateBachichasUI();
+
+                const lumiState = cat.getUserLumiState();
+                const ctx = cat.getAchievementContext();
+                const activeGear = this.lumiPreviewGear
+                    ? { ...lumiState.equipped, [this.lumiPreviewGear.slot]: this.lumiPreviewGear.id }
+                    : lumiState.equipped;
+
+                const stageSvg = document.getElementById('lumi-stage-svg');
+                if (stageSvg) {
+                    stageSvg.innerHTML = cat.renderLumiSvg(this.lumiStageMood || 'happy', 150, activeGear);
+                }
+
+                const previewBar = document.getElementById('lumi-preview-bar');
+                if (previewBar) {
+                    if (this.lumiPreviewGear) {
+                        const prevItem = cat.getItem(this.lumiPreviewGear.id);
+                        const unlocked = cat.isItemUnlocked(prevItem, lumiState, ctx);
+                        if (prevItem && !unlocked && !prevItem.achievement) {
+                            previewBar.innerHTML = `<div style="display:flex; flex-direction:column; gap:0.5rem;">
+                                <div>Probando: <strong>${this.esc(prevItem.name)}</strong></div>
+                                <div style="display:flex; gap:0.45rem; justify-content:center; flex-wrap:wrap;">
+                                    <button class="btn" style="padding:0.42rem 0.9rem; font-size:0.8rem; background:linear-gradient(135deg,#f59e0b,#d97706); color:#1e1304; font-weight:800;" onclick="app.buyLumiItem('${prevItem.id}')">Comprar por ${prevItem.price} ${cat.bachichaSvg(15)}</button>
+                                    <button class="btn" style="padding:0.42rem 0.8rem; font-size:0.8rem; background:rgba(255,255,255,0.1);" onclick="app.clearLumiPreview()">Quitar prueba</button>
+                                </div>
+                            </div>`;
+                        } else if (prevItem && prevItem.achievement && !unlocked) {
+                            const prog = cat.evalAchievement(prevItem, ctx);
+                            previewBar.innerHTML = `<div>Probando: <strong>${this.esc(prevItem.name)}</strong><br><small style="color:#fbbf24;">🏆 ${this.esc(prog.label)} (${prog.cur}/${prog.max})</small></div>
+                                <button class="btn" style="margin-top:0.5rem; padding:0.35rem 0.8rem; font-size:0.78rem; background:rgba(255,255,255,0.1);" onclick="app.clearLumiPreview()">Quitar prueba</button>`;
+                        } else {
+                            previewBar.innerHTML = `Lumi lleva puesto tu estilo actual ✨`;
+                        }
+                    } else {
+                        const coatName = (cat.getItem(lumiState.equipped.coat) || {}).name || 'Clásico';
+                        previewBar.innerHTML = `Pelaje: <strong>${this.esc(coatName)}</strong> · Toca una prenda para probar o equipar.`;
+                    }
+                }
+
+                const tabsEl = document.getElementById('lumi-slot-tabs');
+                if (tabsEl) {
+                    tabsEl.innerHTML = cat.SLOTS.map((sl) => {
+                        const active = this.lumiShopSlot === sl.id;
+                        return `<button class="segment ${active ? 'active' : ''}" style="flex:1; min-width:95px; border:none; cursor:pointer; color:white; background:${active ? 'var(--primary)' : 'transparent'}; padding:0.5rem 0.7rem; border-radius:12px; font-weight:700; font-size:0.85rem;" onclick="app.selectLumiSlot('${sl.id}')">${sl.icon} ${sl.label}</button>`;
+                    }).join('');
+                }
+
+                const gridEl = document.getElementById('lumi-items-grid');
+                if (!gridEl) return;
+                const items = cat.ITEMS.filter((it) => it.slot === this.lumiShopSlot);
+                const balance = Math.max(0, Number(this.curr && this.curr.bachichas) || 0);
+
+                gridEl.innerHTML = items.map((item) => {
+                    const isEquipped = lumiState.equipped[item.slot] === item.id;
+                    const isPreviewing = this.lumiPreviewGear && this.lumiPreviewGear.id === item.id;
+                    const unlocked = cat.isItemUnlocked(item, lumiState, ctx);
+                    const previewEquipped = { ...cat.DEFAULT_EQUIPPED, [item.slot]: item.id };
+                    if (item.slot !== 'coat') previewEquipped.coat = lumiState.equipped.coat;
+                    const thumbSvg = cat.renderLumiSvg('happy', 66, previewEquipped);
+
+                    let actionHtml = '';
+                    if (isEquipped) {
+                        actionHtml = `<span style="display:inline-block; font-size:0.75rem; font-weight:800; color:#34d399; background:rgba(16,185,129,0.18); border:1px solid rgba(16,185,129,0.4); padding:0.28rem 0.65rem; border-radius:999px;">✅ Equipado</span>`;
+                    } else if (unlocked) {
+                        actionHtml = `<button class="btn" style="width:100%; justify-content:center; padding:0.4rem 0.6rem; font-size:0.78rem; background:linear-gradient(135deg,#8b5cf6,#6366f1);" onclick="event.stopPropagation(); app.previewOrEquipLumiItem('${item.id}')">${item.achievement ? '🎁 Equipar gratis' : '👕 Equipar'}</button>`;
+                    } else if (item.achievement) {
+                        const prog = cat.evalAchievement(item, ctx);
+                        const pct = Math.min(100, Math.round((prog.cur / Math.max(1, prog.max)) * 100));
+                        actionHtml = `<div style="font-size:0.71rem; color:#fcd34d; font-weight:700; line-height:1.25;">🏆 ${this.esc(prog.label)}</div>
+                            <div style="margin-top:0.32rem; background:rgba(255,255,255,0.1); border-radius:999px; height:6px; overflow:hidden;">
+                                <div style="height:100%; width:${pct}%; background:linear-gradient(90deg,#fbbf24,#f59e0b);"></div>
+                            </div>
+                            <div style="font-size:0.68rem; opacity:0.7; margin-top:0.2rem;">${prog.cur} / ${prog.max} · Gratis por logro</div>`;
+                    } else {
+                        const canAfford = balance >= item.price;
+                        actionHtml = `<button class="btn" style="width:100%; justify-content:center; padding:0.4rem 0.6rem; font-size:0.8rem; gap:0.3rem; ${canAfford ? 'background:linear-gradient(135deg,#f59e0b,#d97706); color:#1e1304; font-weight:800;' : 'background:rgba(255,255,255,0.08); color:#94a3b8;'}" onclick="event.stopPropagation(); app.buyLumiItem('${item.id}')">${cat.bachichaSvg(15)} ${item.price}</button>`;
+                    }
+
+                    return `<div class="lumi-item-card ${isEquipped ? 'equipped' : ''} ${isPreviewing ? 'previewing' : ''}" onclick="app.previewOrEquipLumiItem('${item.id}')">
+                        <div style="display:flex; justify-content:center; margin-bottom:0.45rem;">${thumbSvg}</div>
+                        <div style="font-weight:800; font-size:0.86rem; margin-bottom:0.45rem;">${this.esc(item.name)}</div>
+                        ${actionHtml}
+                    </div>`;
+                }).join('');
+            },
+
+            selectLumiSlot(slot) {
+                this.lumiShopSlot = slot;
+                this.renderLumiShop();
+            },
+
+            setLumiStageMood(mood) {
+                this.lumiStageMood = mood;
+                this.renderLumiShop();
+            },
+
+            pokeLumiStage() {
+                this.lumiStageMood = this.lumiStageMood === 'fire' ? 'happy' : 'fire';
+                sfx.ok();
+                this.renderLumiShop();
+            },
+
+            clearLumiPreview() {
+                this.lumiPreviewGear = null;
+                this.renderLumiShop();
+            },
+
+            previewOrEquipLumiItem(itemId) {
+                const cat = window.LumiCatalog;
+                if (!cat) return;
+                const item = cat.getItem(itemId);
+                if (!item) return;
+
+                const lumiState = cat.getUserLumiState();
+                const ctx = cat.getAchievementContext();
+                const unlocked = cat.isItemUnlocked(item, lumiState, ctx);
+
+                if (unlocked) {
+                    if (this.impersonating) {
+                        this.notify("👀 Modo Supervisión", "En modo supervisión no se modifican los datos del alumno.");
+                        return;
+                    }
+                    if (!lumiState.owned.includes(item.id)) lumiState.owned.push(item.id);
+                    lumiState.equipped[item.slot] = item.id;
+                    this.lumiPreviewGear = null;
+                    this.save();
+                    if (window.Adv && typeof Adv.saveProgress === 'function') Adv.saveProgress();
+                    if (window.Adv && typeof Adv.renderHomeWidget === 'function') Adv.renderHomeWidget();
+                    sfx.ok();
+                    this.renderLumiShop();
+                    return;
+                }
+
+                this.lumiPreviewGear = { slot: item.slot, id: item.id };
+                this.renderLumiShop();
+            },
+
+            async buyLumiItem(itemId) {
+                if (this._buyingLumi) return;
+                const cat = window.LumiCatalog;
+                if (!cat) return;
+                const item = cat.getItem(itemId);
+                if (!item || item.price <= 0) return;
+                if (this.impersonating) {
+                    return this.notify("👀 Modo Supervisión", "En modo supervisión no se modifican los datos del alumno.");
+                }
+
+                const lumiState = cat.getUserLumiState();
+                if (lumiState.owned.includes(item.id)) {
+                    return this.previewOrEquipLumiItem(item.id);
+                }
+
+                const balance = Math.max(0, Number(this.curr && this.curr.bachichas) || 0);
+                if (balance < item.price) {
+                    sfx.err();
+                    return this.notify("🪙 Te faltan Bachichas", `Necesitas ${item.price} Bachichas para "${item.name}". ¡Juega retos para ganar más!`);
+                }
+
+                this._buyingLumi = true;
+                try {
+                    if (this.cloudUser && window.LaraSec && typeof window.LaraSec.purchaseLumiItem === 'function') {
+                        const res = await window.LaraSec.purchaseLumiItem(item.id, item.price);
+                        this.curr.bachichas = Number(res.new_bachichas) || 0;
+                        this.cloudUser.bachichas = this.curr.bachichas;
+                        localStorage.setItem('lara_cloud_session', JSON.stringify(this.cloudUser));
+                        if (Array.isArray(res.owned)) {
+                            const merged = new Set([...(lumiState.owned || []), ...res.owned, item.id]);
+                            lumiState.owned = Array.from(merged);
+                        }
+                    } else {
+                        this.curr.bachichas = balance - item.price;
+                    }
+
+                    if (!lumiState.owned.includes(item.id)) lumiState.owned.push(item.id);
+                    lumiState.equipped[item.slot] = item.id;
+                    this.lumiPreviewGear = null;
+                    this.save();
+                    if (window.Adv && typeof Adv.saveProgress === 'function') Adv.saveProgress();
+                    if (window.Adv && typeof Adv.renderHomeWidget === 'function') Adv.renderHomeWidget();
+                    this.updateBachichasUI();
+                    this.renderLumiShop();
+                    sfx.lvl();
+                    expl(window.innerWidth / 2, window.innerHeight / 2, '#fbbf24');
+                    this.notify("🛍️ ¡Nuevo estilo para Lumi!", `Has conseguido "${item.name}".`);
+                } catch (e) {
+                    sfx.err();
+                    this.notify("❌ No se pudo comprar", e.message || "Error al procesar la compra.");
+                } finally {
+                    this._buyingLumi = false;
+                }
+            },
+
+            setArcadeLumi(mood, msg, sticky = false) {
+                const wrap = document.getElementById('arcade-lumi-wrap');
+                const box = document.getElementById('arcade-lumi-box');
+                const msgEl = document.getElementById('arcade-lumi-msg');
+                if (!wrap || !box) return;
+                if (this._arcadeLumiTimer) { clearTimeout(this._arcadeLumiTimer); this._arcadeLumiTimer = null; }
+                const svg = window.LumiCatalog
+                    ? window.LumiCatalog.renderLumiSvg(mood || 'idle', 54)
+                    : (window.Adv && Adv.lumiSvg ? Adv.lumiSvg(mood || 'idle', 54) : '');
+                box.innerHTML = svg;
+                wrap.classList.remove('react-happy', 'react-fire', 'react-sad');
+                if (mood === 'happy') wrap.classList.add('react-happy');
+                else if (mood === 'fire') wrap.classList.add('react-fire');
+                else if (mood === 'sad') wrap.classList.add('react-sad');
+
+                if (msgEl) {
+                    msgEl.textContent = msg || '';
+                    msgEl.style.display = msg ? 'inline-block' : 'none';
+                }
+                if (!sticky && mood !== 'idle') {
+                    this._arcadeLumiTimer = setTimeout(() => {
+                        this.setArcadeLumi('idle', '', true);
+                    }, 1500);
+                }
+            },
+
+            showArcadeResultsLumi(mood = 'fire') {
+                if (this._arcadeLumiTimer) { clearTimeout(this._arcadeLumiTimer); this._arcadeLumiTimer = null; }
+                const resBox = document.getElementById('arcade-res-lumi');
+                if (!resBox) return;
+                const svg = window.LumiCatalog
+                    ? window.LumiCatalog.renderLumiSvg(mood, 112)
+                    : (window.Adv && Adv.lumiSvg ? Adv.lumiSvg(mood, 112) : '');
+                resBox.innerHTML = svg;
+            },
 
             // --- APRENDO JUGANDO ---
             memCfg: { mode: 'classic', pairs: 8 },
@@ -3543,11 +3972,14 @@
                     consecutiveSlow: 0
                 };
                 
-                // Reset de la UI personalizada de Explora
+                // Reset de la UI personalizada de Explora y Lumi
                 const extraStats = document.getElementById('explora-extra-stats');
                 if(extraStats) extraStats.style.display = 'none';
                 const resTitle = document.getElementById('arcade-res-title');
                 if(resTitle) resTitle.textContent = "¡Resultado Final!";
+                const resLumi = document.getElementById('arcade-res-lumi');
+                if(resLumi) resLumi.innerHTML = '';
+                this.setArcadeLumi('idle', '', true);
                 
                 document.getElementById('arcade-menu').style.display = 'none';
                 document.getElementById('arcade-config-math').style.display = 'none';
@@ -3702,6 +4134,7 @@
                     this.streak++;
                     this.ortografiaWrongStreak = 0;
                     expl(window.innerWidth/2, window.innerHeight/2, '#10b981');
+                    this.setArcadeLumi(this.streak >= 3 ? 'fire' : 'happy', this.streak >= 3 ? '🔥 ¡En racha!' : '✨ ¡Bien!');
                     this.addXP(10 + (this.ortografiaLevel - 1) * 3);
                     if (this.streak >= 5) this.unlockBadge('target');
 
@@ -3716,6 +4149,7 @@
                     if (btnEl) btnEl.style.background = 'var(--error)';
                     this.streak = 0;
                     this.ortografiaWrongStreak++;
+                    this.setArcadeLumi('sad', '💪 ¡Casi!');
                     document.getElementById('arcade-feedback').textContent = `¡Era: ${this.currOrtografiaQ.a}!`;
                     setTimeout(() => document.getElementById('arcade-feedback').textContent = '', 1400);
                     if (tip) tip.textContent = `💡 ${this.currOrtografiaQ.desc}`;
@@ -3817,6 +4251,7 @@
                     this.streak++;
                     this.vocabWrongStreak = 0;
                     expl(window.innerWidth/2, window.innerHeight/2, '#10b981');
+                    this.setArcadeLumi(this.streak >= 3 ? 'fire' : 'happy', this.streak >= 3 ? '🔥 ¡En racha!' : '✨ ¡Bien!');
                     this.addXP(10 + (this.vocabularioLevel - 1) * 3);
                     if (this.streak >= 5) this.unlockBadge('target');
 
@@ -3831,6 +4266,7 @@
                     if (btnEl) btnEl.style.background = 'var(--error)';
                     this.streak = 0;
                     this.vocabWrongStreak++;
+                    this.setArcadeLumi('sad', '💪 ¡Casi!');
                     document.getElementById('arcade-feedback').textContent = `¡Era: ${this.currVocabQ.a}!`;
                     setTimeout(() => document.getElementById('arcade-feedback').textContent = '', 1400);
                     if (tip) tip.textContent = `💡 ${this.currVocabQ.desc}`;
@@ -3936,6 +4372,7 @@
                         
                         this.memPairsMatched++;
                         document.getElementById('mem-pairs').textContent = `${this.memPairsMatched} / ${this.memTotalPairs}`;
+                        this.setArcadeLumi('happy', '🧠 ¡Pareja!');
                         
                         this.memFlippedCards = [];
                         
@@ -3944,6 +4381,7 @@
                         }
                     } else {
                         this.memLock = true;
+                        this.setArcadeLumi('sad', '🧐 ¡Sigue buscando!');
                         setTimeout(() => {
                             sfx.err();
                             card1.classList.remove('flipped');
@@ -3983,6 +4421,7 @@
                 
                 document.getElementById('res-score').textContent = `${this.memAttempts} Intentos`;
                 document.getElementById('res-time').textContent = `${(this.totalTime / 1000).toFixed(1)}s`;
+                this.showArcadeResultsLumi('fire');
                 
                 // Push to rich history
                 this.curr.history.push({
@@ -4138,10 +4577,11 @@
                     btn.onclick = () => {
                         if(opt.isCorrect) {
                             sfx.ok(); this.exploraIdx++;
+                            this.setArcadeLumi('happy', '📖 ¡Genial!');
                             if(this.exploraIdx < totalQ) this.renderExploraQuiz();
                             else this.endExplora(true);
                         } else {
-                            sfx.err(); this.endExplora(false);
+                            sfx.err(); this.setArcadeLumi('sad', '💪 ¡A repasar!'); this.endExplora(false);
                         }
                     };
                     opts.appendChild(btn);
@@ -4204,6 +4644,7 @@
                     
                     this.notify("📖 ¡Gran Comprensión!", `Has leído a ${ppm} palabras por minuto. ¡Eres genial!`);
                     this.unlockBadge('book');
+                    this.showArcadeResultsLumi('fire');
                     this.save();
                 } else {
                     this.notify("🤔 Reintento de Lectura", "Se nos ha escapado un detalle del quiz. ¡Volvamos a leer para resolverlo!");
@@ -4241,12 +4682,13 @@
                 if(ok) { 
                     sfx.ok(); this.streak++; this.sCorr++; this.opsDone++; this.totalTime += time;
                     expl(window.innerWidth/2, window.innerHeight/2, '#10b981'); 
+                    this.setArcadeLumi(this.streak >= 3 ? 'fire' : 'happy', this.streak >= 3 ? '🔥 ¡En racha!' : '✨ ¡Bien!');
                     this.curr.history.push({d:new Date().toISOString(), ok:true, t:time}); 
                     this.addXP(Math.max(5, Math.round(15*(3000/Math.max(time, 500))))); 
                     if(time < 1500) this.unlockBadge('bolt'); if(this.streak >= 10) this.unlockBadge('target'); 
                     if(this.mode==='sprint') document.getElementById('arcade-timer').textContent = `${this.opsDone} / 20`;
                 } else { 
-                    sfx.err(); this.streak=0; document.getElementById('arcade-feedback').textContent=`Era ${this.cOp.ans}`; 
+                    sfx.err(); this.streak=0; this.setArcadeLumi('sad', '💪 ¡Casi!'); document.getElementById('arcade-feedback').textContent=`Era ${this.cOp.ans}`; 
                     setTimeout(()=>document.getElementById('arcade-feedback').textContent='', 1000); 
                     this.curr.fails.push([this.cOp.a + " " + (this.cOp.t==='*'?'×':this.cOp.t) + " " + this.cOp.b, this.cOp.ans.toString()]); 
                     if(this.curr.fails.length > 30) this.curr.fails.shift(); 
@@ -4367,6 +4809,7 @@
                     });
                     this.save();
                 }
+                this.showArcadeResultsLumi(this.sCorr > 0 ? 'fire' : 'happy');
             },
             // --- JUEGO DE SOLUCIONES (PROBLEMAS) ---
             startProblemas() {
@@ -4643,6 +5086,7 @@
                     
                     this.sCorr++;
                     this.addXP(40);
+                    this.setArcadeLumi('fire', '🎯 ¡Resuelto!');
                     this.notify("✨ ¡Problema Resuelto!", "¡Excelente razonamiento! Pasamos al siguiente.");
                     
                     // Avanzar problema
@@ -4654,6 +5098,7 @@
                 } else {
                     // Incorrecto
                     sfx.err();
+                    this.setArcadeLumi('sad', '💡 ¡Usa la pista!');
                     this.notify("Respuesta Incorrecta", "Revisa tus operaciones. ¡Puedes leer la Pista para ayudarte!");
                     
                     // Devolver ficha de la ranura final al pool

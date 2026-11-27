@@ -55,6 +55,13 @@ A.metaSt = function () {
   if (!m.quests || m.quests.date !== td) {
     m.quests = { date: td, lessons: 0, maxCombo: 0, sprints: 0, chest: false };
   }
+  if (!m.lumi || typeof m.lumi !== 'object') {
+    m.lumi = {
+      equipped: (window.LumiCatalog && window.LumiCatalog.DEFAULT_EQUIPPED) ? { ...window.LumiCatalog.DEFAULT_EQUIPPED } : { coat: 'coat_classic', hat: 'hat_none', glasses: 'glasses_none', outfit: 'outfit_collar', aura: 'aura_none' },
+      owned: ['coat_classic', 'hat_none', 'glasses_none', 'outfit_collar', 'aura_none'],
+      chestsOpened: 0
+    };
+  }
   if (m.lastDate !== td) {
     m.hearts = A.MAX_HEARTS;
     m.lastDate = td;
@@ -255,7 +262,8 @@ A.applyCloudProfile = function (profile, exactCloud = false) {
       lastDate: cm.lastDate || td,
       inbox: Array.isArray(cm.inbox) ? cm.inbox : [],
       exams: Array.isArray(cm.exams) ? cm.exams : [],
-      quests
+      quests,
+      lumi: (cm.lumi && typeof cm.lumi === 'object') ? cm.lumi : undefined
     };
     curr.fails = (profile.progress && Array.isArray(profile.progress.fails))
       ? JSON.parse(JSON.stringify(profile.progress.fails))
@@ -289,6 +297,15 @@ A.applyCloudProfile = function (profile, exactCloud = false) {
         lm.quests.chest = !!(lm.quests.chest || cm.quests.chest);
       }
       if (cm.lastDate === td && typeof cm.hearts === 'number') lm.hearts = cm.hearts;
+      if (cm.lumi && typeof cm.lumi === 'object') {
+        if (!lm.lumi || typeof lm.lumi !== 'object') lm.lumi = { equipped: {}, owned: [], chestsOpened: 0 };
+        const mergedOwned = new Set([...(Array.isArray(lm.lumi.owned) ? lm.lumi.owned : []), ...(Array.isArray(cm.lumi.owned) ? cm.lumi.owned : [])]);
+        lm.lumi.owned = Array.from(mergedOwned);
+        if (cm.lumi.equipped && typeof cm.lumi.equipped === 'object') {
+          lm.lumi.equipped = { ...(lm.lumi.equipped || {}), ...cm.lumi.equipped };
+        }
+        lm.lumi.chestsOpened = Math.max(Number(lm.lumi.chestsOpened) || 0, Number(cm.lumi.chestsOpened) || 0);
+      }
 
       if (Array.isArray(cm.achievements)) {
         const mergedBadges = new Set([...(curr.achievements || []), ...cm.achievements]);
@@ -545,7 +562,10 @@ A.toast = (t, m) => { if (window.app) window.app.notify(t, m); };
 /* =========================================================
    MASCOTA ANIMADA PERRITO SALCHICHA GORDITO (SVG EXPRESIVO)
    ========================================================= */
-function lumiSvg(mood, size) {
+function lumiSvg(mood, size, overrideGear) {
+  if (window.LumiCatalog && typeof window.LumiCatalog.renderLumiSvg === 'function') {
+    return window.LumiCatalog.renderLumiSvg(mood, size, overrideGear);
+  }
   const sz = size || 74;
   const isHappy = mood === 'happy' || mood === 'fire';
   const isSad = mood === 'sad';
@@ -717,6 +737,8 @@ function ensureCss() {
 .adv-lumi-svg .lumi-wing-r{animation:lumiWingR 2s ease-in-out infinite;transform-origin:66px 38px}
 .adv-lumi-svg .lumi-tail{animation:lumiTail 0.6s ease-in-out infinite;transform-origin:22px 68px}
 .adv-lumi-svg.mood-happy .lumi-tail,.adv-lumi-svg.mood-fire .lumi-tail{animation:lumiTail 0.28s ease-in-out infinite;transform-origin:22px 68px}
+.adv-lumi-svg .lumi-cape{animation:lumiCape 1.4s ease-in-out infinite;transform-origin:60px 62px}
+@keyframes lumiCape{0%,100%{transform:rotate(0deg) scaleX(1)}50%{transform:rotate(-5deg) scaleX(1.04)}}
 @keyframes lumiFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 @keyframes lumiJump{0%,100%{transform:translateY(0) scale(1)}45%{transform:translateY(-14px) scale(1.07,.95)}}
 @keyframes lumiTilt{0%{transform:rotate(0)}35%{transform:rotate(-8deg)}75%{transform:rotate(6deg)}100%{transform:rotate(0)}}
@@ -1841,7 +1863,7 @@ A.renderHomeWidget = function () {
     <div class="dash-grid" style="margin-top:.5rem">
       <div class="glass-card" style="background:linear-gradient(135deg,rgba(139,92,246,.22),rgba(236,72,153,.15));border:2px solid rgba(139,92,246,.45);display:flex;flex-direction:column;justify-content:space-between;gap:1rem">
         <div style="display:flex;align-items:center;gap:1rem">
-          ${lumiSvg('happy', 76)}
+          <div style="cursor:pointer;flex-shrink:0;" title="Vestir a Lumi" onclick="Adv.sfx.tap();if(window.app)app.switchScreen('lumi')">${lumiSvg('happy', 82)}</div>
           <div>
             <span class="adv-chip" style="background:rgba(0,0,0,.35);color:${nxt.sub.color}">${nxt.sub.icon} ${nxt.sub.short} · Misión ${nxt.m.mission.replace('Misión ','')}</span>
             <h2 style="margin:.35rem 0 .2rem;font-size:1.45rem">${nxt.m.title}</h2>
@@ -1851,13 +1873,14 @@ A.renderHomeWidget = function () {
         <div style="display:flex;gap:.6rem;flex-wrap:wrap">
           <button class="adv-main" style="flex:1;--c:${nxt.sub.color};padding:.85rem" onclick="Adv.sfx.tap();Adv.resumeNext(${nxt.m.id},${nxt.k},'${nxt.sub.key}')">🚀 ¡Continuar Aventura!</button>
           <button class="adv-tool-btn recharge" onclick="Adv.sfx.tap();Adv.openHeartSprint(()=>Adv.renderHomeWidget())">❤️ ${A.hearts()}/${A.MAX_HEARTS} · Recargar</button>
+          <button class="adv-tool-btn inbox" onclick="Adv.sfx.tap();if(window.app)app.switchScreen('lumi')">✨ Vestir a Lumi</button>
         </div>
       </div>
 
       <div class="glass-card" style="padding:1.4rem">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.8rem">
           <h3 style="margin:0">🎯 Misiones Diarias</h3>
-          <span style="font-size:.78rem;opacity:.65">Premio: 🎁 Cofre +75 XP</span>
+          <span style="font-size:.78rem;opacity:.65">Premio: 🎁 +75 XP y +25 Bachichas</span>
         </div>
         ${qList.map(it => {
           const pct = Math.round((it.cur / it.max) * 100);
@@ -1869,7 +1892,7 @@ A.renderHomeWidget = function () {
             </div>
           </div>`;
         }).join('')}
-        ${allDone && !q.chest ? `<button class="adv-main" style="margin-top:.5rem;background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#111" onclick="Adv.claimDailyChest()">🎁 ¡Abrir Cofre Diario (+75 XP y +1 🧊)!</button>` :
+        ${allDone && !q.chest ? `<button class="adv-main" style="margin-top:.5rem;background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#111" onclick="Adv.claimDailyChest()">🎁 ¡Abrir Cofre Diario (+75 XP, +25 Bachichas y +1 🧊)!</button>` :
           (q.chest ? `<div style="text-align:center;color:#34d399;font-weight:800;font-size:.88rem;margin-top:.5rem">🎉 ¡Cofre Diario de hoy completado y abierto!</div>` : '')}
       </div>
     </div>`;
@@ -1880,27 +1903,40 @@ A.resumeNext = function (id, k, subKey) {
   if (window.app) window.app.switchScreen('aventura', navEl);
   setTimeout(() => A.clickNode(id, k), 120);
 };
-A.claimDailyChest = function () {
+A.claimDailyChest = async function () {
   if (window.app && window.app.impersonating) {
     A.toast('👀 Modo Supervisión', 'En modo supervisión no se modifican los datos del alumno.');
     return;
   }
-  const q = A.metaSt().quests;
+  const meta = A.metaSt();
+  const q = meta.quests;
   if (q.chest) return;
   q.chest = true;
+  if (!meta.lumi || typeof meta.lumi !== 'object') meta.lumi = { equipped: {}, owned: [], chestsOpened: 0 };
+  meta.lumi.chestsOpened = (Number(meta.lumi.chestsOpened) || 0) + 1;
   A.addHearts(A.MAX_HEARTS);
   if (window.app) {
     window.app.addXP(75);
-    if (window.app.cloudUser && (window.app.cloudUser.streak_shields || 0) < 3) {
-      window.app.cloudUser.streak_shields = (window.app.cloudUser.streak_shields || 0) + 1;
-      if (typeof sb !== 'undefined' && sb) sb.from('profiles').update({ streak_shields: window.app.cloudUser.streak_shields }).eq('id', window.app.cloudUser.id).then(() => {});
-      window.app.updateHeaderStreak();
+    if (window.LaraSec && typeof window.LaraSec.claimDailyChestBonus === 'function') {
+      try {
+        const res = await window.LaraSec.claimDailyChestBonus();
+        if (window.app.cloudUser) {
+          window.app.cloudUser.bachichas = res.new_bachichas;
+          window.app.cloudUser.streak_shields = res.new_shields;
+        }
+        if (window.app.curr) {
+          window.app.curr.bachichas = res.new_bachichas;
+          window.app.curr.shields = res.new_shields;
+        }
+        window.app.updateBachichasUI && window.app.updateBachichasUI();
+        window.app.updateHeaderStreak();
+      } catch {}
     }
   }
   A.saveProgress();
   A.sfx.done();
   A.confetti();
-  A.toast('🎁 ¡Cofre Diario Abierto!', 'Has ganado +75 XP, vidas al máximo y +1 🧊 Protector de Racha.');
+  A.toast('🎁 ¡Cofre Diario Abierto!', 'Has ganado +75 XP, +25 Bachichas, vidas al máximo y +1 🧊.');
   A.renderHomeWidget();
 };
 
