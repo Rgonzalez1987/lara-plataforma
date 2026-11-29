@@ -1,0 +1,24 @@
+name: Supabase Keep-Alive
+
+on:
+  schedule:
+    - cron: '17 8,20 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping-supabase:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call public.health_check() RPC
+        env:
+          SUPABASE_URL: https://qqoqdmvmghizjuvprlrs.supabase.co
+          SUPABASE_PUBLISHABLE_KEY: sb_publishable_aizx6W_FLhSDTcODzVXZYQ_eArs9ihu
+        run: |
+          response=$(curl -sS --fail-with-body --max-time 20 -X POST \
+            -H "apikey: ${SUPABASE_PUBLISHABLE_KEY}" \
+            -H "Content-Type: application/json" \
+            "${SUPABASE_URL}/rest/v1/rpc/health_check")
+          echo "Response: ${response}"
+          echo "${response}" | grep -q '"status"[[:space:]]*:[[:space:]]*"ok"'
