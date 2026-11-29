@@ -1,3 +1,21 @@
+import Chart from 'chart.js/auto';
+import {
+  BarChart3,
+  Book,
+  Flame,
+  Home,
+  Library,
+  LogOut,
+  Map,
+  RefreshCw,
+  ShieldCheck,
+  Sparkles,
+  Square,
+  Target,
+  Trophy,
+  Zap,
+  createIcons,
+} from 'lucide';
 import { escapeHtml, sanitizePedagogicalHtml } from './core/sanitize';
 import { getSupabaseClient } from './core/supabase';
 import { getCurrentProfile, loginWithUsername, logout } from './services/auth.service';
@@ -51,12 +69,36 @@ const LaraSec = {
   adminGetUsageSummary,
 };
 
+const lucideIcons = {
+  Sparkles,
+  Home,
+  Map,
+  Zap,
+  Library,
+  Trophy,
+  BarChart3,
+  ShieldCheck,
+  LogOut,
+  Square,
+  RefreshCw,
+  Flame,
+  Book,
+  Target,
+};
+
+const lucideBridge = {
+  createIcons: (options?: Parameters<typeof createIcons>[0]) =>
+    createIcons({ icons: lucideIcons, ...options }),
+};
+
 declare global {
   interface Window {
     sb?: ReturnType<typeof getSupabaseClient>;
     LaraSec?: typeof LaraSec;
     escapeHtml?: typeof escapeHtml;
     sanitizePedagogicalHtml?: typeof sanitizePedagogicalHtml;
+    Chart?: typeof Chart;
+    lucide?: typeof lucideBridge;
   }
 }
 
@@ -64,3 +106,5 @@ window.sb = sb;
 window.LaraSec = LaraSec;
 window.escapeHtml = escapeHtml;
 window.sanitizePedagogicalHtml = sanitizePedagogicalHtml;
+window.Chart = Chart;
+window.lucide = lucideBridge;
