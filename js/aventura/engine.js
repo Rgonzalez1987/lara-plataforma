@@ -1946,8 +1946,19 @@ A.claimDailyChest = async function () {
 A.renderMetricsReportHtml = function (metrics, progress, fallbackFails) {
   const mt = metrics || {};
   const td = todayStr();
-  const todayMin = Math.round(((mt.daily && mt.daily[td]) || 0) / 60 * 10) / 10;
-  const totalMin = Math.round((mt.totalSec || 0) / 60);
+  const fmtDur = (totalSeconds) => {
+    const sec = Math.max(0, Math.floor(Number(totalSeconds) || 0));
+    if (sec === 0) return '0m';
+    if (sec < 60) return `${sec}s`;
+    if (sec < 3600) return `${Math.floor(sec / 60)}m`;
+    const h = Math.floor(sec / 3600);
+    const m = Math.floor((sec % 3600) / 60);
+    return m > 0 ? `${h}h ${m}m` : `${h}h`;
+  };
+  const todaySec = (mt.daily && mt.daily[td]) || 0;
+  const totalSec = mt.totalSec || 0;
+  const todayFmt = fmtDur(todaySec);
+  const totalFmt = fmtDur(totalSec);
   const qCount = (mt.questions && mt.questions.count) || 0;
   const avgQ = qCount ? Math.round(((mt.questions.totalSec || 0) / qCount) * 10) / 10 : 0;
   const impCount = (mt.questions && mt.questions.impulsiveCount) || 0;
@@ -1979,8 +1990,8 @@ A.renderMetricsReportHtml = function (metrics, progress, fallbackFails) {
 
   return `
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.75rem;margin-bottom:1.2rem">
-      <div style="background:rgba(255,255,255,.04);border-radius:14px;padding:.85rem;text-align:center"><div style="font-size:.75rem;opacity:.6">Hoy / Total</div><div style="font-size:1.3rem;font-weight:800;color:#38bdf8">${todayMin}m / ${totalMin}m</div></div>
-      <div style="background:rgba(255,255,255,.04);border-radius:14px;padding:.85rem;text-align:center"><div style="font-size:.75rem;opacity:.6">Media / Pregunta</div><div style="font-size:1.3rem;font-weight:800;color:#a78bfa">${avgQ}s</div></div>
+      <div style="background:rgba(255,255,255,.04);border-radius:14px;padding:.85rem;text-align:center" title="Solo tiempo respondiendo ejercicios en Aventura 6.º (no incluye otros juegos, teoría ni menús)"><div style="font-size:.75rem;opacity:.6">📝 En Preguntas (Hoy / Total)</div><div style="font-size:1.3rem;font-weight:800;color:#38bdf8">${todayFmt} / ${totalFmt}</div><div style="font-size:.7rem;opacity:.6;margin-top:.2rem">Solo Aventura 6.º · ${qCount} resp.</div></div>
+      <div style="background:rgba(255,255,255,.04);border-radius:14px;padding:.85rem;text-align:center"><div style="font-size:.75rem;opacity:.6">Media / Pregunta</div><div style="font-size:1.3rem;font-weight:800;color:#a78bfa">${avgQ}s</div><div style="font-size:.7rem;opacity:.6;margin-top:.2rem">Tiempo medio de respuesta</div></div>
       <div style="background:rgba(255,255,255,.04);border-radius:14px;padding:.85rem;text-align:center"><div style="font-size:.75rem;opacity:.6">Misiones 6.º</div><div style="font-size:1.3rem;font-weight:800;color:#34d399">${doneMissions}/40</div></div>
       <div style="background:rgba(255,255,255,.04);border-radius:14px;padding:.85rem;text-align:center"><div style="font-size:.75rem;opacity:.6">Alertas (&lt;2s / &gt;25s)</div><div style="font-size:1.3rem;font-weight:800;color:#fbbf24">⚡${impCount} · 🐢${stuckCount}</div></div>
     </div>
