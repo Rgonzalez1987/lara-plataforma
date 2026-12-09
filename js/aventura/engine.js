@@ -46,12 +46,13 @@ A.st = function () {
 A.metaSt = function () {
   const c = window.app && window.app.curr;
   const td = todayStr();
-  if (!c) return { hearts: 5, lastDate: td, inbox: [], exams: [], quests: { date: td, lessons: 0, maxCombo: 0, sprints: 0, chest: false } };
-  if (!c.advMeta) c.advMeta = { hearts: 5, lastDate: td, inbox: [], exams: [], quests: { date: td, lessons: 0, maxCombo: 0, sprints: 0, chest: false } };
+  if (!c) return { hearts: 5, lastDate: td, inbox: [], exams: [], weeklySnapshots: [], quests: { date: td, lessons: 0, maxCombo: 0, sprints: 0, chest: false } };
+  if (!c.advMeta) c.advMeta = { hearts: 5, lastDate: td, inbox: [], exams: [], weeklySnapshots: [], quests: { date: td, lessons: 0, maxCombo: 0, sprints: 0, chest: false } };
   const m = c.advMeta;
   if (typeof m.hearts !== 'number') m.hearts = 5;
   if (!Array.isArray(m.inbox)) m.inbox = [];
   if (!Array.isArray(m.exams)) m.exams = [];
+  if (!Array.isArray(m.weeklySnapshots)) m.weeklySnapshots = [];
   if (!m.quests || m.quests.date !== td) {
     m.quests = { date: td, lessons: 0, maxCombo: 0, sprints: 0, chest: false };
   }
@@ -128,9 +129,11 @@ A.recordTimeMetric = function (missionId, qHtml, sec, ok) {
     if (mt.alerts.length > 25) mt.alerts = mt.alerts.slice(-25);
   }
 };
-A.recordExamResult = function (title, subject, nota, ft, total) {
+A.recordExamResult = function (title, subject, nota, ft, total, missionId) {
   const m = A.metaSt();
-  m.exams.push({ title, subject, nota, ft, total, d: new Date().toISOString() });
+  const entry = { title, subject, nota, ft, total, d: new Date().toISOString() };
+  if (missionId) entry.missionId = Number(missionId);
+  m.exams.push(entry);
   if (m.exams.length > 25) m.exams = m.exams.slice(-25);
   A.saveProgress();
 };
@@ -188,8 +191,15 @@ A.hasContent = id => !!(A.content[id] && A.content[id].stations && A.content[id]
 A.buildCloudPayload = function () {
   const c = window.app && window.app.curr;
   if (!c) return null;
+  if (typeof A.recordWeeklySnapshot === 'function') {
+    try { A.recordWeeklySnapshot(A.metaSt(), c.adv || {}); } catch {}
+  }
   const metaCopy = JSON.parse(JSON.stringify(A.metaSt()));
-  metaCopy.history = Array.isArray(c.history) ? JSON.parse(JSON.stringify(c.history.slice(-100))) : [];
+  const rawHist = Array.isArray(c.history) ? c.history : [];
+  const typedHist = rawHist.filter(h => h && h.type).slice(-80);
+  const rawOpsHist = rawHist.filter(h => h && !h.type).slice(-20);
+  const mergedHist = [...typedHist, ...rawOpsHist].sort((a, b) => String(a.d || '').localeCompare(String(b.d || '')));
+  metaCopy.history = JSON.parse(JSON.stringify(mergedHist));
   metaCopy.achievements = Array.isArray(c.achievements) ? c.achievements.slice() : [];
   metaCopy.mastery = c.mastery
     ? JSON.parse(JSON.stringify(c.mastery))
@@ -265,7 +275,8 @@ A.applyCloudProfile = function (profile, exactCloud = false) {
       inbox: Array.isArray(cm.inbox) ? cm.inbox : [],
       exams: Array.isArray(cm.exams) ? cm.exams : [],
       quests,
-      lumi: (cm.lumi && typeof cm.lumi === 'object') ? cm.lumi : undefined
+      lumi: (cm.lumi && typeof cm.lumi === 'object') ? cm.lumi : undefined,
+      weeklySnapshots: Array.isArray(cm.weeklySnapshots) ? cm.weeklySnapshots : []
     };
     curr.fails = (profile.progress && Array.isArray(profile.progress.fails))
       ? JSON.parse(JSON.stringify(profile.progress.fails))
@@ -292,6 +303,15 @@ A.applyCloudProfile = function (profile, exactCloud = false) {
       const lm = A.metaSt();
       if (Array.isArray(cm.exams) && cm.exams.length >= (lm.exams || []).length) lm.exams = cm.exams;
       if (Array.isArray(cm.inbox) && cm.inbox.length > 0 && lm.inbox.length === 0) lm.inbox = cm.inbox;
+      if (Array.isArray(cm.weeklySnapshots) && cm.weeklySnapshots.length > 0) {
+        const snapMap = {};
+        (lm.weeklySnapshots || []).forEach(s => { if (s && s.weekKey) snapMap[s.weekKey] = s; });
+        cm.weeklySnapshots.forEach(s => {
+          if (!s || !s.weekKey) return;
+          if (!snapMap[s.weekKey] || (Number(s.ts) || 0) >= (Number(snapMap[s.weekKey].ts) || 0)) snapMap[s.weekKey] = s;
+        });
+        lm.weeklySnapshots = Object.values(snapMap).sort((a, b) => String(a.weekKey).localeCompare(String(b.weekKey))).slice(-12);
+      }
       if (cm.quests && cm.quests.date === td) {
         lm.quests.lessons = Math.max(lm.quests.lessons || 0, cm.quests.lessons || 0);
         lm.quests.maxCombo = Math.max(lm.quests.maxCombo || 0, cm.quests.maxCombo || 0);
@@ -1483,7 +1503,7 @@ function finish() {
     const notaStr = nota.toFixed(1).replace('.', ',');
     const calif = nota >= 9 ? '🏆 SOBRESALIENTE' : nota >= 7 ? '🌟 NOTABLE' : nota >= 6 ? '👍 BIEN' : nota >= 5 ? '✔️ SUFICIENTE' : '💪 NECESITA REPASAR';
     const col = nota >= 7 ? '#10b981' : nota >= 5 ? '#f59e0b' : '#ef4444';
-    A.recordExamResult(S.cfg.title, S.cfg.subjectName || 'General', nota, S.ft, unique);
+    A.recordExamResult(S.cfg.title, S.cfg.subjectName || 'General', nota, S.ft, unique, S.cfg.missionId || null);
     const failsHtml = S.failedLog.length ? `<div style="text-align:left;margin-top:1.2rem"><h4 style="margin-bottom:.6rem;color:#fca5a5">📋 Repaso de las preguntas falladas (${S.failedLog.length}):</h4>` +
       S.failedLog.map(fl => `<div style="background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3);border-radius:14px;padding:.75rem 1rem;margin-bottom:.5rem"><div style="font-weight:700">${fl.q}</div><div style="color:#34d399;font-size:.9rem;margin-top:.2rem">✓ Respuesta: <b>${fl.correct}</b></div>${fl.why ? `<div style="font-size:.82rem;opacity:.85;margin-top:.2rem">${fl.why}</div>` : ''}</div>`).join('') + `</div>`
       : `<p style="color:#34d399;font-weight:800;margin-top:1rem">🎉 ¡Examen impecable sin un solo fallo! Estás 100 % preparada para el control de clase.</p>`;
@@ -1636,7 +1656,7 @@ A.startExamMission = function (id) {
   const m = A.getMeta(id);
   const items = sampleFrom(allPool(id), 10, id);
   A.runSession({
-    title: 'Examen: ' + m.title, subjectName: A.subjectOf(m.subject).short,
+    title: 'Examen: ' + m.title, subjectName: A.subjectOf(m.subject).short, missionId: id,
     color: color(id), items, intro: [], noRetry: true, isExam: true, passMin: 5,
     onClose: () => A.openLibMission(id)
   });
@@ -1994,7 +2014,7 @@ A.renderMetricsReportHtml = function (metrics, progress, fallbackFails) {
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.75rem;margin-bottom:1.2rem">
       <div style="background:rgba(255,255,255,.04);border-radius:14px;padding:.85rem;text-align:center" title="Solo tiempo respondiendo ejercicios en Aventura 6.º (no incluye otros juegos, teoría ni menús)"><div style="font-size:.75rem;opacity:.6">📝 En Preguntas (Hoy / Total)</div><div style="font-size:1.3rem;font-weight:800;color:#38bdf8">${todayFmt} / ${totalFmt}</div><div style="font-size:.7rem;opacity:.6;margin-top:.2rem">Solo Aventura 6.º · ${qCount} resp.</div></div>
       <div style="background:rgba(255,255,255,.04);border-radius:14px;padding:.85rem;text-align:center"><div style="font-size:.75rem;opacity:.6">Media / Pregunta</div><div style="font-size:1.3rem;font-weight:800;color:#a78bfa">${avgQ}s</div><div style="font-size:.7rem;opacity:.6;margin-top:.2rem">Tiempo medio de respuesta</div></div>
-      <div style="background:rgba(255,255,255,.04);border-radius:14px;padding:.85rem;text-align:center"><div style="font-size:.75rem;opacity:.6">Misiones 6.º</div><div style="font-size:1.3rem;font-weight:800;color:#34d399">${doneMissions}/40</div></div>
+      <div style="background:rgba(255,255,255,.04);border-radius:14px;padding:.85rem;text-align:center"><div style="font-size:.75rem;opacity:.6">Misiones 6.º</div><div style="font-size:1.3rem;font-weight:800;color:#34d399">${doneMissions}/${A.meta.length}</div></div>
       <div style="background:rgba(255,255,255,.04);border-radius:14px;padding:.85rem;text-align:center"><div style="font-size:.75rem;opacity:.6">Alertas (&lt;2s / &gt;25s)</div><div style="font-size:1.3rem;font-weight:800;color:#fbbf24">⚡${impCount} · 🐢${stuckCount}</div></div>
     </div>
     <h4 style="margin:1rem 0 .5rem;color:#38bdf8">📝 Últimos Simulacros de Examen:</h4>
@@ -2015,9 +2035,11 @@ A.renderTrophyAlbum = function () {
   const totalDone = A.meta.filter(m => A.missionDone(m.id)).length;
   const totalStars = A.meta.reduce((acc, m) => acc + A.missionStars(m.id), 0);
 
+  const maxStars = A.meta.length * 12;
+
   let html = `<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.8rem;margin-bottom:1rem">
-    <div><h2 style="margin:0">🏅 Álbum de Trofeos del Curso (6.º Primaria)</h2><p style="opacity:.7;font-size:.85rem">Conquista las 40 misiones oficiales en Aventura para iluminar todas tus insignias</p></div>
-    <div style="display:flex;gap:.6rem"><span class="adv-chip" style="font-size:.9rem;padding:.4rem .9rem;color:#fbbf24">🏆 ${totalDone} / 40 Misiones</span><span class="adv-chip" style="font-size:.9rem;padding:.4rem .9rem;color:#38bdf8">⭐ ${totalStars} / 480 Estrellas</span></div>
+    <div><h2 style="margin:0">🏅 Álbum de Trofeos del Curso (6.º Primaria)</h2><p style="opacity:.7;font-size:.85rem">Conquista las ${A.meta.length} misiones oficiales en Aventura para iluminar todas tus insignias</p></div>
+    <div style="display:flex;gap:.6rem"><span class="adv-chip" style="font-size:.9rem;padding:.4rem .9rem;color:#fbbf24">🏆 ${totalDone} / ${A.meta.length} Misiones</span><span class="adv-chip" style="font-size:.9rem;padding:.4rem .9rem;color:#38bdf8">⭐ ${totalStars} / ${maxStars} Estrellas</span></div>
   </div>`;
 
   A.SUBJECTS.forEach(s => {
