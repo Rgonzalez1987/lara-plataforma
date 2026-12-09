@@ -176,8 +176,10 @@ A.missionProgress = id => [0, 1, 2, 3].filter(k => A.nodeDone(id, k)).length;
 A.missionStars = id => (A.ms(id).stars || [0, 0, 0, 0]).reduce((a, b) => a + (b || 0), 0);
 A.unlocked = function (id, k) {
   if (k > 0) return A.nodeDone(id, k - 1);
+  if (A.nodeDone(id, 0) || A.missionProgress(id) > 0) return true;
   const m = A.getMeta(id), list = A.missionsOf(m.subject), mi = list.findIndex(x => x.id === id);
-  if (mi === 0) return true;
+  if (mi <= 0) return true;
+  if (list.slice(mi + 1).some(x => A.missionProgress(x.id) > 0)) return true;
   return A.missionDone(list[mi - 1].id);
 };
 A.hasContent = id => !!(A.content[id] && A.content[id].stations && A.content[id].stations.length === 3);
