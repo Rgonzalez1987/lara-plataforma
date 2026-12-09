@@ -3994,3 +3994,1884 @@ Adv.register(40, {
 });
 
 })();
+/* ---- m41.js ---- */
+(function(){
+Adv.register(41, {
+  stations: [
+    {
+      title: 'Sinónimos, antónimos, polisemia y homonimia',
+      intro: [
+        {
+          i: '🔄',
+          h: 'Sinónimos y antónimos',
+          p: '• <b>Sinónimos</b>: palabras con significado igual o muy parecido. Los <b>totales</b> coinciden en cualquier frase (<i>empezar / comenzar</i>); los <b>contextuales</b> solo encajan en ciertos usos (<i>pesado</i> = «denso» o «aburrido»).<br>• <b>Antónimos</b>: significados opuestos. Pueden ser <b>léxicos</b>, con raíces distintas (<i>alegre / triste</i>), o formados <b>con prefijos</b> como <i>in-, im-, i-, des-, a-, anti-</i> (<i>justo / injusto</i>, <i>hacer / deshacer</i>).'
+        },
+        {
+          i: '📚',
+          h: 'Palabras monosémicas y polisémicas',
+          p: '• <b>Monosémicas</b>: tienen un <b>único significado</b> exacto, como muchos términos científicos o técnicos (<i>termómetro, fotosíntesis, oxígeno</i>).<br>• <b>Polisémicas</b>: una misma palabra, con un solo origen, posee <b>varios significados relacionados</b> entre sí. En el diccionario aparecen en una única entrada con acepciones numeradas (<i>hoja</i> de árbol, de papel o de cuchillo; <i>sierra</i> herramienta o cordillera).'
+        },
+        {
+          i: '⚖️',
+          h: 'Homonimia: homófonas y homógrafas',
+          p: 'Las palabras <b>homónimas</b> se pronuncian igual, pero tienen significados y orígenes distintos.<br>• <b>Homófonas</b>: suenan igual, pero <b>se escriben distinto</b> (<i>vaca / baca</i>, <i>hola / ola</i>, <i>echo / hecho</i>, <i>tubo / tuvo</i>).<br>• <b>Homógrafas</b>: suenan y <b>se escriben exactamente igual</b> (<i>vino</i> bebida y <i>vino</i> de <i>venir</i>; <i>llama</i> animal y <i>llama</i> de fuego; <i>sal</i> de cocina y <i>sal</i> de <i>salir</i>).'
+        }
+      ],
+      ex: [
+        {
+          t: 'choice',
+          q: 'En la oración <i>«El día se nos hizo muy <b>pesado</b> esperando en el andén»</i>, ¿qué sinónimo contextual sustituye mejor a «pesado»?',
+          o: ['aburrido o largo', 'macizo o de plomo', 'ligero o breve'],
+          a: 0,
+          why: '«Pesado» cambia de sentido según el contexto: en esta frase equivale a «largo o aburrido». «Macizo» solo valdría si habláramos del peso físico de un objeto.'
+        },
+        {
+          t: 'tf',
+          q: '«Empezar» y «comenzar» son sinónimos totales porque expresan el mismo significado y pueden intercambiarse en casi cualquier oración.',
+          a: true,
+          why: 'En expresiones como «empezar la lectura / comenzar la lectura» o «empieza a llover / comienza a llover», ambos verbos son intercambiables.'
+        },
+        {
+          t: 'choice',
+          q: '¿Cuál de estas parejas está formada por antónimos <b>léxicos</b> (con raíces distintas y sin prefijo de negación)?',
+          o: ['encender / apagar', 'ordenado / desordenado', 'posible / imposible', 'típico / atípico'],
+          a: 0,
+          why: '«Encender» y «apagar» tienen raíces distintas: son antónimos léxicos. Los demás forman el opuesto añadiendo los prefijos «des-», «im-» y «a-».'
+        },
+        {
+          t: 'match',
+          q: 'Une cada palabra con su antónimo correspondiente.',
+          pairs: [
+            ['alegre', 'triste'],
+            ['justo', 'injusto'],
+            ['colgar', 'descolgar'],
+            ['simétrico', 'asimétrico']
+          ],
+          why: '«Alegre / triste» son antónimos léxicos; «injusto», «descolgar» y «asimétrico» se forman con los prefijos «in-», «des-» y «a-».'
+        },
+        {
+          t: 'sort',
+          q: 'Clasifica estas palabras según sean monosémicas (un solo significado) o polisémicas (varios significados relacionados).',
+          cats: ['Monosémica', 'Polisémica'],
+          items: [
+            { x: 'termómetro', c: 0 },
+            { x: 'fotosíntesis', c: 0 },
+            { x: 'oxígeno', c: 0 },
+            { x: 'hoja', c: 1 },
+            { x: 'sierra', c: 1 },
+            { x: 'estrella', c: 1 }
+          ],
+          why: '«Termómetro», «fotosíntesis» y «oxígeno» nombran un único concepto técnico. «Hoja», «sierra» y «estrella» reúnen varias acepciones emparentadas.'
+        },
+        {
+          t: 'tf',
+          q: 'Las palabras homófonas, como «vaca» y «baca» o «hola» y «ola», se escriben exactamente igual, pero suenan diferente al pronunciarlas.',
+          a: false,
+          why: 'Es justo al revés: las homófonas (homo = igual, fono = sonido) se pronuncian exactamente igual, pero se escriben con letras distintas.'
+        },
+        {
+          t: 'choice',
+          q: 'Elige la pareja correcta: <i>«El fontanero ___ que sustituir el ___ roto antes de abrir la llave de paso»</i>.',
+          o: ['tuvo / tubo', 'tubo / tuvo', 'tubo / tubo', 'tuvo / tuvo'],
+          a: 0,
+          why: '«Tuvo» con v es del verbo «tener» («tuvo que sustituir»); «tubo» con b nombra la pieza hueca y cilíndrica por donde circula el agua.'
+        },
+        {
+          t: 'tap',
+          q: 'En este texto hay tres palabras homófonas mal escritas según su significado. ¡Cázalas!',
+          words: ['¡Ola!', 'Cuando', 'subimos', 'las', 'maletas', 'a', 'la', 'vaca', 'del', 'coche,', 'el', 'trabajo', 'estuvo', 'echo', 'en', 'un', 'momento.'],
+          wrong: [0, 7, 13],
+          why: 'El saludo se escribe <b>¡Hola!</b> (con h), el portaequipajes sobre el techo es la <b>baca</b> (con b) y el participio de «hacer» es <b>hecho</b> (con h).'
+        },
+        {
+          t: 'choice',
+          q: 'En la oración <i>«Mi tío <b>vino</b> de visita y trajo un <b>vino</b> tinto de Aragón»</i>, ¿qué relación hay entre las dos palabras destacadas?',
+          o: [
+            'Son homógrafas: se escriben y pronuncian igual, pero tienen distinto origen y significado',
+            'Son sinónimas totales porque pueden sustituirse entre sí',
+            'Son antónimas léxicas porque expresan ideas contrarias'
+          ],
+          a: 0,
+          why: 'El primer «vino» es del verbo «venir» y el segundo es la bebida de uva. Coinciden en escritura y sonido, pero son palabras diferentes: son homógrafas.'
+        },
+        {
+          t: 'choice',
+          q: '¿Cuál de estas parejas está formada por palabras <b>homófonas</b> (suenan igual, pero se escriben con letras distintas)?',
+          o: [
+            'vaca (animal) / baca (portaequipajes)',
+            'vino (bebida) / vino (del verbo venir)',
+            'llama (animal) / llama (de fuego)',
+            'sal (condimento) / sal (del verbo salir)'
+          ],
+          a: 0,
+          why: '«Vaca» (con v) y «baca» (con b) suenan igual, pero cambian de letra: son homófonas. Las otras tres parejas son homógrafas, pues se escriben igual, pero tienen distinto origen y significado.'
+        },
+        {
+          t: 'order',
+          q: 'Ordena de menor a mayor temperatura esta serie graduada entre antónimos.',
+          items: ['helado', 'frío', 'tibio', 'caliente', 'ardiendo'],
+          why: 'Los antónimos graduales admiten términos intermedios entre los extremos, desde la temperatura más baja («helado») hasta la más alta («ardiendo»).'
+        },
+        {
+          t: 'num',
+          q: 'Lee esta nota y cuenta cuántas palabras homófonas están <b>mal escritas</b> según el contexto:<br><i>«Nos sentamos sobre la hierva del parque asta el atardecer para contemplar un bello paisaje y ver botar la pelota»</i>.',
+          a: 2,
+          u: 'errores',
+          why: 'Hay 2 errores: <b>hierva</b> (la planta es «hierba», con b; «hierva» es del verbo «hervir») y <b>asta</b> (la preposición es «hasta», con h; «asta» es el mástil o un cuerno). «Bello» (hermoso) y «botar» (dar botes) están bien.'
+        }
+      ]
+    },
+    {
+      title: 'Sentido literal, figurado y fraseología',
+      intro: [
+        {
+          i: '🔍',
+          h: 'Sentido literal y sentido figurado',
+          p: '• <b>Sentido literal</b>: es el significado propio y exacto de las palabras, el primero del diccionario (<i>«El viento apagó la vela»</i>).<br>• <b>Sentido figurado</b>: usamos una palabra o expresión con un sentido nuevo basado en una semejanza o exageración expresiva (<i>«La noticia me dejó helado»</i> = muy sorprendido; <i>«Es un lince»</i> = es muy listo).'
+        },
+        {
+          i: '💬',
+          h: 'Frases hechas, locuciones y refranes',
+          p: '• <b>Frases hechas</b>: expresiones fijas de sentido figurado que no significan la suma literal de sus palabras (<i>tomar el pelo, tirar la toalla</i>).<br>• <b>Locuciones</b>: grupos fijos de palabras que funcionan juntos como una sola categoría (<i>a menudo, de repente, echar de menos</i>).<br>• <b>Refranes</b>: dichos populares breves que enseñan un consejo práctico (<i>«Más vale maña que fuerza»</i>).'
+        },
+        {
+          i: '🕊️',
+          h: 'Los eufemismos',
+          p: 'Un <b>eufemismo</b> es una palabra o expresión suave y respetuosa que sustituye a otra que resulta dura, malsonante o incómoda.<br>Ejemplos cotidianos: decir <i>«fallecer»</i> o <i>«pasar a mejor vida»</i> en lugar de «morir», <i>«persona mayor»</i> en vez de «viejo», <i>«desempleo»</i> en lugar de «paro» o <i>«dar a luz»</i> en lugar de «parir».'
+        }
+      ],
+      ex: [
+        {
+          t: 'choice',
+          q: '¿En qué oración la palabra <b>corazón</b> está empleada en <b>sentido literal</b>?',
+          o: [
+            'El médico escuchó los latidos de su corazón con el fonendoscopio.',
+            'Mi abuela tiene un corazón de oro y ayuda siempre al vecindario.',
+            'Llegamos al corazón del bosque justo antes del atardecer.'
+          ],
+          a: 0,
+          why: 'Solo la oración del médico y los latidos habla del órgano físico que late en el pecho (sentido literal). «Corazón de oro» (bondad) y «corazón del bosque» (centro) son usos figurados.'
+        },
+        {
+          t: 'sort',
+          q: 'Clasifica cada oración según predomine en ella el sentido literal o el sentido figurado.',
+          cats: ['Sentido literal', 'Sentido figurado'],
+          items: [
+            { x: 'El gato durmió al sol toda la tarde', c: 0 },
+            { x: 'Compramos dos barras de pan en la tahona', c: 0 },
+            { x: 'La planta necesita agua y luz para vivir', c: 0 },
+            { x: 'Ese acertijo fue pan comido para mí', c: 1 },
+            { x: 'Me moría de vergüenza al salir al escenario', c: 1 },
+            { x: 'Sus palabras eran música para nuestros oídos', c: 1 }
+          ],
+          why: 'Dormir al sol, comprar pan y cuidar una planta describen hechos reales literales. «Pan comido», «morirse de vergüenza» y «música para los oídos» son expresiones figuradas.'
+        },
+        {
+          t: 'tf',
+          q: 'En una frase hecha, como «tomar el pelo» o «estar en las nubes», su significado real se obtiene sumando el sentido literal de cada palabra.',
+          a: false,
+          why: 'Las frases hechas tienen un significado global figurado y fijo: «tomar el pelo» significa bromear o burlarse, no agarrar el cabello a nadie.'
+        },
+        {
+          t: 'match',
+          q: 'Une cada frase hecha con su significado.',
+          pairs: [
+            ['Meter la pata', 'Equivocarse o decir algo inoportuno'],
+            ['Costar un ojo de la cara', 'Tener un precio muy elevado'],
+            ['Tirar la toalla', 'Rendirse o darse por vencido'],
+            ['Hablar por los codos', 'Hablar muchísimo sin parar']
+          ],
+          why: 'Todas estas frases hechas expresan de manera gráfica y figurada situaciones cotidianas: cometer un error, ser muy caro, rendirse o hablar sin freno.'
+        },
+        {
+          t: 'choice',
+          q: 'En la oración <i>«Íbamos al parque <b>a menudo</b> y <b>de repente</b> empezó a llover»</i>, ¿qué son las expresiones destacadas?',
+          o: [
+            'Locuciones adverbiales: grupos fijos de palabras que equivalen a un adverbio',
+            'Refranes populares con moraleja final',
+            'Eufemismos para evitar palabras tabú'
+          ],
+          a: 0,
+          why: '«A menudo» (frecuentemente) y «de repente» (súbitamente) son locuciones adverbiales: se usan en bloque como si fueran un único adverbio.'
+        },
+        {
+          t: 'choice',
+          q: '¿Qué enseñanza transmite el refrán popular español <i>«Más vale maña que fuerza»</i>?',
+          o: [
+            'Que con ingenio y habilidad se resuelven los problemas mejor que solo con fuerza bruta',
+            'Que conviene evitar cualquier trabajo manual o deportivo',
+            'Que la persona más fuerte siempre lleva la razón'
+          ],
+          a: 0,
+          why: '«Maña» significa destreza o ingenio; el refrán aconseja pensar la mejor técnica antes que empeñarse en empujar o forzar.'
+        },
+        {
+          t: 'match',
+          q: 'Une la primera parte de cada refrán popular español con su final.',
+          pairs: [
+            ['A quien madruga', 'Dios le ayuda.'],
+            ['En boca cerrada', 'no entran moscas.'],
+            ['Quien mucho abarca', 'poco aprieta.'],
+            ['No hay mal', 'que por bien no venga.']
+          ],
+          why: 'Los refranes españoles resumen consejos tradicionales en frases breves que se recuerdan fácilmente gracias al ritmo y a la rima.'
+        },
+        {
+          t: 'order',
+          q: 'Ordena los fragmentos para formar correctamente este refrán popular español.',
+          items: ['Más vale', 'pájaro en mano', 'que ciento', 'volando.'],
+          why: '«Más vale pájaro en mano que ciento volando» aconseja valorar y asegurar lo que ya se posee antes que arriesgarlo por promesas inciertas.'
+        },
+        {
+          t: 'tap',
+          q: 'En este texto se han colado DOS palabras equivocadas dentro de un refrán y una frase hecha. ¡Cázalas!',
+          words: ['Como', 'dice', 'el', 'refrán,', '«a', 'caballo', 'regalado', 'no', 'le', 'mires', 'el', 'pelo»,', 'así', 'que', 'agradeció', 'el', 'regalo', 'sin', 'buscar', 'tres', 'orejas', 'al', 'gato.'],
+          wrong: [11, 20],
+          why: 'Las expresiones tradicionales dicen «a caballo regalado no le mires el <b>diente</b>» y «buscar tres <b>pies</b> al gato» (complicar lo sencillo).'
+        },
+        {
+          t: 'choice',
+          q: 'En un informativo leemos: <i>«El municipio amplía las ayudas a las <b>personas sin hogar</b> y a quienes buscan empleo»</i>. ¿Qué es «personas sin hogar»?',
+          o: [
+            'Un eufemismo: una expresión respetuosa para referirse con tacto a una realidad dura',
+            'Un refrán popular rimado',
+            'Una palabra monosémica de origen científico'
+          ],
+          a: 0,
+          why: 'Un eufemismo sustituye términos que pueden sonar bruscos o despectivos por expresiones más cuidadas, claras y respetuosas.'
+        },
+        {
+          t: 'tf',
+          q: 'Expresiones como «fallecer» o «pasar a mejor vida» (en lugar de «morir») y «tercera edad» (en lugar de «vejez») son eufemismos.',
+          a: true,
+          why: 'Los eufemismos suavizan realidades delicadas como la muerte, la enfermedad o la edad avanzada mediante términos más amables o formales.'
+        },
+        {
+          t: 'num',
+          q: 'Lee estas cuatro frases y cuenta cuántas contienen una <b>frase hecha en sentido figurado</b>:<br><i>1) Lucía se quedó de piedra del susto.<br>2) Marcos estuvo en las nubes toda la clase.<br>3) Paula llevó agua fría en su cantimplora.<br>4) Jorge tiró la toalla antes de acabar.</i>',
+          a: 3,
+          u: 'frases',
+          why: 'Tres frases (1, 2 y 4) usan expresiones figuradas: «quedarse de piedra», «estar en las nubes» y «tirar la toalla». La 3 es completamente literal.'
+        }
+      ]
+    },
+    {
+      title: 'Comunicación oral, registros y fuentes',
+      intro: [
+        {
+          i: '📡',
+          h: 'Los 6 elementos de la comunicación',
+          p: 'En todo acto comunicativo intervienen seis elementos:<br>• <b>Emisor</b>: quien envía el mensaje.<br>• <b>Receptor</b>: quien lo recibe e interpreta.<br>• <b>Mensaje</b>: la información transmitida.<br>• <b>Canal</b>: el medio físico por el que viaja (aire, papel, pantalla).<br>• <b>Código</b>: el sistema de signos compartido (castellano, gestos, señales).<br>• <b>Contexto</b>: la situación, el lugar y el momento en que ocurre.'
+        },
+        {
+          i: '🎩',
+          h: 'Registros comunicativos y cortesía',
+          p: 'Adaptamos nuestra forma de hablar según la situación:<br>• <b>Registro formal</b>: vocabulario cuidado, trato de <i>usted</i> si procede y frases ordenadas (en exposiciones orales, cartas formales o entrevistas).<br>• <b>Registro coloquial</b>: tono cercano, expresivo y espontáneo (con amigas y familia).<br>• <b>Cortesía lingüística</b>: fórmulas amables (<i>por favor, gracias, disculpe, ¿podría…?</i>) y respeto del turno de palabra.'
+        },
+        {
+          i: '🔎',
+          h: 'Lectura crítica: noticia contrastada o bulo',
+          p: 'Antes de creer o compartir una noticia, comprueba su fiabilidad:<br>• <b>Noticia contrastada</b>: lleva fecha y firma, cita <b>fuentes verificables</b> (organismos, especialistas), separa hechos de opiniones y usa un titular preciso.<br>• <b>Bulo o desinformación</b>: emplea titulares exagerados para asustar o enfadar, oculta fuentes reales, pide reenviar con urgencia y suele contener datos falsos.'
+        }
+      ],
+      ex: [
+        {
+          t: 'num',
+          q: '¿Cuántos elementos básicos intervienen en todo acto de comunicación (desde quien envía el mensaje hasta la situación en que se produce)?',
+          a: 6,
+          u: 'elementos',
+          why: 'Los seis elementos de la comunicación son emisor, receptor, mensaje, canal, código y contexto (situación comunicativa).'
+        },
+        {
+          t: 'match',
+          q: 'En la situación <i>«La directora del colegio envía un correo electrónico en castellano a las familias con el horario del festival»</i>, une cada elemento.',
+          pairs: [
+            ['La directora del colegio', 'Emisor'],
+            ['Las familias del alumnado', 'Receptor'],
+            ['El horario del festival', 'Mensaje'],
+            ['El correo electrónico', 'Canal'],
+            ['La lengua castellana', 'Código']
+          ],
+          why: 'El emisor produce el mensaje, el receptor lo recibe, el canal es el medio físico o digital y el código es el idioma compartido.'
+        },
+        {
+          t: 'choice',
+          q: 'Si mientras ponemos la mesa un amigo señala la jarra y dice <i>«¡Pásame eso!»</i>, ¿qué elemento nos permite entender qué es «eso»?',
+          o: ['El contexto o situación comunicativa', 'El código morse', 'El registro formal'],
+          a: 0,
+          why: 'El contexto (el lugar, el momento y lo que ocurre alrededor) completa el significado de palabras como «eso» o «aquí» sin necesidad de nombrar la jarra.'
+        },
+        {
+          t: 'tf',
+          q: 'El código de un acto comunicativo no es siempre una lengua oral o escrita: también puede ser la lengua de signos, el braille o las señales de tráfico.',
+          a: true,
+          why: 'Cualquier sistema de signos compartido entre emisor y receptor para comprenderse (verbal o no verbal) funciona como código.'
+        },
+        {
+          t: 'sort',
+          q: 'Clasifica cada enunciado según pertenezca al registro formal o al registro coloquial.',
+          cats: ['Registro formal', 'Registro coloquial'],
+          items: [
+            { x: 'Estimada Sra. directora: Le escribo para solicitar…', c: 0 },
+            { x: 'Agradezco de antemano su amable colaboración.', c: 0 },
+            { x: 'Mediante este comunicado informamos del horario.', c: 0 },
+            { x: '¡Oye, qué pasada de excursión hicimos ayer!', c: 1 },
+            { x: '¿Me prestas el boli, porfa, que me lo dejé?', c: 1 },
+            { x: '¡Venga, date vida, que llegamos tarde al patio!', c: 1 }
+          ],
+          why: 'El registro formal cuida el tratamiento («usted», «Estimada») y la precisión; el coloquial usa expresiones cercanas como «qué pasada» o «porfa».'
+        },
+        {
+          t: 'choice',
+          q: 'Necesitas pedir ayuda en la biblioteca pública para localizar un atlas. ¿Qué intervención aplica mejor la <b>cortesía lingüística</b>?',
+          o: [
+            '«Buenos días, disculpe, ¿podría ayudarme a encontrar un atlas de Europa, por favor?»',
+            '«¡Eh, tú! Tráeme ahora mismo un atlas»',
+            '«Quiero ese atlas ya porque tengo mucha prisa»'
+          ],
+          a: 0,
+          why: 'Saludar, disculparse con tacto, usar el condicional de cortesía («¿podría…?») y decir «por favor» favorecen una comunicación respetuosa y eficaz.'
+        },
+        {
+          t: 'tf',
+          q: 'En un debate escolar en clase, interrumpir a quien está hablando y alzar la voz muestra seguridad y forma parte de la cortesía lingüística.',
+          a: false,
+          why: 'La cortesía lingüística en la comunicación oral exige escuchar con atención, respetar el turno de palabra y responder con argumentos sin gritar.'
+        },
+        {
+          t: 'tap',
+          q: 'En esta carta formal dirigida a la alcaldesa se han colado DOS palabras coloquiales impropias del registro. ¡Cázalas!',
+          words: ['Estimada', 'alcaldesa:', 'Le', 'escribimos', 'para', 'solicitar', 'un', 'paso', 'de', 'peatones', 'porque', 'mola', 'mucho', 'cruzar', 'seguros', 'y', 'no', 'flipar', 'con', 'los', 'coches.', 'Atentamente,', '6.º', 'A.'],
+          wrong: [11, 17],
+          why: 'En una carta formal a una autoridad resultan inadecuados los coloquialismos «mola» y «flipar»; conviene sustituir «mola mucho» por «resulta fundamental» y «flipar» por «correr peligro».'
+        },
+        {
+          t: 'sort',
+          q: 'Clasifica estos indicios según correspondan a una noticia contrastada o a un bulo (desinformación).',
+          cats: ['Noticia contrastada', 'Bulo o desinformación'],
+          items: [
+            { x: 'Cita fuentes oficiales o especialistas identificables', c: 0 },
+            { x: 'Indica fecha, firma y medio responsable', c: 0 },
+            { x: 'Titular sereno que coincide con el contenido', c: 0 },
+            { x: 'Titular en mayúsculas: «¡PROHIBIDO SALIR MAÑANA!»', c: 1 },
+            { x: 'Pide «¡Reenvía ya antes de que lo borren!»', c: 1 },
+            { x: 'Afirma hechos imposibles sin mostrar ninguna prueba', c: 1 }
+          ],
+          why: 'Las noticias fiables se apoyan en fuentes verificables, autoría y tono informativo; los bulos buscan provocar miedo o prisa para que los reenvíes sin contrastar.'
+        },
+        {
+          t: 'choice',
+          q: 'Llega a un grupo este mensaje: <i>«¡URGENTE! Mañana el agua del grifo saldrá verde según un científico anónimo. ¡Reenvíalo a todos!»</i> ¿Qué actitud demuestra lectura crítica?',
+          o: [
+            'No reenviarlo y comprobar la información en fuentes oficiales (ayuntamiento o medios fiables)',
+            'Reenviarlo enseguida a toda la familia por si acaso fuera cierto',
+            'Creerlo porque lleva la palabra «URGENTE» en mayúsculas'
+          ],
+          a: 0,
+          why: 'Los bulos suelen usar fuentes anónimas («un científico»), urgencia artificial y alarma. La lectura crítica exige contrastar antes de creer o reenviar.'
+        },
+        {
+          t: 'order',
+          q: 'Ordena de principio a fin los pasos recomendados para comprobar si una noticia de internet es verdadera.',
+          items: [
+            'Abrir la noticia y leer el texto completo más allá del titular',
+            'Revisar en el propio texto su fecha, autoría y fuentes citadas',
+            'Contrastar el dato en otros medios oficiales y fiables',
+            'Decidir si es veraz antes de reenviarla o compartirla'
+          ],
+          why: 'Primero se abre la noticia y se lee completa; después se revisan en el texto fecha, autoría y fuentes; luego se contrasta el dato en medios oficiales y fiables y, por último, se decide si es veraz antes de compartirla.'
+        },
+        {
+          t: 'choice',
+          q: 'Un diario publica: <i>«Según el informe de hoy de la Agencia Estatal de Meteorología (AEMET), se esperan rachas de cierzo de 70 km/h en el valle del Ebro»</i>. ¿Por qué es fiable?',
+          o: [
+            'Porque identifica una fuente oficial técnica (AEMET), sitúa el dato en el tiempo y no busca alarmar',
+            'Porque afirma que es un secreto que nadie quiere contar',
+            'Porque mezcla insultos con exclamaciones llamativas'
+          ],
+          a: 0,
+          why: 'Una noticia contrastada nombra explícitamente una fuente oficial especializada y comprobable (AEMET) y aporta un dato preciso con tono informativo.'
+        }
+      ]
+    }
+  ]
+});
+
+})();
+/* ---- m42.js ---- */
+(function(){
+const R = Adv.rnd, P = Adv.pick, SH = Adv.shuffle;
+
+Adv.register(42, {
+  stations: [
+    {
+      title: 'Jerarquía de operaciones combinadas',
+      intro: [
+        { i: '🚦', h: 'El orden importa (y mucho)', p: 'En una operación combinada no siempre se calcula de izquierda a derecha. Respetar la <b>jerarquía de operaciones</b> garantiza que todo el mundo obtenga el mismo resultado exacto. Por ejemplo, en <b>3 + 4 × 2</b> primero multiplicamos 4 × 2 = 8 y luego sumamos 3 + 8 = <b>11</b> (¡nunca 14!).' },
+        { i: '🪜', h: 'Los tres peldaños de la jerarquía', p: '1.º <b>Paréntesis</b>: calcula primero lo que está dentro de <b>( )</b>.<br>2.º <b>Multiplicaciones y divisiones</b>: de izquierda a derecha.<br>3.º <b>Sumas y restas</b>: también de izquierda a derecha, siempre al final.' },
+        { i: '🔎', h: 'Mismo nivel: de izquierda a derecha', p: 'Cuando hay varias operaciones del mismo escalón seguidas (como divisiones y multiplicaciones, o sumas y restas), se resuelven <b>de izquierda a derecha</b>.<br>Ejemplo: <b>24 ÷ 4 × 2</b> = 6 × 2 = <b>12</b>, y <b>15 − 6 + 3</b> = 9 + 3 = <b>12</b>.' }
+      ],
+      ex: [
+        { t: 'order', q: 'Ordena los tres pasos de la jerarquía de operaciones, desde lo primero que se resuelve hasta lo último.', items: ['Operaciones dentro de los paréntesis', 'Multiplicaciones y divisiones (de izquierda a derecha)', 'Sumas y restas (de izquierda a derecha)'], why: 'La jerarquía siempre sigue ese orden: primero paréntesis, después multiplicaciones y divisiones, y al final sumas y restas.' },
+        { t: 'tf', q: 'En la expresión <b>8 + 5 × 2</b>, debemos calcular primero 8 + 5 porque está más a la izquierda.', a: false, why: 'La multiplicación tiene prioridad sobre la suma: primero hacemos 5 × 2 = 10 y luego 8 + 10 = 18.' },
+        { t: 'tf', q: 'Cuando una operación combinada tiene paréntesis, como <b>(12 − 4) × 3</b>, primero resolvemos la resta del interior.', a: true, why: 'Los paréntesis siempre mandan: primero 12 − 4 = 8 y después 8 × 3 = 24.' },
+        { t: 'choice', q: '¿Cuál es el resultado correcto de <b>20 − 12 ÷ 3</b>?', o: ['16', '2', '4', '14'], a: 0, why: 'Primero dividimos 12 ÷ 3 = 4, y después restamos 20 − 4 = 16. Si restáramos antes obtendríamos un resultado erróneo.' },
+        { t: 'choice', q: 'En la expresión <b>18 ÷ 3 × 2</b>, ¿qué operación se hace primero y cuál es el resultado?', o: ['18 ÷ 3 primero, y da 12', '3 × 2 primero, y da 3', '18 × 2 primero, y da 36', 'Cualquiera, siempre da 12'], a: 0, why: 'La división y la multiplicación están en el mismo nivel de prioridad, así que operamos de izquierda a derecha: 18 ÷ 3 = 6 y 6 × 2 = 12.' },
+        { t: 'match', q: 'Une cada expresión combinada con su resultado correcto.', pairs: [['(4 + 5) × 2', '18'], ['4 + 5 × 2', '14'], ['20 − 6 × 2', '8'], ['(20 − 6) × 2', '28']], why: 'Los paréntesis cambian el orden: (4+5)×2 = 9×2 = 18, pero 4+5×2 = 4+10 = 14; y 20−6×2 = 20−12 = 8, pero (20−6)×2 = 14×2 = 28.' },
+        { t: 'sort', q: 'Clasifica cada expresión según el primer paso que debes resolver.', cats: ['Paréntesis primero', 'Multiplicación o división primero', 'De izquierda a derecha (sumas/restas)'], items: [{ x: '5 × (7 − 3)', c: 0 }, { x: '(18 + 6) ÷ 4', c: 0 }, { x: '9 + 6 × 3', c: 1 }, { x: '25 − 16 ÷ 4', c: 1 }, { x: '30 − 12 + 5', c: 2 }, { x: '14 + 9 − 7', c: 2 }], why: 'Si hay paréntesis se empiezan por ellos; si no, van multiplicaciones o divisiones antes que sumas/restas; y entre sumas y restas seguimos de izquierda a derecha.' },
+        { t: 'tap', q: 'Caza las <b>dos operaciones combinadas mal resueltas</b> en esta pizarra.', words: ['3+4×2=11', '5+2×3=21', '(6+2)×3=24', '12−8÷2=2', '10÷2×3=15'], wrong: [1, 3], why: '5 + 2 × 3 = 5 + 6 = <b>11</b> (no 21) y 12 − 8 ÷ 2 = 12 − 4 = <b>8</b> (no 2).' },
+        { t: 'num', q: 'Calcula paso a paso: <b>(15 − 7) × 3 + 6 ÷ 2</b>.', a: 27, why: 'Paréntesis: 15 − 7 = 8. Multiplicación y división: 8 × 3 = 24 y 6 ÷ 2 = 3. Suma final: 24 + 3 = <b>27</b>.' },
+        { t: 'choice', q: '¿Dónde debes colocar los paréntesis en <b>2 + 4 × 5 − 3</b> para obtener exactamente <b>27</b>?', o: ['(2 + 4) × 5 − 3', '2 + 4 × (5 − 3)', '(2 + 4) × (5 − 3)', '2 + (4 × 5) − 3'], a: 0, why: 'Al agrupar (2 + 4) obtenemos 6; luego 6 × 5 = 30 y por último 30 − 3 = 27.' },
+        { t: 'num', q: 'En un colegio de Huesca compran 4 cajas de 12 rotuladores y 3 estuches de 8, pero retiran 5 que están secos (<b>4 × 12 + 3 × 8 − 5</b>). ¿Cuántos rotuladores útiles quedan?', a: 67, u: 'rotuladores', why: 'Calculamos las multiplicaciones primero: 4 × 12 = 48 y 3 × 8 = 24. Después 48 + 24 − 5 = <b>67 rotuladores</b>.' },
+        { t: 'tf', q: 'Las expresiones <b>36 ÷ (6 × 2)</b> y <b>36 ÷ 6 × 2</b> dan exactamente el mismo resultado.', a: false, why: 'En 36 ÷ (6 × 2) primero hacemos el paréntesis: 36 ÷ 12 = 3. En 36 ÷ 6 × 2 vamos de izquierda a derecha: 6 × 2 = 12.' },
+        { t: 'gen', f: () => {
+          const mode = R(0, 2);
+          if (mode === 0) {
+            const a = R(6, 28), b = R(2, 9), c = R(2, 9), d = R(1, Math.min(15, a + b * c - 1));
+            const ans = a + b * c - d;
+            return { t: 'num', q: `Calcula respetando la jerarquía: <b>${a} + ${b} × ${c} − ${d}</b>.`, a: ans, why: `Primero multiplicamos: ${b} × ${c} = ${b * c}. Después sumamos y restamos de izquierda a derecha: ${a} + ${b * c} − ${d} = <b>${ans}</b>.` };
+          }
+          if (mode === 1) {
+            const b = R(2, 8), c = R(2, 8);
+            const a = b * c + R(3, 22), d = R(2, 15);
+            const ans = a - b * c + d;
+            return { t: 'num', q: `Calcula respetando la jerarquía: <b>${a} − ${b} × ${c} + ${d}</b>.`, a: ans, why: `Primero la multiplicación: ${b} × ${c} = ${b * c}. Luego de izquierda a derecha: ${a} − ${b * c} + ${d} = <b>${ans}</b>.` };
+          }
+          const m = R(2, 9), n = R(2, 9), q = R(2, 9), k = R(2, 9), p = k * q;
+          const plus = Math.random() < 0.7 || m * n <= k;
+          const ans = plus ? m * n + k : m * n - k;
+          const op = plus ? '+' : '−';
+          return { t: 'num', q: `Calcula: <b>${m} × ${n} ${op} ${p} ÷ ${q}</b>.`, a: ans, why: `Multiplicaciones y divisiones primero: ${m} × ${n} = ${m * n} y ${p} ÷ ${q} = ${k}. Luego ${m * n} ${op} ${k} = <b>${ans}</b>.` };
+        } },
+        { t: 'gen', f: () => {
+          const mode = R(0, 2);
+          if (mode === 0) {
+            const a = R(2, 12), b = R(2, 12), c = R(2, 8);
+            const prod = (a + b) * c;
+            const d = R(1, Math.min(18, prod - 1));
+            const ans = prod - d;
+            return { t: 'num', q: `Calcula: <b>(${a} + ${b}) × ${c} − ${d}</b>.`, a: ans, why: `Primero el paréntesis: ${a} + ${b} = ${a + b}. Después ${a + b} × ${c} = ${prod}. Por último ${prod} − ${d} = <b>${ans}</b>.` };
+          }
+          if (mode === 1) {
+            const c = R(2, 9), diff = R(2, 9), b = c + diff, a = R(2, 9), d = R(2, 18);
+            const ans = a * diff + d;
+            return { t: 'num', q: `Calcula: <b>${a} × (${b} − ${c}) + ${d}</b>.`, a: ans, why: `Primero el paréntesis: ${b} − ${c} = ${diff}. Luego multiplicamos ${a} × ${diff} = ${a * diff} y sumamos ${d}: <b>${ans}</b>.` };
+          }
+          const c = R(2, 9), q = R(3, 12), sum = c * q, a = R(2, sum - 2), b = sum - a, d = R(2, 16);
+          const ans = q + d;
+          return { t: 'num', q: `Calcula: <b>(${a} + ${b}) ÷ ${c} + ${d}</b>.`, a: ans, why: `Primero el paréntesis: ${a} + ${b} = ${sum}. Después dividimos ${sum} ÷ ${c} = ${q} y sumamos ${d}: <b>${ans}</b>.` };
+        } },
+        { t: 'gen', f: () => {
+          if (Math.random() < 0.65) {
+            const a = R(3, 15), b = R(2, 9), c = R(2, 9);
+            const ok = a + b * c;
+            const pool = [(a + b) * c, a * b + c, ok + b, Math.max(1, ok - c), (a + b) * c + 1, ok + 2];
+            const wrongs = [...new Set(pool.filter(x => x !== ok))];
+            const opts = SH([ok, ...wrongs.slice(0, 3)]).map(String);
+            return { t: 'choice', q: `¿Cuál es el resultado de <b>${a} + ${b} × ${c}</b>?`, o: opts, a: opts.indexOf(String(ok)), why: `Por la jerarquía de operaciones, multiplicamos primero: ${b} × ${c} = ${b * c}. Luego sumamos: ${a} + ${b * c} = <b>${ok}</b> (sumar antes daría ${(a + b) * c}).` };
+          }
+          const m = R(2, 6), n = R(2, 5), q = R(2, 8);
+          const k = q * m * n;
+          const ok = q * n * n;
+          const pool = [q, q * n, ok + n, Math.max(1, ok - m), k + n];
+          const wrongs = [...new Set(pool.filter(x => x !== ok))];
+          const opts = SH([ok, ...wrongs.slice(0, 3)]).map(String);
+          return { t: 'choice', q: `Calcula de izquierda a derecha: <b>${k} ÷ ${m} × ${n}</b>.`, o: opts, a: opts.indexOf(String(ok)), why: `División y multiplicación tienen el mismo nivel, así que vamos de izquierda a derecha: ${k} ÷ ${m} = ${q * n}, y ${q * n} × ${n} = <b>${ok}</b>.` };
+        } }
+      ]
+    },
+    {
+      title: 'Patrones, regularidades e igualdades',
+      intro: [
+        { i: '🔍', h: 'Descubrir la regla del patrón', p: 'Una <b>sucesión</b> o <b>patrón</b> sigue una regla fija. Para encontrarla, observa cómo cambia cada término respecto al anterior: ¿suma o resta siempre lo mismo? ¿Multiplica? ¿Aumenta la diferencia paso a paso (+2, +4, +6…)? En patrones geométricos, cuenta qué piezas se añaden en cada figura.' },
+        { i: '⚖️', h: 'La balanza equilibrada', p: 'Una <b>igualdad</b> funciona como una balanza en equilibrio: ambos lados valen exactamente lo mismo. Si <b>sumas, restas, multiplicas o divides por el mismo número</b> en los dos lados, la balanza sigue equilibrada y puedes despejar la incógnita (<b>□</b> o <i>x</i>).' },
+        { i: '🧩', h: 'Despejar la incógnita paso a paso', p: 'Para hallar <b>□</b>, aplica la operación inversa en ambos lados:<br>• Si <b>□ + 7 = 19</b> → restamos 7: <b>□ = 19 − 7 = 12</b>.<br>• Si <b>4 × □ = 28</b> → dividimos entre 4: <b>□ = 28 ÷ 4 = 7</b>.<br>• Si <b>2 × □ + 3 = 15</b> → primero quitamos 3 (2 × □ = 12) y luego dividimos entre 2 (<b>□ = 6</b>).' }
+      ],
+      ex: [
+        { t: 'num', q: 'Descubre la regla de la sucesión y escribe el número que sigue:<br><b>4, 11, 18, 25, 32, …</b>', a: 39, why: 'Cada término aumenta sumando 7 al anterior (4 + 7 = 11, 11 + 7 = 18…). Por tanto, 32 + 7 = <b>39</b>.' },
+        { t: 'choice', q: 'Observa el patrón: <b>2, 6, 18, 54, …</b> ¿Cuál es su regla de formación?', o: ['Multiplicar cada término por 3', 'Sumar 4 a cada término', 'Sumar 12 a cada término', 'Multiplicar por 2 y sumar 2'], a: 0, why: '2 × 3 = 6, 6 × 3 = 18 y 18 × 3 = 54. Se multiplica siempre por 3.' },
+        { t: 'tf', q: 'En la serie <b>1, 4, 9, 16, 25, …</b>, cada número es el cuadrado de su posición (1², 2², 3², 4², 5²…), así que el siguiente es <b>36</b>.', a: true, why: 'La 6.ª posición corresponde a 6² = 6 × 6 = 36 (y las diferencias van sumando los impares: +3, +5, +7, +9, +11).' },
+        { t: 'num', q: 'Hacemos triángulos unidos con palillos: 1 triángulo usa 3 palillos; 2 usan 5; 3 usan 7; 4 usan 9. ¿Cuántos palillos necesitamos para <b>6 triángulos</b> unidos en fila?', a: 13, u: 'palillos', why: 'Empezamos con 3 palillos y cada triángulo nuevo añade 2 palillos más: para 5 son 11 y para 6 son <b>13 palillos</b> (2 × 6 + 1).' },
+        { t: 'match', q: 'Une cada igualdad con el valor correcto de su incógnita <b>□</b>.', pairs: [['□ + 14 = 30', '□ = 16'], ['□ − 9 = 15', '□ = 24'], ['5 × □ = 45', '□ = 9'], ['□ ÷ 4 = 8', '□ = 32']], why: 'Aplicamos la operación inversa: 30 − 14 = 16; 15 + 9 = 24; 45 ÷ 5 = 9; y 8 × 4 = 32.' },
+        { t: 'num', q: 'En una balanza en equilibrio hay <b>3 bolsas iguales</b> y una pesa de <b>5 kg</b> en el plato izquierdo, y <b>26 kg</b> en el derecho (<b>3 × □ + 5 = 26</b>). ¿Cuántos kg pesa cada bolsa?', a: 7, u: 'kg', why: 'Quitamos 5 kg en ambos platos: 3 × □ = 21. Dividimos entre 3: □ = 21 ÷ 3 = <b>7 kg</b>.' },
+        { t: 'tf', q: 'Si en la igualdad <b>□ + 10 = 25</b> sumamos 5 al lado izquierdo y restamos 5 al lado derecho, la igualdad sigue siendo cierta.', a: false, why: 'Para mantener el equilibrio de una balanza hay que hacer exactamente la misma operación en ambos lados, no operaciones distintas.' },
+        { t: 'sort', q: 'Clasifica cada sucesión según la regla que sigue.', cats: ['Suma constante', 'Multiplicación constante', 'Suma creciente (+1, +2, +3…)'], items: [{ x: '5, 11, 17, 23, 29', c: 0 }, { x: '10, 14, 18, 22, 26', c: 0 }, { x: '3, 6, 12, 24, 48', c: 1 }, { x: '1, 5, 25, 125', c: 1 }, { x: '2, 4, 7, 11, 16', c: 2 }, { x: '1, 2, 4, 7, 11', c: 2 }], why: 'La primera pareja suma +6 o +4 fijo; la segunda multiplica ×2 o ×5; la tercera suma +2, +3, +4… o +1, +2, +3…' },
+        { t: 'order', q: 'Ordena los pasos para resolver la igualdad <b>3 × □ + 4 = 19</b> manteniendo el equilibrio.', items: ['Partir de la igualdad 3 × □ + 4 = 19', 'Restar 4 en ambos lados para obtener 3 × □ = 15', 'Dividir entre 3 ambos lados para obtener □ = 5', 'Comprobar el resultado: 3 × 5 + 4 = 19'], why: 'Primero aislamos el término con □ quitando el 4; luego dividimos entre 3 y al final siempre comprobamos.' },
+        { t: 'choice', q: 'En una torre de cubos, el piso 1 tiene 1 cubo; el piso 2 tiene 4; el piso 3 tiene 7 y el piso 4 tiene 10. ¿Qué regla da el número de cubos del piso <i>n</i>?', o: ['3 × n − 2', '3 × n + 1', 'n + 3', '4 × n − 3'], a: 0, why: 'Probamos con n = 1: 3×1 − 2 = 1; n = 2: 3×2 − 2 = 4; n = 3: 3×3 − 2 = 7; n = 4: 3×4 − 2 = 10. ¡Encaja en todos!' },
+        { t: 'tap', q: 'Caza las <b>dos igualdades falsas</b> donde el valor propuesto para □ NO equilibra la balanza.', words: ['□+8=15→□=7', '3×□=21→□=7', '2×□+1=11→□=6', '□÷5=4→□=20', '18−□=12→□=30'], wrong: [2, 4], why: 'Si □ = 6, 2 × 6 + 1 = 13 ≠ 11 (debe ser 5). Si □ = 30, 18 − 30 no da 12 (debe ser 6, pues 18 − 6 = 12).' },
+        { t: 'num', q: 'Observa las igualdades visuales: <b>▲ + ▲ = 18</b> y <b>▲ + ● = 14</b>. ¿Cuánto vale <b>●</b>?', a: 5, why: 'De ▲ + ▲ = 18 deducimos que ▲ = 9. Sustituimos en la segunda: 9 + ● = 14, luego ● = 14 − 9 = <b>5</b>.' },
+        { t: 'gen', f: () => {
+          const mode = R(0, 3);
+          if (mode === 0) {
+            const a0 = R(2, 25), d = R(3, 14);
+            const seq = [a0, a0 + d, a0 + 2 * d, a0 + 3 * d, a0 + 4 * d];
+            const ans = a0 + 5 * d;
+            return { t: 'num', q: `Encuentra la regularidad y calcula el siguiente número:<br><b>${seq.join(', ')}, …</b>`, a: ans, why: `La serie suma siempre +${d} en cada paso. Por tanto, ${seq[4]} + ${d} = <b>${ans}</b>.` };
+          }
+          if (mode === 1) {
+            const d = R(3, 11), ans = R(2, 18);
+            const seq = [ans + 5 * d, ans + 4 * d, ans + 3 * d, ans + 2 * d, ans + d];
+            return { t: 'num', q: `Encuentra la regularidad y calcula el siguiente número:<br><b>${seq.join(', ')}, …</b>`, a: ans, why: `La serie resta siempre −${d} en cada paso. Así, ${seq[4]} − ${d} = <b>${ans}</b>.` };
+          }
+          if (mode === 2) {
+            const step = P([1, 2, 3]), a0 = R(1, 15);
+            const seq = [a0, a0 + step, a0 + 3 * step, a0 + 6 * step, a0 + 10 * step];
+            const ans = a0 + 15 * step;
+            return { t: 'num', q: `Observa cómo crece la diferencia entre términos y halla el siguiente número:<br><b>${seq.join(', ')}, …</b>`, a: ans, why: `Las diferencias van aumentando de ${step} en ${step} (+${step}, +${2 * step}, +${3 * step}, +${4 * step}). Ahora toca sumar +${5 * step}: ${seq[4]} + ${5 * step} = <b>${ans}</b>.` };
+          }
+          const r = P([2, 3]), a0 = R(1, 7);
+          const seq = [a0, a0 * r, a0 * r * r, a0 * r * r * r];
+          const ans = a0 * r * r * r * r;
+          return { t: 'num', q: `Descubre el patrón multiplicativo y calcula el siguiente término:<br><b>${seq.join(', ')}, …</b>`, a: ans, why: `Cada término se obtiene multiplicando el anterior por ${r}. Luego ${seq[3]} × ${r} = <b>${ans}</b>.` };
+        } },
+        { t: 'gen', f: () => {
+          const mode = R(0, 2);
+          if (mode === 0) {
+            const k = R(2, 9), x = R(2, 15), b = R(2, 20), total = k * x + b;
+            return { t: 'num', q: `En una balanza en equilibrio tenemos: <b>${k} × □ + ${b} = ${total}</b>. ¿Cuánto vale la incógnita <b>□</b>?`, a: x, why: `Restamos ${b} en ambos lados: ${k} × □ = ${total - b}. Dividimos entre ${k}: □ = ${total - b} ÷ ${k} = <b>${x}</b>.` };
+          }
+          if (mode === 1) {
+            const k = R(2, 8), x = R(3, 14), b = R(1, Math.min(18, k * x - 2)), total = k * x - b;
+            return { t: 'num', q: `Resuelve la igualdad despejando <b>□</b>: <b>${k} × □ − ${b} = ${total}</b>.`, a: x, why: `Sumamos ${b} en ambos lados: ${k} × □ = ${k * x}. Dividimos entre ${k}: □ = ${k * x} ÷ ${k} = <b>${x}</b>.` };
+          }
+          const d = R(2, 8), q = R(3, 14), x = d * q, b = R(1, 12), total = q + b;
+          return { t: 'num', q: `Calcula el valor de <b>□</b> en la igualdad: <b>□ ÷ ${d} + ${b} = ${total}</b>.`, a: x, why: `Restamos ${b} en ambos lados: □ ÷ ${d} = ${q}. Multiplicamos por ${d}: □ = ${q} × ${d} = <b>${x}</b>.` };
+        } },
+        { t: 'gen', f: () => {
+          if (Math.random() < 0.5) {
+            const a = R(3, 16);
+            const b = P([2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].filter(x => x !== a));
+            const [s1, s2] = P([['★', '■'], ['▲', '●'], ['◆', '★']]);
+            return { t: 'num', q: `Observa las dos balanzas:<br><b>${s1} + ${s1} = ${2 * a}</b> y <b>${s1} + ${s2} = ${a + b}</b>.<br>¿Cuál es el valor de <b>${s2}</b>?`, a: b, why: `De la primera balanza sacamos ${s1} = ${2 * a} ÷ 2 = ${a}. En la segunda, ${a} + ${s2} = ${a + b}, así que ${s2} = ${a + b} − ${a} = <b>${b}</b>.` };
+          }
+          const c1 = R(1, 6), step = R(2, 6), target = R(6, 12);
+          const c2 = c1 + step, c3 = c1 + 2 * step, c4 = c1 + 3 * step;
+          const ans = c1 + (target - 1) * step;
+          return { t: 'num', q: `En una serie de figuras con fichas, la figura 1 tiene <b>${c1}</b>, la figura 2 tiene <b>${c2}</b>, la figura 3 tiene <b>${c3}</b> y la figura 4 tiene <b>${c4}</b>. ¿Cuántas fichas tendrá la <b>figura ${target}</b>?`, a: ans, u: 'fichas', why: `Empezamos con ${c1} y añadimos ${step} fichas por cada nueva figura: ${c1} + ${target - 1} × ${step} = <b>${ans} fichas</b>.` };
+        } }
+      ]
+    },
+    {
+      title: 'Algoritmos y pensamiento computacional',
+      intro: [
+        { i: '🤖', h: '¿Qué es un algoritmo?', p: 'Un <b>algoritmo</b> es una lista ordenada de instrucciones claras y finitas para resolver un problema, igual que una receta de cocina o los pasos para hacer una división. Si cambias el orden o falta una instrucción, el programa puede dar un resultado equivocado.' },
+        { i: '🔀', h: 'Condiciones y bucles', p: '• Una <b>condición</b> toma una decisión según se cumpla o no una regla: <i><b>Si</b> el número es par, divídelo entre 2; <b>si no</b>, súmale 1</i>.<br>• Un <b>bucle</b> (<i>repetir N veces</i>) ejecuta las mismas acciones varias veces seguidas sin escribirlas una a una.' },
+        { i: '🐛', h: 'Depurar errores (debugging)', p: '<b>Depurar</b> consiste en revisar un algoritmo paso a paso para localizar y corregir un fallo lógico (un <i>bug</i>). Por ejemplo, si un robot repite 4 veces avanzar 3 pasos para dibujar un cuadrado, pero olvida girar 90° en cada esquina, solo caminará en línea recta.' }
+      ],
+      ex: [
+        { t: 'choice', q: '¿Qué es un <b>algoritmo</b> en matemáticas y programación?', o: ['Una secuencia ordenada y clara de pasos para resolver una tarea', 'Un número que no se puede dividir entre ningún otro', 'Una pantalla que solo muestra gráficos de barras', 'Un fallo que apaga el ordenador automáticamente'], a: 0, why: 'Un algoritmo es un conjunto ordenado, preciso y finito de instrucciones para alcanzar una solución.' },
+        { t: 'tf', q: 'Un bucle «Repetir 4 veces» sirve para ahorrar instrucciones cuando una misma acción debe ejecutarse cuatro veces seguidas.', a: true, why: 'Los bucles evitan repetir código idéntico y hacen los algoritmos más cortos y claros.' },
+        { t: 'tf', q: 'En una condición «Si [regla] entonces A; si no, B», se ejecutan tanto A como B en cada ejecución.', a: false, why: 'Solo se sigue una de las dos ramas: A si se cumple la condición, o B si no se cumple, nunca ambas a la vez.' },
+        { t: 'match', q: 'Relaciona cada concepto de pensamiento computacional con su definición.', pairs: [['Algoritmo', 'Lista ordenada de pasos para resolver un problema'], ['Bucle', 'Repetición de un bloque de instrucciones'], ['Condicional', 'Decisión del tipo «si… entonces… si no…»'], ['Depuración', 'Buscar y corregir errores en un programa']], why: 'Estos cuatro pilares forman la base del pensamiento computacional en 6.º de Primaria.' },
+        { t: 'order', q: 'Ordena los pasos del algoritmo para calcular el precio final tras aplicar un descuento de 5 € a una compra de 2 artículos iguales.', items: ['Leer el precio de un artículo', 'Multiplicar ese precio por 2 para hallar el subtotal', 'Restar 5 € al subtotal para aplicar el descuento', 'Mostrar el precio final a pagar'], why: 'Primero necesitamos el dato de entrada, luego calculamos el subtotal, después aplicamos el descuento sobre ese subtotal y al final mostramos el resultado.' },
+        { t: 'num', q: 'Sigue este algoritmo empezando con <b>X = 5</b>:<br>1. Multiplica X por 3.<br>2. <b>Si</b> el resultado es mayor que 10, réstale 4; <b>si no</b>, súmale 6.<br>¿Qué número sale al final?', a: 11, why: '5 × 3 = 15. Como 15 es mayor que 10, seguimos la rama «si» y restamos 4: 15 − 4 = <b>11</b>.' },
+        { t: 'num', q: 'Un robot ejecuta un bucle <b>«Repetir 4 veces: avanzar 2 pasos y girar 90° a la derecha»</b> para trazar un cuadrado. ¿Cuántos pasos avanza en total?', a: 8, u: 'pasos', why: 'En cada vuelta del bucle avanza 2 pasos, y el bucle se repite 4 veces: 4 × 2 = <b>8 pasos</b>.' },
+        { t: 'choice', q: 'Queremos descontar <b>5 €</b> en una tienda solo si la compra cuesta <b>30 € o más</b>. ¿Qué instrucción contiene un error (<i>bug</i>)?', o: ['Restar 5 € siempre, cueste lo que cueste la compra', 'Leer el importe total de la compra', 'Comprobar: si importe ≥ 30, restar 5 €', 'Mostrar el precio final a pagar'], a: 0, why: 'Si restamos 5 € siempre sin comprobar la condición (≥ 30 €), aplicaremos el descuento incluso en compras pequeñas.' },
+        { t: 'sort', q: 'Clasifica cada instrucción según sea una secuencia simple, una condición o un bucle.', cats: ['Secuencia simple', 'Condición (si…)', 'Bucle (repetir)'], items: [{ x: 'Sumar 5 al marcador', c: 0 }, { x: 'Mostrar el resultado final', c: 0 }, { x: 'Si nota ≥ 5, decir «Aprobado»', c: 1 }, { x: 'Si llueve, abrir paraguas; si no, guardar', c: 1 }, { x: 'Repetir 6 veces: avanzar 10 cm', c: 2 }, { x: 'Mientras queden cartas, repartir una', c: 2 }], why: 'Las acciones únicas son secuencias; las decisiones con «si» son condicionales; y «repetir» o «mientras» indican bucles.' },
+        { t: 'choice', q: 'Para dibujar un <b>triángulo equilátero</b>, un robot debe repetir 3 veces avanzar 50 pasos y girar el ángulo exterior (360° ÷ 3). ¿Qué instrucción va dentro de «Repetir 3 veces»?', o: ['Avanzar 50 pasos y girar 120°', 'Avanzar 50 pasos y girar 90°', 'Avanzar 50 pasos y girar 60°', 'Girar 180° sin avanzar'], a: 0, why: 'Al completar un polígono cerrado el robot da una vuelta entera de 360° entre 3 esquinas: 360° ÷ 3 = 120° en cada giro.' },
+        { t: 'tap', q: 'Este algoritmo debería calcular el doble de <i>N</i> y sumarle 3, pero tiene <b>dos pasos erróneos</b>. ¡Cázalos!', words: ['Inicio:', 'Leer_N', '→', 'Dividir_N_entre_2', '→', 'Restar_3_al_resultado', '→', 'Mostrar_resultado.'], wrong: [3, 5], why: 'Para hallar el doble hay que <b>multiplicar</b> por 2 (no dividir) y después hay que <b>sumar</b> 3 (no restar).' },
+        { t: 'num', q: 'Ejecuta este bucle empezando con <b>total = 2</b>:<br>«Repetir <b>3 veces</b>: multiplicar total por 2 y sumar 1».<br>¿Cuál es el valor de <b>total</b> al finalizar?', a: 23, why: 'Vuelta 1: 2×2+1 = 5. Vuelta 2: 5×2+1 = 11. Vuelta 3: 11×2+1 = <b>23</b>.' },
+        { t: 'gen', f: () => {
+          if (Math.random() < 0.5) {
+            const n = R(3, 30), a = R(2, 6), b = R(1, 9);
+            const isEven = n % 2 === 0;
+            const s1 = isEven ? n / 2 : n + 1;
+            const ans = s1 * a + b;
+            return { t: 'num', q: `Sigue el algoritmo con entrada <b>N = ${n}</b>:<br>1. <b>Si</b> N es par, divídelo entre 2; <b>si no</b>, súmale 1.<br>2. Multiplica ese número por <b>${a}</b> y suma <b>${b}</b>.<br>¿Qué resultado sale?`, a: ans, why: `Como ${n} es ${isEven ? 'par' : 'impar'}, en el paso 1 obtenemos ${isEven ? `${n} ÷ 2 = ${s1}` : `${n} + 1 = ${s1}`}. En el paso 2: ${s1} × ${a} + ${b} = <b>${ans}</b>.` };
+          }
+          const th = R(10, 20), n = R(4, 28), sub = R(3, 8), add = R(4, 12), mul = R(2, 5);
+          const ge = n >= th;
+          const s1 = ge ? n - sub : n + add;
+          const ans = s1 * mul;
+          return { t: 'num', q: `Ejecuta el algoritmo para <b>N = ${n}</b>:<br>1. <b>Si</b> N ≥ ${th}, réstale ${sub}; <b>si no</b>, súmale ${add}.<br>2. Multiplica el resultado por <b>${mul}</b>.<br>¿Qué valor se obtiene?`, a: ans, why: `Como ${n} ${ge ? 'es mayor o igual que' : 'es menor que'} ${th}, en el paso 1 hacemos ${ge ? `${n} − ${sub}` : `${n} + ${add}`} = ${s1}. Luego ${s1} × ${mul} = <b>${ans}</b>.` };
+        } },
+        { t: 'gen', f: () => {
+          if (Math.random() < 0.55) {
+            const start = R(1, 9), times = R(3, 5), opAdd = R(2, 9), factor = R(2, 4);
+            const afterLoop = start + times * opAdd;
+            const ans = afterLoop * factor;
+            return { t: 'num', q: `Comenzamos con <b>P = ${start}</b>.<br>Repetimos <b>${times} veces</b>: sumar <b>${opAdd}</b> a P.<br>Al terminar el bucle, multiplicamos P por <b>${factor}</b>. ¿Qué valor final tiene P?`, a: ans, why: `El bucle suma ${opAdd} exactamente ${times} veces (${times} × ${opAdd} = ${times * opAdd}): P pasa a valer ${start} + ${times * opAdd} = ${afterLoop}. Al final, ${afterLoop} × ${factor} = <b>${ans}</b>.` };
+          }
+          const k = R(3, 7), d = R(4, 15), e = R(2, 10);
+          const ans = k * (d + e);
+          return { t: 'num', q: `Un robot repite <b>${k} veces</b> esta secuencia:<br>• Avanzar <b>${d} cm</b>.<br>• Girar 90° y avanzar <b>${e} cm</b>.<br>¿Cuántos centímetros recorre en total?`, a: ans, u: 'cm', why: `En cada repetición avanza ${d} + ${e} = ${d + e} cm. En ${k} repeticiones recorre ${k} × ${d + e} = <b>${ans} cm</b>.` };
+        } },
+        { t: 'gen', f: () => {
+          if (Math.random() < 0.5) {
+            const n = R(2, 18), a = R(2, 12), m = R(2, 6), r = R(1, Math.min(10, (n + a) * m - 1));
+            const out = (n + a) * m - r;
+            return { t: 'num', q: `Una máquina aplica estos pasos a un número secreto <b>N</b>:<br>1. Suma <b>${a}</b> · 2. Multiplica por <b>${m}</b> · 3. Resta <b>${r}</b>.<br>Si al final sale <b>${out}</b>, ¿cuál era el número secreto <b>N</b>?`, a: n, why: `Vamos hacia atrás con las operaciones inversas: ${out} + ${r} = ${out + r}; ${out + r} ÷ ${m} = ${n + a}; ${n + a} − ${a} = <b>${n}</b>.` };
+          }
+          const th = R(9, 16), n = R(6, 24), a = R(2, 5), b = R(2, 7), k = R(2, 5);
+          const ge = n >= th;
+          const ok = (ge ? n - a : n + b) * k;
+          const other = (ge ? n + b : n - a) * k;
+          const pool = [other, ok + k, Math.max(1, ok - k), n * k, ok + 2];
+          const wrongs = [...new Set(pool.filter(x => x !== ok))];
+          const opts = SH([ok, ...wrongs.slice(0, 3)]).map(String);
+          return { t: 'choice', q: `Para <b>N = ${n}</b>, ¿qué salida produce este algoritmo?<br>• <b>Si</b> N ≥ ${th}, calcula (N − ${a}) × ${k}<br>• <b>Si no</b>, calcula (N + ${b}) × ${k}`, o: opts, a: opts.indexOf(String(ok)), why: `Como ${n} ${ge ? '≥' : '<'} ${th}, entra por la rama «${ge ? 'Si' : 'Si no'}»: (${n} ${ge ? '− ' + a : '+ ' + b}) × ${k} = <b>${ok}</b>.` };
+        } }
+      ]
+    }
+  ]
+});
+
+})();
+/* ---- m43.js ---- */
+(function(){
+const R = Adv.rnd, P = Adv.pick, SH = Adv.shuffle, FM = Adv.fmt;
+const rd = (n, d = 2) => Math.round(n * Math.pow(10, d)) / Math.pow(10, d);
+const fmtSp = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u202f');
+
+const BASES = [
+  [3, 'triangular', 'Triángulo'],
+  [4, 'cuadrangular', 'Cuadrilátero'],
+  [5, 'pentagonal', 'Pentágono'],
+  [6, 'hexagonal', 'Hexágono'],
+  [7, 'heptagonal', 'Heptágono'],
+  [8, 'octogonal', 'Octógono'],
+  [9, 'eneagonal', 'Eneágono'],
+  [10, 'decagonal', 'Decágono'],
+  [12, 'dodecagonal', 'Dodecágono']
+];
+
+Adv.register(43, {
+  stations: [
+    {
+      title: 'Poliedros, prismas, pirámides y Euler',
+      intro: [
+        { i: '🧊', h: 'Poliedros: prismas y pirámides', p: 'Un <b>poliedro</b> es un cuerpo 3D con todas sus <b>caras planas</b> (polígonos). Sus elementos son <b>caras</b>, <b>aristas</b> (bordes) y <b>vértices</b> (esquinas).<br>• <b>Prismas</b>: tienen <b>2 bases</b> iguales paralelas y caras laterales paralelogramos (rectángulos si el prisma es recto).<br>• <b>Pirámides</b>: tienen <b>1 base</b> y caras laterales triangulares unidas en la <b>cúspide</b>.' },
+        { i: '💎', h: 'Los cinco poliedros regulares', p: 'Sus caras son polígonos regulares iguales y en cada vértice concurre el mismo número de caras. Solo existen cinco:<br>• <b>Tetraedro</b> (4 triángulos) · <b>Cubo o hexaedro</b> (6 cuadrados) · <b>Octaedro</b> (8 triángulos) · <b>Dodecaedro</b> (12 pentágonos) · <b>Icosaedro</b> (20 triángulos).' },
+        { i: '🧮', h: 'La relación de Euler: C + V = A + 2', p: 'En todo poliedro convexo se cumple siempre:<br><b>Caras (C) + Vértices (V) = Aristas (A) + 2</b>.<br>Ejemplo con el cubo: <b>6 + 8 = 12 + 2</b> (14 = 14).<br>En un prisma de base de <i>n</i> lados: C = n + 2, V = 2n, A = 3n. En una pirámide: C = n + 1, V = n + 1, A = 2n.' }
+      ],
+      ex: [
+        { t: 'choice', q: '¿Qué diferencia principal hay entre un prisma y una pirámide?', o: ['El prisma: 2 bases y caras laterales paralelogramos; la pirámide: 1 base y caras laterales triangulares', 'El prisma solo tiene caras triangulares y la pirámide cuadradas', 'El prisma no tiene vértices y la pirámide tiene solo uno', 'La pirámide tiene dos bases paralelas y el prisma solo una'], a: 0, why: 'Todo prisma une dos bases iguales paralelas mediante paralelogramos; toda pirámide parte de una sola base y cierra sus caras triangulares en la cúspide.' },
+        { t: 'tf', q: 'Un poliedro es un cuerpo geométrico limitado únicamente por caras planas (polígonos).', a: true, why: 'La palabra poliedro significa «muchas caras»: todas sus superficies son planas, sin partes curvas.' },
+        { t: 'tf', q: 'Las caras laterales de una pirámide recta tienen forma de rectángulo.', a: false, why: 'Las caras laterales de cualquier pirámide son <b>triángulos</b> que convergen en la cúspide; los rectángulos son propios de los prismas rectos.' },
+        { t: 'match', q: 'Une cada poliedro regular con la forma y el número de sus caras.', pairs: [['Tetraedro', '4 triángulos equiláteros'], ['Hexaedro (cubo)', '6 cuadrados'], ['Dodecaedro', '12 pentágonos regulares'], ['Icosaedro', '20 triángulos equiláteros']], why: 'Los cinco poliedros regulares son tetraedro (4), cubo (6), octaedro (8), dodecaedro (12) e icosaedro (20).' },
+        { t: 'order', q: 'Ordena los cinco poliedros regulares de <b>menor a mayor número de caras</b>.', items: ['Tetraedro (4 caras)', 'Hexaedro o cubo (6 caras)', 'Octaedro (8 caras)', 'Dodecaedro (12 caras)', 'Icosaedro (20 caras)'], why: 'Sus nombres griegos indican el número de caras: tetra (4), hexa (6), octo (8), dodeca (12) e icosa (20).' },
+        { t: 'sort', q: 'Clasifica cada característica según corresponda a prismas o a pirámides.', cats: ['Propios de prismas', 'Propios de pirámides'], items: [{ x: 'Dos bases iguales y paralelas', c: 0 }, { x: 'Caras laterales rectangulares (en cuerpos rectos)', c: 0 }, { x: 'Cubo y caja rectangular (ortoedro)', c: 0 }, { x: 'Una única base poligonal', c: 1 }, { x: 'Caras laterales triangulares', c: 1 }, { x: 'Todas las aristas laterales llegan a una cúspide', c: 1 }], why: 'Los prismas tienen 2 bases y caras laterales rectangulares/paralelogramos; las pirámides tienen 1 base y triángulos hacia la cúspide.' },
+        { t: 'num', q: '¿Cuántas <b>aristas</b> tiene en total un <b>prisma pentagonal</b> (con base de 5 lados)?', a: 15, u: 'aristas', why: 'Tiene 5 aristas en la base inferior, 5 en la superior y 5 verticales que las unen: 3 × 5 = <b>15 aristas</b>.' },
+        { t: 'num', q: '¿Cuántos <b>vértices</b> tiene una <b>pirámide hexagonal</b> (con base de 6 lados)?', a: 7, u: 'vértices', why: 'Tiene 6 vértices en el hexágono de la base más 1 vértice superior (la cúspide): 6 + 1 = <b>7 vértices</b>.' },
+        { t: 'choice', q: 'Según la relación de Euler (<b>C + V = A + 2</b>), si un poliedro tiene <b>8 caras</b> y <b>6 vértices</b>, ¿cuántas aristas tiene?', o: ['12 aristas', '14 aristas', '16 aristas', '10 aristas'], a: 0, why: 'Aplicamos C + V = A + 2: 8 + 6 = A + 2 → 14 = A + 2 → A = <b>12 aristas</b> (es un octaedro).' },
+        { t: 'tap', q: 'Caza las <b>dos palabras equivocadas</b> en esta ficha sobre el cubo y el octaedro.', words: ['El', 'cubo', 'tiene', '6', 'caras', 'triangulares', 'y', '12', 'aristas;', 'el', 'octaedro', 'tiene', '8', 'caras', 'y', '10', 'vértices.'], wrong: [5, 15], why: 'Las 6 caras del cubo son <b>cuadradas</b> (no triangulares) y el octaedro tiene <b>6</b> vértices (8 + 6 = 12 + 2), no 10.' },
+        { t: 'tf', q: 'Un dodecaedro regular está formado por 12 caras con forma de triángulo equilátero.', a: false, why: 'El dodecaedro regular tiene 12 caras, pero son <b>pentágonos regulares</b>; el de 20 triángulos es el icosaedro.' },
+        { t: 'choice', q: '¿Cuál de estos cuerpos es a la vez un prisma cuadrangular y un poliedro regular?', o: ['El cubo (hexaedro)', 'El tetraedro', 'El octaedro', 'La pirámide cuadrangular'], a: 0, why: 'El cubo tiene 6 cuadrados iguales: es un prisma cuadrangular regular y uno de los cinco poliedros regulares.' },
+        { t: 'gen', f: () => {
+          const [n, adj] = P(BASES);
+          const isPrisma = Math.random() < 0.5;
+          const ask = P(['caras', 'vértices', 'aristas']);
+          const qWord = ask === 'vértices' ? 'Cuántos' : 'Cuántas';
+          let ans, why;
+          if (isPrisma) {
+            if (ask === 'caras') { ans = n + 2; why = `Un prisma ${adj} tiene 2 bases y ${n} caras laterales: ${n} + 2 = <b>${ans} caras</b>.`; }
+            else if (ask === 'vértices') { ans = 2 * n; why = `Tiene ${n} vértices en una base y ${n} en la otra: 2 × ${n} = <b>${ans} vértices</b>.`; }
+            else { ans = 3 * n; why = `Tiene ${n} aristas en cada base y ${n} aristas laterales: 3 × ${n} = <b>${ans} aristas</b>.`; }
+            return { t: 'num', q: `¿${qWord} <b>${ask}</b> tiene un <b>prisma ${adj}</b> (base de ${n} lados)?`, a: ans, u: ask, why };
+          }
+          if (ask === 'caras') { ans = n + 1; why = `Una pirámide ${adj} tiene 1 base y ${n} caras laterales triangulares: ${n} + 1 = <b>${ans} caras</b>.`; }
+          else if (ask === 'vértices') { ans = n + 1; why = `Tiene ${n} vértices en la base más la cúspide: ${n} + 1 = <b>${ans} vértices</b>.`; }
+          else { ans = 2 * n; why = `Tiene ${n} aristas en la base y ${n} aristas laterales hasta la cúspide: 2 × ${n} = <b>${ans} aristas</b>.`; }
+          return { t: 'num', q: `¿${qWord} <b>${ask}</b> tiene una <b>pirámide ${adj}</b> (base de ${n} lados)?`, a: ans, u: ask, why };
+        } },
+        { t: 'gen', f: () => {
+          const n = R(3, 18);
+          const isPrisma = Math.random() < 0.5;
+          const C = isPrisma ? n + 2 : n + 1;
+          const V = isPrisma ? 2 * n : n + 1;
+          const A = isPrisma ? 3 * n : 2 * n;
+          const hide = P(['A', 'V', 'C']);
+          if (hide === 'A') {
+            return { t: 'num', q: `Un poliedro convexo tiene <b>${C} caras</b> y <b>${V} vértices</b>. Usa la relación de Euler (C + V = A + 2) para hallar cuántas <b>aristas</b> tiene.`, a: A, u: 'aristas', why: `Como C + V = A + 2, sustituimos: ${C} + ${V} = A + 2 → ${C + V} = A + 2 → A = <b>${A} aristas</b>.` };
+          }
+          if (hide === 'V') {
+            return { t: 'num', q: `Un poliedro convexo tiene <b>${C} caras</b> y <b>${A} aristas</b>. Aplicando Euler (C + V = A + 2), ¿cuántos <b>vértices</b> tiene?`, a: V, u: 'vértices', why: `C + V = A + 2 → ${C} + V = ${A} + 2 = ${A + 2}. Por tanto, V = ${A + 2} − ${C} = <b>${V} vértices</b>.` };
+          }
+          return { t: 'num', q: `Un poliedro convexo tiene <b>${V} vértices</b> y <b>${A} aristas</b>. Aplicando Euler (C + V = A + 2), ¿cuántas <b>caras</b> tiene?`, a: C, u: 'caras', why: `C + V = A + 2 → C + ${V} = ${A} + 2 = ${A + 2}. Por tanto, C = ${A + 2} − ${V} = <b>${C} caras</b>.` };
+        } },
+        { t: 'gen', f: () => {
+          const poolBases = BASES.slice(0, 8);
+          const [n, , name] = P(poolBases);
+          const isPrisma = Math.random() < 0.5;
+          const prop = P(['caras', 'vértices', 'aristas']);
+          let val;
+          if (isPrisma) val = prop === 'caras' ? n + 2 : (prop === 'vértices' ? 2 * n : 3 * n);
+          else val = prop === 'aristas' ? 2 * n : n + 1;
+          const wrongs = SH(poolBases.filter(b => b[0] !== n).map(b => b[2])).slice(0, 3);
+          const opts = SH([name, ...wrongs]);
+          const rule = isPrisma
+            ? (prop === 'caras' ? `C = n + 2 → n = ${val} − 2 = ${n}` : prop === 'vértices' ? `V = 2n → n = ${val} ÷ 2 = ${n}` : `A = 3n → n = ${val} ÷ 3 = ${n}`)
+            : (prop === 'aristas' ? `A = 2n → n = ${val} ÷ 2 = ${n}` : `En una pirámide C = V = n + 1 → n = ${val} − 1 = ${n}`);
+          return { t: 'choice', q: `Un${isPrisma ? ' prisma' : 'a pirámide'} tiene exactamente <b>${val} ${prop}</b>. ¿Qué polígono forma su base?`, o: opts, a: opts.indexOf(name), why: `${rule} lados, que corresponde a un <b>${name}</b>.` };
+        } }
+      ]
+    },
+    {
+      title: 'Cuerpos redondos: cilindro, cono y esfera',
+      intro: [
+        { i: '🥫', h: 'Cuerpos redondos y superficies curvas', p: 'Los <b>cuerpos redondos</b> tienen al menos una superficie curva. Son tres:<br>• <b>Cilindro</b>: 2 bases circulares iguales y paralelas + 1 superficie lateral curva.<br>• <b>Cono</b>: 1 base circular + 1 superficie lateral curva que termina en un <b>vértice o cúspide</b>.<br>• <b>Esfera</b>: toda su superficie es curva (sin bases, ni aristas, ni vértices).' },
+        { i: '📐', h: 'Elementos clave de los cuerpos redondos', p: '• En el cilindro y el cono distinguimos el <b>radio (r)</b> de la base, el <b>eje</b> y la <b>altura (h)</b>.<br>• En el cono, el segmento inclinado que une la cúspide con el borde de la base es la <b>generatriz (g)</b>.<br>• En la esfera, todos los puntos de su superficie están a la misma distancia (el <b>radio</b>) del <b>centro</b>.' },
+        { i: '🌀', h: 'Cuerpos de revolución (al girar)', p: 'Se llaman así porque nacen al hacer <b>girar una figura plana</b> 360° alrededor de un eje:<br>• Un <b>rectángulo</b> girando sobre uno de sus lados genera un <b>cilindro</b>.<br>• Un <b>triángulo rectángulo</b> girando sobre un cateto genera un <b>cono</b>.<br>• Un <b>semicírculo</b> girando sobre su diámetro genera una <b>esfera</b>.' }
+      ],
+      ex: [
+        { t: 'choice', q: '¿Qué caracteriza a un <b>cuerpo redondo</b> frente a un poliedro?', o: ['Tiene al menos una superficie curva', 'Todas sus caras son polígonos regulares', 'Siempre tiene dos bases cuadradas', 'Nunca puede rodar sobre una mesa'], a: 0, why: 'Mientras los poliedros solo tienen caras planas, los cuerpos redondos (cilindro, cono y esfera) poseen al menos una superficie curva.' },
+        { t: 'match', q: 'Une cada cuerpo redondo con la figura plana que lo genera al girar 360° alrededor de un eje.', pairs: [['Cilindro', 'Rectángulo que gira sobre un lado'], ['Cono', 'Triángulo rectángulo que gira sobre un cateto'], ['Esfera', 'Semicírculo que gira sobre su diámetro']], why: 'Al girar alrededor del eje, el rectángulo traza dos bases iguales (cilindro), el triángulo acaba en punta (cono) y el semicírculo cierra una bola (esfera).' },
+        { t: 'tf', q: 'Un cilindro tiene dos bases circulares iguales y paralelas, además de una superficie lateral curva.', a: true, why: 'Igual que un bote de conservas o un tambor: dos círculos planos paralelos unidos por una superficie curva.' },
+        { t: 'tf', q: 'Un cono tiene dos bases circulares y una cúspide en el centro.', a: false, why: 'El cono solo tiene <b>una base circular</b>; en el extremo opuesto termina en un punto llamado vértice o cúspide.' },
+        { t: 'sort', q: 'Clasifica cada elemento u objeto según pertenezca al cilindro, al cono o a la esfera.', cats: ['Cilindro', 'Cono', 'Esfera'], items: [{ x: 'Lata de refresco', c: 0 }, { x: 'Dos bases circulares paralelas', c: 0 }, { x: 'Cucurucho de helado', c: 1 }, { x: 'Una base circular y una cúspide', c: 1 }, { x: 'Balón de baloncesto', c: 2 }, { x: 'Sin caras planas ni bases', c: 2 }], why: 'El cilindro tiene 2 bases, el cono tiene 1 base y cúspide, y la esfera es totalmente curva.' },
+        { t: 'choice', q: 'En un <b>cono</b>, ¿cómo se llama el segmento inclinado que une la cúspide con un punto de la circunferencia de la base?', o: ['Generatriz', 'Diámetro', 'Altura', 'Apotema'], a: 0, why: 'Se llama <b>generatriz</b> porque al girar ese segmento (la hipotenusa del triángulo rectángulo) va generando la superficie curva del cono.' },
+        { t: 'choice', q: 'Si hacemos girar un <b>semicírculo de 6 cm de radio</b> alrededor de su diámetro, ¿qué cuerpo obtenemos y cuánto mide su diámetro?', o: ['Una esfera de 12 cm de diámetro', 'Un cilindro de 6 cm de diámetro', 'Un cono de 12 cm de diámetro', 'Una esfera de 6 cm de diámetro'], a: 0, why: 'El semicírculo al girar 360° genera una esfera cuyo radio es 6 cm, así que su diámetro mide 2 × 6 = <b>12 cm</b>.' },
+        { t: 'tf', q: 'Todos los puntos de la superficie de una esfera están a la misma distancia de su centro, llamada radio.', a: true, why: 'Esa es exactamente la definición geométrica de la esfera en tres dimensiones.' },
+        { t: 'tap', q: 'En esta explicación sobre cuerpos de revolución hay <b>dos palabras equivocadas</b>. ¡Cázalas!', words: ['Al', 'girar', 'un', 'triángulo', 'rectángulo', 'obtenemos', 'un', 'cilindro,', 'y', 'al', 'girar', 'un', 'semicírculo', 'obtenemos', 'un', 'cubo.'], wrong: [7, 15], why: 'Al girar un triángulo rectángulo obtenemos un <b>cono</b> (no un cilindro), y al girar un semicírculo obtenemos una <b>esfera</b> (no un cubo).' },
+        { t: 'order', q: 'Ordena estos cuerpos redondos de <b>menor a mayor número de bases circulares</b>.', items: ['Esfera (0 bases)', 'Cono (1 base)', 'Cilindro (2 bases)'], why: 'La esfera no tiene ninguna base plana, el cono tiene 1 base circular y el cilindro tiene 2.' },
+        { t: 'num', q: 'Una carpa cilíndrica tiene una base circular de <b>10 metros de diámetro</b>. ¿Cuántos metros mide el <b>radio</b> de su base?', a: 5, u: 'm', why: 'El radio es siempre la mitad del diámetro: 10 ÷ 2 = <b>5 m</b>.' },
+        { t: 'choice', q: 'Si cortamos una esfera exactamente por su centro mediante un plano, ¿qué figura plana se forma en el corte?', o: ['Un círculo máximo con el mismo radio que la esfera', 'Un rectángulo alargado', 'Un triángulo isósceles', 'Un cuadrado'], a: 0, why: 'Cualquier corte plano de una esfera produce un círculo; si pasa por el centro, es un círculo máximo (como el ecuador terrestre).' },
+        { t: 'gen', f: () => {
+          const r = R(2, 20), h = R(4, 25);
+          const isRect = Math.random() < 0.5;
+          const fig = isRect ? 'rectángulo' : 'triángulo rectángulo';
+          const body = isRect ? 'cilindro' : 'cono';
+          const mode = R(0, 2);
+          if (mode === 0) {
+            return { t: 'num', q: `Un <b>${fig}</b> de <b>${r} cm</b> de base y <b>${h} cm</b> de altura gira 360° sobre su altura. ¿Cuánto mide el <b>diámetro</b> de la base del <b>${body}</b> formado?`, a: 2 * r, u: 'cm', why: `La base de ${r} cm actúa como radio del ${body}. El diámetro es el doble del radio: 2 × ${r} = <b>${2 * r} cm</b>.` };
+          }
+          if (mode === 1) {
+            const len = rd(2 * 3.14 * r);
+            return { t: 'num', q: `Un <b>${fig}</b> de <b>${r} cm</b> de base y <b>${h} cm</b> de altura gira sobre su altura formando un <b>${body}</b>. Calcula la <b>longitud de la circunferencia de su base</b> (π = 3,14).`, a: len, u: 'cm', why: `El radio de la base es ${r} cm. Longitud = 2 · π · r = 2 · 3,14 · ${r} = <b>${FM(len)} cm</b>.` };
+          }
+          const area = rd(3.14 * r * r);
+          return { t: 'num', q: `Un <b>${fig}</b> de <b>${r} cm</b> de base y <b>${h} cm</b> de altura gira sobre su altura generando un <b>${body}</b>. ¿Cuál es el <b>área de su base circular</b> (π = 3,14)?`, a: area, u: 'cm²', why: `El radio de la base mide ${r} cm. Área del círculo = π · r² = 3,14 · ${r}² = <b>${FM(area)} cm²</b>.` };
+        } },
+        { t: 'gen', f: () => {
+          const c = R(2, 12), k = R(2, 12), e = R(1, 8);
+          if (Math.random() < 0.6) {
+            const ans = 2 * c + k;
+            return { t: 'num', q: `Para una maqueta escolar usamos <b>${c} cilindros</b>, <b>${k} conos</b> y <b>${e} esferas</b>. ¿Cuántas <b>bases circulares planas</b> suman entre todas las piezas?`, a: ans, u: 'bases', why: `Cada cilindro aporta 2 bases (${2 * c}), cada cono aporta 1 (${k}) y la esfera 0: ${2 * c} + ${k} + 0 = <b>${ans} bases</b>.` };
+          }
+          const ans = c + k + e;
+          return { t: 'num', q: `En una caja hay <b>${c} cilindros</b>, <b>${k} conos</b> y <b>${e} esferas</b>. ¿Cuántas <b>superficies curvas</b> suman en total (1 cada cilindro, cono o esfera)?`, a: ans, u: 'superficies', why: `Cada cilindro, cada cono y cada esfera tiene 1 superficie curva: ${c} + ${k} + ${e} = <b>${ans} superficies</b>.` };
+        } },
+        { t: 'gen', f: () => {
+          const r = R(2, 12);
+          const h = P([4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18].filter(x => x !== r && x !== 2 * r));
+          const kind = R(0, 2);
+          if (kind === 0) {
+            const ok = `Cilindro de radio ${r} cm y altura ${h} cm`;
+            const opts = SH([ok, `Cono de radio ${r} cm y altura ${h} cm`, `Cilindro de diámetro ${r} cm y altura ${h} cm`, `Esfera de radio ${r} cm`]);
+            return { t: 'choice', q: `Hacemos girar un <b>rectángulo de ${r} cm de base y ${h} cm de altura</b> 360° alrededor de su lado de ${h} cm. ¿Qué cuerpo se forma?`, o: opts, a: opts.indexOf(ok), why: `Un rectángulo girando sobre un lado genera un <b>cilindro</b> cuya altura es ese lado (${h} cm) y cuyo radio es el otro lado (${r} cm).` };
+          }
+          if (kind === 1) {
+            const ok = `Cono de radio ${r} cm y altura ${h} cm`;
+            const opts = SH([ok, `Cilindro de radio ${r} cm y altura ${h} cm`, `Cono de diámetro ${r} cm y altura ${h} cm`, `Esfera de diámetro ${2 * r} cm`]);
+            return { t: 'choice', q: `Hacemos girar un <b>triángulo rectángulo de ${r} cm de base y ${h} cm de altura</b> 360° sobre su cateto vertical de ${h} cm. ¿Qué cuerpo se genera?`, o: opts, a: opts.indexOf(ok), why: `Un triángulo rectángulo girando sobre un cateto genera un <b>cono</b> de altura igual a ese cateto (${h} cm) y radio igual al otro cateto (${r} cm).` };
+          }
+          const ok = `Esfera de ${2 * r} cm de diámetro`;
+          const opts = SH([ok, `Esfera de ${r} cm de diámetro`, `Cilindro de ${2 * r} cm de diámetro`, `Cono de ${r} cm de radio`]);
+          return { t: 'choice', q: `Hacemos girar un <b>semicírculo de ${r} cm de radio</b> 360° alrededor de su diámetro. ¿Qué cuerpo se forma?`, o: opts, a: opts.indexOf(ok), why: `Un semicírculo al girar sobre su diámetro genera una <b>esfera</b> del mismo radio (${r} cm), es decir, de <b>${2 * r} cm de diámetro</b>.` };
+        } }
+      ]
+    },
+    {
+      title: 'Desarrollos, vistas, volumen y capacidad',
+      intro: [
+        { i: '📦', h: 'Desarrollos planos de cuerpos 3D', p: 'El <b>desarrollo plano</b> es la figura que queda al abrir y extender todas las caras de un cuerpo:<br>• <b>Cubo</b>: 6 cuadrados unidos (hay 11 plantillas posibles).<br>• <b>Cilindro</b>: 1 rectángulo lateral + 2 círculos colocados en lados opuestos.<br>• <b>Cono</b>: 1 sector circular + 1 círculo.' },
+        { i: '👀', h: 'Las tres vistas: alzado, planta y perfil', p: 'Para dibujar un cuerpo 3D desde tres ángulos usamos:<br>• <b>Alzado</b>: vista de frente.<br>• <b>Planta</b>: vista desde arriba.<br>• <b>Perfil</b>: vista desde un lateral (izquierdo o derecho).' },
+        { i: '💧', h: 'Volumen de recipientes y capacidad', p: 'En piscinas, cajas o depósitos rectangulares (ortoedros): <b>Volumen = largo × ancho × alto</b> (y en el cubo, <b>arista<sup>3</sup></b>).<br>Para pasar a capacidad recuerda:<br>• <b>1 dm<sup>3</sup> = 1 litro (L)</b><br>• <b>1 m<sup>3</sup> = 1 000 litros (L)</b><br>• <b>1 cm<sup>3</sup> = 1 mililitro (mL)</b>.' }
+      ],
+      ex: [
+        { t: 'choice', q: '¿Qué piezas planas forman el <b>desarrollo plano de un cilindro</b>?', o: ['Un rectángulo y dos círculos iguales en lados opuestos', 'Un triángulo y dos círculos', 'Cuatro rectángulos y dos cuadrados', 'Un sector circular y un círculo'], a: 0, why: 'Al desenrollar la superficie lateral curva de un cilindro obtenemos un rectángulo, y sus dos bases son dos círculos situados en bordes opuestos.' },
+        { t: 'match', q: 'Une cada cuerpo geométrico con su desarrollo plano.', pairs: [['Cubo', '6 cuadrados iguales unidos'], ['Prisma triangular', '3 rectángulos y 2 triángulos'], ['Pirámide cuadrangular', '1 cuadrado y 4 triángulos'], ['Cono', '1 círculo y 1 sector circular']], why: 'Cada desarrollo contiene exactamente las caras que forman la superficie del cuerpo al plegarlo.' },
+        { t: 'tf', q: 'Si dibujamos los dos círculos de un cilindro pegados al mismo lado largo del rectángulo, al doblarlo se cierra correctamente.', a: false, why: 'Si ambos círculos quedan en el mismo borde se superponen en un extremo y dejan el otro extremo abierto. Deben ir en lados opuestos.' },
+        { t: 'sort', q: 'Clasifica cada desarrollo plano según corresponda a un prisma, a una pirámide o a un cuerpo redondo.', cats: ['Prisma', 'Pirámide', 'Cuerpo redondo'], items: [{ x: '2 pentágonos y 5 rectángulos', c: 0 }, { x: '2 hexágonos y 6 rectángulos', c: 0 }, { x: '1 pentágono y 5 triángulos', c: 1 }, { x: '1 hexágono y 6 triángulos', c: 1 }, { x: '1 rectángulo y 2 círculos', c: 2 }, { x: '1 sector circular y 1 círculo', c: 2 }], why: 'Los prismas tienen 2 bases iguales y rectángulos; las pirámides tienen 1 base y triángulos; los cuerpos redondos incluyen círculos o sectores.' },
+        { t: 'match', q: 'Relaciona cada vista de un objeto 3D con su dirección de observación.', pairs: [['Alzado', 'Vista de frente'], ['Planta', 'Vista desde arriba'], ['Perfil', 'Vista desde un lateral']], why: 'Son las tres vistas principales en dibujo técnico para describir cualquier pieza 3D.' },
+        { t: 'choice', q: 'Observamos un <b>cilindro</b> apoyado de pie sobre una mesa. ¿Qué vemos en su <b>planta</b> (desde arriba) y en su <b>alzado</b> (de frente)?', o: ['Planta: un círculo; alzado: un rectángulo', 'Planta: un rectángulo; alzado: un círculo', 'Planta: un triángulo; alzado: un círculo', 'Planta: un círculo; alzado: un triángulo'], a: 0, why: 'Mirando desde arriba vemos la base circular (círculo), y mirando de frente en proyección vemos la silueta rectangular del cilindro.' },
+        { t: 'choice', q: 'Apoyamos un <b>cono</b> sobre su base circular encima de una mesa. ¿Cómo son su <b>planta</b> (desde arriba) y su <b>alzado</b> (de frente)?', o: ['Planta: un círculo con un punto central; alzado: un triángulo', 'Planta: un triángulo; alzado: un círculo', 'Planta: un cuadrado; alzado: un rectángulo', 'Planta: un rectángulo; alzado: un triángulo'], a: 0, why: 'Desde arriba vemos el círculo de la base y la cúspide en el centro; de frente vemos un triángulo isósceles.' },
+        { t: 'tf', q: 'Una pecera cúbica de <b>10 cm (1 dm) de arista</b> tiene un volumen de 1\u202f000 cm³ y una capacidad exacta de 1 litro.', a: true, why: '10 × 10 × 10 = 1\u202f000 cm³ = 1 dm³, y 1 dm³ equivale exactamente a 1 litro.' },
+        { t: 'tap', q: 'Caza los <b>dos errores</b> en esta nota sobre desarrollos planos y vistas.', words: ['El', 'desarrollo', 'de', 'un', 'cubo', 'tiene', '8', 'cuadrados,', 'y', 'la', 'vista', 'de', 'una', 'pieza', 'desde', 'arriba', 'se', 'llama', 'alzado.'], wrong: [6, 18], why: 'Un cubo tiene <b>6</b> caras cuadradas (no 8), y la vista desde arriba se llama <b>planta</b> (el alzado es la vista de frente).' },
+        { t: 'order', q: 'Ordena los pasos para calcular cuántos litros de agua caben en una piscina rectangular medida en metros.', items: ['Multiplicar largo × ancho × profundidad para hallar el volumen en m³', 'Multiplicar los metros cúbicos por 1\u202f000 para pasar a dm³', 'Expresar el resultado en litros, pues 1 dm³ = 1 L'], why: 'Primero obtenemos el volumen en m³, lo convertimos a dm³ multiplicando por 1\u202f000 y ya tenemos directamente los litros.' },
+        { t: 'num', q: 'Una piscina rectangular de un polideportivo de Zaragoza mide <b>10 m de largo</b>, <b>5 m de ancho</b> y <b>2 m de profundidad</b>. ¿Cuántos <b>litros</b> de agua hacen falta para llenarla?', a: 100000, u: 'L', why: 'Volumen = 10 × 5 × 2 = 100 m³. Como 1 m³ = 1\u202f000 L, caben 100 × 1\u202f000 = <b>100\u202f000 L</b>.' },
+        { t: 'num', q: 'Un acuario rectangular mide <b>40 cm de largo</b>, <b>25 cm de ancho</b> y <b>30 cm de alto</b>. ¿Cuántos <b>litros</b> de agua caben en él?', a: 30, u: 'L', why: 'Volumen = 40 × 25 × 30 = 30\u202f000 cm³. Dividimos entre 1\u202f000 para pasar a dm³ (litros): 30\u202f000 ÷ 1\u202f000 = <b>30 L</b>.' },
+        { t: 'gen', f: () => {
+          const mode = R(0, 2);
+          if (mode === 0) {
+            const l = R(3, 12), w = R(2, 8), h = R(1, 3);
+            const vol = l * w * h;
+            const liters = vol * 1000;
+            const item = P(['Una piscina rectangular', 'Un aljibe rectangular', 'Un depósito de riego']);
+            return { t: 'num', q: `${item} mide <b>${l} m de largo</b>, <b>${w} m de ancho</b> y <b>${h} m de profundidad</b>. ¿Cuántos <b>litros</b> de agua caben?`, a: liters, u: 'L', why: `Volumen = ${l} × ${w} × ${h} = ${vol} m³. Como 1 m³ = 1\u202f000 L, la capacidad es ${vol} × 1\u202f000 = <b>${fmtSp(liters)} L</b>.` };
+          }
+          if (mode === 1) {
+            const l = R(3, 12), w = R(2, 9), h = R(2, 8);
+            const vol = l * w * h;
+            return { t: 'num', q: `Un bidón rectangular mide <b>${l} dm</b> de largo, <b>${w} dm</b> de ancho y <b>${h} dm</b> de alto. ¿Cuántos <b>litros</b> caben en él?`, a: vol, u: 'L', why: `Volumen = ${l} × ${w} × ${h} = ${vol} dm³. Como 1 dm³ = 1 L, caben exactamente <b>${vol} L</b>.` };
+          }
+          const l = P([20, 25, 30, 40, 50, 60, 80]), w = P([20, 40, 50]), h = P([20, 30, 40, 50, 60]);
+          const cm3 = l * w * h;
+          const liters = rd(cm3 / 1000, 2);
+          return { t: 'num', q: `Un recipiente rectangular mide <b>${l} cm × ${w} cm × ${h} cm</b>. ¿Cuántos <b>litros</b> de agua contiene lleno hasta arriba?`, a: liters, u: 'L', why: `Volumen = ${l} × ${w} × ${h} = ${fmtSp(cm3)} cm³. Dividimos entre 1\u202f000 para pasar a dm³ (litros): ${fmtSp(cm3)} ÷ 1\u202f000 = <b>${FM(liters)} L</b>.` };
+        } },
+        { t: 'gen', f: () => {
+          if (Math.random() < 0.5) {
+            const l = R(4, 12), w = R(3, 8), h = P([1, 1.5, 2, 2.5, 3]);
+            const m3 = rd(l * w * h);
+            const liters = Math.round(m3 * 1000);
+            return { t: 'num', q: `Una piscina de <b>${l} m de largo</b> y <b>${w} m de ancho</b> tiene una capacidad de <b>${fmtSp(liters)} litros</b>. ¿Cuál es su <b>profundidad</b> en metros?`, a: h, u: 'm', why: `Pasamos los litros a m³: ${fmtSp(liters)} ÷ 1\u202f000 = ${FM(m3)} m³. Como el área de la base es ${l} × ${w} = ${l * w} m², la profundidad mide ${FM(m3)} ÷ ${l * w} = <b>${FM(h)} m</b>.` };
+          }
+          const l = R(4, 10), w = R(3, 8), h = R(2, 6);
+          const vol = l * w * h;
+          const divs = [];
+          for (let d = 4; d <= Math.min(30, vol - 1); d++) if (vol % d === 0) divs.push(d);
+          const rate = divs.length ? P(divs) : l;
+          const mins = vol / rate;
+          return { t: 'num', q: `Queremos llenar un depósito de <b>${l} dm × ${w} dm × ${h} dm</b> con un grifo que arroja <b>${rate} litros por minuto</b>. ¿Cuántos <b>minutos</b> tardará en llenarse?`, a: mins, u: 'min', why: `Capacidad = ${l} × ${w} × ${h} = ${vol} dm³ = ${vol} L. Dividimos entre ${rate} L/min: ${vol} ÷ ${rate} = <b>${mins} minutos</b>.` };
+        } },
+        { t: 'gen', f: () => {
+          const [l, w, h] = SH([2, 3, 4, 5, 6, 7, 8, 9]).slice(0, 3);
+          const pPlanta = l * w, pAlzado = l * h, pPerfil = w * h, pVol = l * w * h;
+          const ask = P(['planta', 'alzado', 'perfil', 'volumen']);
+          let ok, questionEnd, formula;
+          if (ask === 'planta') { ok = pPlanta; questionEnd = '¿Cuántos <b>cuadrados de 1 cm de lado</b> se ven en su vista de <b>planta</b> (desde arriba)?'; formula = `largo × fondo = ${l} × ${w} = ${ok} cuadrados de 1 cm de lado`; }
+          else if (ask === 'alzado') { ok = pAlzado; questionEnd = '¿Cuántos <b>cuadrados de 1 cm de lado</b> se ven en su vista de <b>alzado</b> (de frente)?'; formula = `largo × alto = ${l} × ${h} = ${ok} cuadrados de 1 cm de lado`; }
+          else if (ask === 'perfil') { ok = pPerfil; questionEnd = '¿Cuántos <b>cuadrados de 1 cm de lado</b> se ven en su vista de <b>perfil</b> (lateral)?'; formula = `fondo × alto = ${w} × ${h} = ${ok} cuadrados de 1 cm de lado`; }
+          else { ok = pVol; questionEnd = '¿Cuántos <b>cubitos</b> forman en total todo el bloque?'; formula = `${l} × ${w} × ${h} = ${ok} cubitos`; }
+          const opts = SH([pPlanta, pAlzado, pPerfil, pVol]).map(String);
+          return { t: 'choice', q: `Construimos un bloque compacto con cubitos de 1 cm de arista que mide <b>${l} cubitos de largo</b>, <b>${w} de fondo</b> y <b>${h} de alto</b>. ${questionEnd}`, o: opts, a: opts.indexOf(String(ok)), why: `Calculamos ${formula}.` };
+        } }
+      ]
+    }
+  ]
+});
+
+})();
+/* ---- m44.js ---- */
+(function(){
+Adv.register(44, {
+  stations: [
+    {
+      title: 'Los cinco reinos de los seres vivos',
+      intro: [
+        { i: '👑', h: '¿Cómo clasificamos la vida?', p: 'La Tierra alberga millones de seres vivos. Para estudiarlos, la ciencia los agrupa en <b>cinco grandes reinos</b> según su tipo de célula, si tienen una o muchas y cómo consiguen alimento: <b>animales, plantas, hongos, protoctistas y moneras (bacterias)</b>.' },
+        { i: '🍽️', h: 'Autótrofos y heterótrofos', p: 'Los organismos <b>autótrofos</b> fabrican su propio alimento a partir de agua, sales minerales, dióxido de carbono y luz (plantas, algas y algunas bacterias). Los <b>heterótrofos</b> necesitan alimentarse de otros seres vivos o de sus restos (animales, hongos, protozoos y la mayoría de bacterias).' },
+        { i: '🍄', h: 'Hongos, protoctistas y bacterias', p: '<b>Hongos</b>: son heterótrofos (hongos con seta, mohos y levaduras unicelulares); no hacen fotosíntesis.<br><b>Protoctistas</b>: incluyen <b>protozoos</b> (unicelulares heterótrofos como el paramecio) y <b>algas</b> (autótrofas, unicelulares o pluricelulares).<br><b>Moneras (bacterias)</b>: son siempre unicelulares y sus células no tienen núcleo definido (<b>procariotas</b>).' }
+      ],
+      ex: [
+        { t: 'num', q: '¿En cuántos grandes reinos se clasifican tradicionalmente todos los seres vivos de la Tierra?', a: 5, why: 'Los <b>5 reinos</b> son: animales, plantas, hongos, protoctistas y moneras (bacterias).' },
+        { t: 'match', q: 'Relaciona cada reino de seres vivos con un ejemplo característico.', pairs: [['Reino animal', 'Quebrantahuesos y mariquita'], ['Reino vegetal (plantas)', 'Pino silvestre y helecho'], ['Reino de los hongos', 'Champiñón, moho del pan y levadura'], ['Reino de los protoctistas', 'Algas verdes y protozoos (ameba)'], ['Reino de las moneras', 'Bacterias del yogur (<i>Lactobacillus</i>)']], why: 'Cada reino agrupa organismos con características celulares y de nutrición comunes.' },
+        { t: 'sort', q: 'Clasifica estos organismos según su tipo de nutrición: autótrofa o heterótrofa.', cats: ['Nutrición autótrofa', 'Nutrición heterótrofa'], items: [{ x: 'Encina (planta)', c: 0 }, { x: 'Alga parda marina', c: 0 }, { x: 'Musgo del bosque', c: 0 }, { x: 'Níscalo o rebollón (hongo)', c: 1 }, { x: 'Paramecio (protozoo)', c: 1 }, { x: 'Zorro rojo (animal)', c: 1 }], why: 'Encinas, musgos y algas fabrican su propio alimento (autótrofos); hongos, protozoos y animales se alimentan de otros seres o sus restos (heterótrofos).' },
+        { t: 'choice', q: '¿Qué diferencia principal existe entre las bacterias (reino de las moneras) y el resto de los reinos?', o: ['Las bacterias son procariotas (sin núcleo definido) y los otros cuatro reinos son eucariotas', 'Las bacterias son los únicos seres unicelulares y los otros cuatro reinos son siempre pluricelulares', 'Las bacterias pertenecen al reino de los hongos porque descomponen restos de hojas'], a: 0, why: 'Las bacterias son los únicos seres con célula <b>procariota</b>, cuyo ADN está libre en el citoplasma sin envoltura nuclear.' },
+        { t: 'tf', q: 'Los hongos, como los champiñones o los mohos, pertenecen al reino de las plantas porque crecen en el suelo y no se desplazan.', a: false, why: 'Falso: los hongos forman un reino propio porque son <b>heterótrofos</b> (no tienen clorofila ni hacen la fotosíntesis) y absorben nutrientes de restos orgánicos.' },
+        { t: 'tf', q: 'Las algas pueden ser unicelulares o pluricelulares, pero todas realizan la fotosíntesis como organismos autótrofos.', a: true, why: 'Verdadero: aunque son autótrofas como las plantas, las algas pertenecen al reino de los protoctistas porque carecen de tejidos y órganos verdaderos (raíz, tallo y hojas).' },
+        { t: 'choice', q: '¿Dentro de qué reino se agrupan organismos tan distintos como los protozoos (amebas, paramecios) y las algas?', o: ['Reino de los protoctistas', 'Reino de las moneras', 'Reino de los hongos'], a: 0, why: 'El reino de los protoctistas reúne a organismos eucariotas sencillos: los protozoos (unicelulares heterótrofos) y las algas (autótrofas).' },
+        { t: 'sort', q: 'Clasifica cada grupo de seres vivos según tenga siempre una célula, muchas o ambos tipos.', cats: ['Siempre unicelular', 'Siempre pluricelular', 'Hay unicelulares y pluricelulares'], items: [{ x: 'Bacterias (moneras)', c: 0 }, { x: 'Protozoos (paramecio)', c: 0 }, { x: 'Plantas (abeto, amapola)', c: 1 }, { x: 'Animales (trucha, lobo)', c: 1 }, { x: 'Hongos (levaduras y hongos con seta)', c: 2 }, { x: 'Algas (diatomeas y algas pardas)', c: 2 }], why: 'Bacterias y protozoos tienen una sola célula; plantas y animales tienen muchas; hongos y algas incluyen tanto especies unicelulares como pluricelulares.' },
+        { t: 'choice', q: '¿Qué hongo unicelular microscópico usamos en la cocina para hacer crecer la masa del pan?', o: ['La levadura', 'El moho verde', 'El níscalo'], a: 0, why: 'Las levaduras son hongos unicelulares que fermentan los azúcares de la harina y liberan gas, haciendo que el pan quede esponjoso.' },
+        { t: 'tap', q: 'En esta frase sobre los reinos hay dos palabras equivocadas. ¡Cázalas!', words: ['Las', 'plantas', 'son', 'organismos', 'heterótrofos', 'con', 'células', 'eucariotas,', 'y', 'las', 'bacterias', 'son', 'organismos', 'pluricelulares.'], wrong: [4, 13], why: 'Las plantas son organismos <b>autótrofos</b> (fabrican su propio alimento) y las bacterias son siempre <b>unicelulares</b> (tienen una sola célula).' },
+        { t: 'order', q: 'Ordena estos seres vivos del nivel más simple (una célula sin núcleo) al más complejo (muchas células con órganos).', items: ['Bacteria (unicelular procariota)', 'Paramecio (unicelular eucariota)', 'Alga filamentosa (pluricelular sin órganos)', 'Encina (pluricelular con raíz, tallo y hojas)'], why: 'La complejidad aumenta desde la bacteria sin núcleo, pasando por el paramecio eucariota y las algas sin tejidos, hasta las plantas con órganos verdaderos.' },
+        { t: 'choice', q: '¿Qué función útil cumplen muchas bacterias y hongos descomponedores en la naturaleza?', o: ['Transforman restos de seres vivos en sales minerales que fertilizan el suelo', 'Producen toda la luz solar que necesitan las algas marinas', 'Convierten el oxígeno del aire en piedras calizas'], a: 0, why: 'Al descomponer hojas muertas y restos animales, hongos y bacterias devuelven nutrientes al suelo para que vuelvan a crecer nuevas plantas.' }
+      ]
+    },
+    {
+      title: 'Las plantas: nutrición y reproducción',
+      intro: [
+        { i: '🌱', h: 'Raíz, tallo, hojas y savias', p: 'La <b>raíz</b> fija la planta al suelo y absorbe agua y sales minerales formando la <b>savia bruta</b>, que sube por los vasos leñosos del <b>tallo</b> hasta las <b>hojas</b>. Allí se fabrica el alimento de la planta (<b>savia elaborada</b>), que se reparte por todo el vegetal mediante los vasos liberianos.' },
+        { i: '☀️', h: 'Fotosíntesis y respiración vegetal', p: 'En la <b>fotosíntesis</b> (de día, con luz solar), los cloroplastos de las hojas utilizan el agua que llega desde la raíz y el <b>dióxido de carbono (CO<sub>2</sub>)</b> que entra por los estomas para fabricar azúcares y liberar <b>oxígeno (O<sub>2</sub>)</b>.<br>¡Recuerda! Las plantas también <b>respiran día y noche</b>: toman oxígeno y expulsan CO<sub>2</sub> para obtener energía.' },
+        { i: '🌸', h: 'Reproducción sexual y asexual', p: '<b>Sexual</b>: en las angiospermas, el polen va de los <b>estambres</b> al <b>pistilo</b> (<b>polinización</b>) y, tras la fecundación, nace la <b>semilla</b> dentro del <b>fruto</b>; las gimnospermas (pino) tienen piñas sin fruto.<br><b>Sin semillas (por esporas)</b>: musgos y helechos.<br><b>Asexual (vegetativa)</b>: partes de la planta crean clones idénticos mediante <b>tubérculos</b> (patata), <b>bulbos</b> (cebolla) o <b>estolones</b> (fresa).' }
+      ],
+      ex: [
+        { t: 'match', q: 'Une cada órgano o estructura vegetal con su función principal.', pairs: [['Raíz', 'Fija la planta y absorbe agua y sales minerales'], ['Tallo', 'Sostiene la planta y transporta las savias'], ['Hoja', 'Realiza la fotosíntesis y el intercambio de gases'], ['Estomas', 'Poros diminutos de las hojas por donde entran y salen gases']], why: 'Raíz, tallo y hojas trabajan coordinados: absorben, conducen y transforman agua, minerales, luz y gases.' },
+        { t: 'order', q: 'Ordena el recorrido de la nutrición vegetal desde que entra el agua hasta que se reparte el alimento.', items: ['Las raíces absorben agua y sales (savia bruta)', 'La savia bruta sube por los vasos leñosos del tallo', 'Las hojas hacen la fotosíntesis y crean savia elaborada', 'La savia elaborada se reparte por toda la planta'], why: 'Primero se forma la savia bruta en la raíz, sube a las hojas y allí la fotosíntesis la transforma en savia elaborada.' },
+        { t: 'choice', q: '¿Qué gases intervienen en la fotosíntesis de una planta?', o: ['Toma dióxido de carbono (CO<sub>2</sub>) del aire y libera oxígeno (O<sub>2</sub>)', 'Toma oxígeno (O<sub>2</sub>) del aire y libera nitrógeno', 'Toma oxígeno (O<sub>2</sub>) del aire y libera dióxido de carbono (CO<sub>2</sub>)'], a: 0, why: 'Durante la fotosíntesis, la planta absorbe CO<sub>2</sub> por los estomas de las hojas y libera oxígeno al ambiente (al revés que en la respiración).' },
+        { t: 'tf', q: 'Las plantas solo respiran por la noche; durante el día únicamente hacen la fotosíntesis.', a: false, why: 'Falso: las plantas <b>respiran las 24 horas del día</b> (de día y de noche), igual que el resto de los seres vivos, porque siempre necesitan energía.' },
+        { t: 'tf', q: 'La savia elaborada contiene los azúcares fabricados en la fotosíntesis y viaja desde las hojas al resto de la planta.', a: true, why: 'Verdadero: la savia elaborada alimenta raíces, tallos, flores y frutos viajando por los vasos liberianos.' },
+        { t: 'sort', q: 'Clasifica estos rasgos según pertenezcan a la fotosíntesis o a la respiración vegetal.', cats: ['Fotosíntesis', 'Respiración vegetal'], items: [{ x: 'Solo ocurre cuando hay luz (de día)', c: 0 }, { x: 'Absorbe dióxido de carbono y libera oxígeno', c: 0 }, { x: 'Fabrica nutrientes en los cloroplastos', c: 0 }, { x: 'Ocurre tanto de día como de noche', c: 1 }, { x: 'Toma oxígeno y libera dióxido de carbono', c: 1 }, { x: 'Libera energía en las mitocondrias', c: 1 }], why: 'La fotosíntesis fabrica alimento usando luz solar; la respiración utiliza ese alimento con oxígeno de día y de noche para obtener energía.' },
+        { t: 'choice', q: '¿Qué parte de la flor produce los granos de polen?', o: ['Los estambres (en las anteras)', 'El pistilo (en el ovario)', 'Los sépalos del cáliz'], a: 0, why: 'Los estambres forman la parte masculina de la flor y producen el polen; el pistilo guarda los óvulos en su interior.' },
+        { t: 'order', q: 'Ordena las fases de la reproducción sexual en una planta con flores y fruto (angiosperma).', items: ['Polinización (el polen llega al pistilo)', 'Fecundación (se unen el polen y el óvulo)', 'Formación del fruto y las semillas', 'Germinación de la semilla en una nueva planta'], why: 'Primero ocurre la polinización, luego la fecundación dentro del pistilo, después nacen semillas y fruto, y por último la semilla germina.' },
+        { t: 'match', q: 'Une cada forma de reproducción asexual vegetativa con un ejemplo de planta.', pairs: [['Esquejes (fragmentos de tallo)', 'Geranio y rosal'], ['Tubérculos (tallos subterráneos con reservas)', 'Patata'], ['Bulbos (tallos envueltos en hojas carnosas)', 'Cebolla, ajo y tulipán'], ['Estolones (tallos rastreros sobre el suelo)', 'Planta de la fresa']], why: 'En la multiplicación asexual vegetativa, un fragmento de la planta madre (esqueje, tubérculo, bulbo o estolón) origina nuevas plantas idénticas.' },
+        { t: 'tap', q: 'Caza las dos palabras equivocadas en esta explicación sobre la nutrición de las plantas.', words: ['Las', 'flores', 'absorben', 'el', 'agua', 'del', 'suelo', 'y', 'las', 'hojas', 'liberan', 'nitrógeno', 'durante', 'la', 'fotosíntesis.'], wrong: [1, 11], why: 'Son las <b>raíces</b> las que absorben agua y sales del suelo, y en la fotosíntesis las hojas liberan <b>oxígeno</b> (O<sub>2</sub>).' },
+        { t: 'choice', q: '¿Qué diferencia a las gimnospermas (como el pino o el abeto) de las angiospermas (como el almendro o el cerezo)?', o: ['Las gimnospermas tienen semillas desnudas (en piñas, sin fruto) y las angiospermas forman frutos', 'Las gimnospermas no tienen raíces y las angiospermas viven solo bajo el agua', 'Las gimnospermas se reproducen por esporas y las angiospermas no tienen hojas'], a: 0, why: 'Angiospermas significa «semilla protegida» (dentro de un fruto); en las gimnospermas la semilla queda al descubierto en la piña.' },
+        { t: 'num', q: '¿Cuántos tipos de savia circulan por los vasos conductores del interior de una planta?', a: 2, why: 'Circulan <b>2 tipos de savia</b>: la savia bruta (agua y sales desde la raíz) y la savia elaborada (nutrientes desde las hojas).' }
+      ]
+    },
+    {
+      title: 'Animales vertebrados e invertebrados',
+      intro: [
+        { i: '🦴', h: 'Los cinco grupos de vertebrados', p: 'Los <b>vertebrados</b> tienen columna vertebral y esqueleto interno.<br><b>Mamíferos</b>: pelo, pulmones, casi todos vivíparos y mamas.<br><b>Aves</b>: plumas, pico, pulmones y ovíparas.<br><b>Reptiles</b>: escamas secas, pulmones y casi todos ovíparos.<br><b>Anfibios</b>: piel desnuda y húmeda, metamorfosis (branquias de cría; pulmones y respiración cutánea por la piel de adulto).<br><b>Peces</b>: escamas, aletas, branquias y casi todos ovíparos.' },
+        { i: '🦋', h: 'Invertebrados I: artrópodos y moluscos', p: 'Los <b>invertebrados</b> carecen de columna vertebral (superan el 95 % de las especies animales).<br><b>Artrópodos</b>: exoesqueleto y patas articuladas; comprende <b>insectos</b> (6 patas), <b>arácnidos</b> (8 patas), <b>crustáceos</b> (10 patas o más) y <b>miriápodos</b>.<br><b>Moluscos</b>: cuerpo blando a menudo protegido por concha (caracol, mejillón, pulpo).' },
+        { i: '🐙', h: 'Invertebrados II: otros grupos clave', p: '<b>Anélidos</b>: cuerpo blando alargado dividido en anillos (lombriz de tierra, sanguijuela).<br><b>Equinodermos</b>: cuerpo marino con placas bajo la piel, a menudo púas exteriores y simetría radial (estrella y erizo de mar).<br><b>Cnidarios</b>: cuerpo gelatinoso con tentáculos urticantes (medusa, anémona, coral).<br><b>Poríferos</b>: animales acuáticos fijos con poros (esponjas).' }
+      ],
+      ex: [
+        { t: 'match', q: 'Relaciona cada clase de vertebrados con su forma de respirar y su cubierta corporal.', pairs: [['Mamíferos', 'Piel con pelo y respiración pulmonar'], ['Aves', 'Piel con plumas y respiración pulmonar'], ['Reptiles', 'Piel con escamas secas y pulmones'], ['Anfibios adultos', 'Piel desnuda húmeda; respiran por pulmones y por la piel'], ['Peces', 'Piel con escamas y respiración por branquias']], why: 'Entre estos cinco grupos de vertebrados, los peces (y los renacuajos) respiran por branquias; los anfibios adultos combinan pulmones y piel húmeda; y mamíferos, aves y reptiles usan pulmones toda su vida.' },
+        { t: 'sort', q: 'Clasifica estos animales vertebrados en mamíferos, aves o reptiles.', cats: ['Mamíferos', 'Aves', 'Reptiles'], items: [{ x: 'Murciélago', c: 0 }, { x: 'Delfín', c: 0 }, { x: 'Pingüino', c: 1 }, { x: 'Quebrantahuesos', c: 1 }, { x: 'Lagartija ibérica', c: 2 }, { x: 'Tortuga mediterránea', c: 2 }], why: 'El murciélago (vuela) y el delfín (nada) son mamíferos con pulmones y mamas; el pingüino es un ave con plumas; lagartijas y tortugas son reptiles.' },
+        { t: 'tf', q: 'La ballena y el delfín son peces porque viven toda su vida en el mar y tienen aletas.', a: false, why: 'Falso: son <b>mamíferos marinos</b>. Respiran aire con pulmones, son vivíparos y alimentan a sus crías con leche.' },
+        { t: 'tf', q: 'Las ranas y los tritones son anfibios: sufren una metamorfosis al pasar de renacuajos con branquias a adultos con pulmones.', a: true, why: 'Verdadero: la palabra «anfibio» significa «doble vida», pues las crías viven en el agua y los adultos combinan agua y tierra firme.' },
+        { t: 'choice', q: '¿Qué grupo animal es el más numeroso del planeta y se caracteriza por tener exoesqueleto y patas articuladas?', o: ['Los artrópodos', 'Los equinodermos', 'Los poríferos'], a: 0, why: 'Los artrópodos (insectos, arácnidos, crustáceos y miriápodos) reúnen más especies conocidas que todos los demás grupos juntos.' },
+        { t: 'num', q: '¿Cuántas patas tienen todos los insectos (como hormigas, abejas o escarabajos)?', a: 6, why: 'Todos los insectos tienen el cuerpo dividido en cabeza, tórax y abdomen, y exactamente <b>6 patas</b> (3 pares).' },
+        { t: 'match', q: 'Une cada grupo de invertebrados con un animal que pertenezca a él.', pairs: [['Moluscos', 'Caracol, mejillón y calamar'], ['Anélidos', 'Lombriz de tierra y sanguijuela'], ['Equinodermos', 'Estrella de mar y erizo de mar'], ['Cnidarios', 'Medusa, coral y anémona'], ['Poríferos', 'Esponja marina']], why: 'Cada filo de invertebrados tiene un cuerpo característico: cuerpo blando (a menudo con concha), anillos, simetría radial con placas internas y púas, tentáculos urticantes o poros.' },
+        { t: 'sort', q: 'Clasifica estos animales según tengan columna vertebral (vertebrados) o carezcan de ella (invertebrados).', cats: ['Vertebrados', 'Invertebrados'], items: [{ x: 'Salamandra común', c: 0 }, { x: 'Trucha común', c: 0 }, { x: 'Culebra bastarda', c: 0 }, { x: 'Cangrejo de río', c: 1 }, { x: 'Pulpo común', c: 1 }, { x: 'Lombriz de tierra', c: 1 }], why: 'Anfibios (salamandra), peces (trucha) y reptiles (culebra) tienen columna vertebral; crustáceos, moluscos y anélidos son invertebrados.' },
+        { t: 'order', q: 'Ordena las etapas de la metamorfosis de un anfibio, como la rana común.', items: ['Huevo puesto en el agua', 'Renacuajo con cola y branquias', 'Aparición de patas y desarrollo de pulmones', 'Rana adulta sin cola que respira aire'], why: 'La rana nace de un huevo en el agua como renacuajo y, durante la metamorfosis, pierde la cola, desarrolla patas y respira aire.' },
+        { t: 'choice', q: 'Una araña tiene 8 patas y carece de antenas y alas. ¿A qué clase de artrópodos pertenece?', o: ['Arácnidos', 'Insectos', 'Crustáceos'], a: 0, why: 'Los arácnidos (arañas, escorpiones y ácaros) tienen 8 patas y dos partes del cuerpo (cefalotórax y abdomen), sin antenas ni alas.' },
+        { t: 'tap', q: 'Encuentra las dos palabras erróneas en este texto sobre vertebrados e invertebrados.', words: ['Las', 'aves', 'tienen', 'el', 'cuerpo', 'cubierto', 'de', 'pelo', 'y', 'las', 'estrellas', 'de', 'mar', 'son', 'vertebrados.'], wrong: [7, 14], why: 'Las aves tienen el cuerpo cubierto de <b>plumas</b> (no de pelo), y las estrellas de mar son equinodermos, es decir, animales <b>invertebrados</b>.' },
+        { t: 'choice', q: '¿Qué grupo de invertebrados está formado por animales acuáticos inmóviles cuyo cuerpo perforado filtra el agua para alimentarse?', o: ['Los poríferos (esponjas)', 'Los anélidos (lombrices)', 'Los artrópodos (escarabajos)'], a: 0, why: 'Los poríferos o esponjas son animales acuáticos (casi todos marinos) que viven fijos al fondo y filtran agua por sus poros para obtener alimento.' }
+      ]
+    }
+  ]
+});
+
+})();
+/* ---- m45.js ---- */
+(function(){
+Adv.register(45, {
+  stations: [
+    {
+      title: 'Componentes y ecosistemas de Aragón',
+      intro: [
+        { i: '🧩', h: 'Biotopo y biocenosis', p: 'Un <b>ecosistema</b> está formado por dos partes inseparables más sus relaciones:<br>• <b>Biotopo</b>: el medio físico y sus <b>factores abióticos</b> (sin vida), como agua, suelo, rocas, luz, temperatura y viento.<br>• <b>Biocenosis</b> (comunidad): todos los seres vivos que habitan allí (<b>factores bióticos</b>) y las relaciones entre ellos.' },
+        { i: '🏜️', h: 'Ecosistemas terrestres de Aragón', p: 'La variedad del relieve aragonés origina ecosistemas muy distintos:<br>• <b>Alta montaña pirenaica</b>: clima frío y nivoso, pinos negros, prados, sarrios y quebrantahuesos.<br>• <b>Estepa de los Monegros</b>: clima semiárido y suelos secos, con esparto, tomillo, sabina, avutardas y gangas.<br>• <b>Bosques mediterráneos y de montaña</b>: encinares, robledales, hayedos y pinares.' },
+        { i: '💧', h: 'Sotos del Ebro y ecosistemas acuáticos', p: 'Junto a los ríos de Aragón crecen <b>sotos y bosques de ribera</b> con <b>chopos, sauces, fresnos y carrizos</b>, refugio de nutrias, garzas reales y martines pescadores. Además hay <b>ibones</b> (lagos glaciares de agua dulce fría en el Pirineo), <b>galachos</b> (antiguos meandros del Ebro) y lagunas saladas como <b>Gallocanta</b>.' }
+      ],
+      ex: [
+        { t: 'choice', q: '¿Qué dos componentes principales forman cualquier ecosistema junto con las relaciones que establecen entre ellos?', o: ['El biotopo (medio físico) y la biocenosis (seres vivos)', 'Solo las plantas y los animales vertebrados', 'Únicamente los factores climáticos como el viento y la lluvia'], a: 0, why: 'Un ecosistema une el <b>biotopo</b> (lugar físico y factores abióticos) con la <b>biocenosis</b> (conjunto de seres vivos que lo habitan).' },
+        { t: 'sort', q: 'Clasifica estos elementos de un soto del Ebro según pertenezcan al biotopo (factores abióticos) o a la biocenosis (factores bióticos).', cats: ['Biotopo (abióticos)', 'Biocenosis (bióticos)'], items: [{ x: 'Temperatura del agua del río', c: 0 }, { x: 'Grava y arena de la orilla', c: 0 }, { x: 'Luz solar que atraviesa las ramas', c: 0 }, { x: 'Chopos y sauces de la ribera', c: 1 }, { x: 'Nutria y garza real', c: 1 }, { x: 'Bacterias del fondo fangoso', c: 1 }], why: 'Temperatura, rocas y luz son factores físicos sin vida (biotopo); árboles, animales y bacterias son seres vivos (biocenosis).' },
+        { t: 'match', q: 'Une cada ecosistema aragonés con sus condiciones físicas y seres vivos característicos.', pairs: [['Alta montaña pirenaica', 'Frío intenso, nieve, pino negro y sarrio'], ['Estepa de los Monegros', 'Escasa lluvia, esparto, tomillo y avutarda'], ['Soto y bosque de ribera del Ebro', 'Humedad junto al río, chopos, sauces y nutria'], ['Ibones del Pirineo', 'Lagos glaciares de agua dulce fría y tritón pirenaico']], why: 'Cada ecosistema de Aragón tiene fauna y flora adaptadas al clima, el relieve y la disponibilidad de agua de su biotopo.' },
+        { t: 'tf', q: 'En la estepa de los Monegros predominan los bosques húmedos de hayas y helechos debido a las lluvias continuas todo el año.', a: false, why: 'Falso: los Monegros tienen un clima semiárido con lluvias muy escasas; por eso abundan matorrales bajos resistentes a la sequía como el esparto, el romero y el tomillo.' },
+        { t: 'tf', q: 'Los bosques de ribera del Ebro ayudan a frenar la erosión de las orillas y ofrecen sombra y refugio a muchas especies.', a: true, why: 'Verdadero: las raíces de chopos, sauces y tamarices sujetan la tierra del cauce, filtran el agua y crean un corredor verde esencial.' },
+        { t: 'choice', q: '¿Por qué los matorrales de la estepa monegrina (como el tomillo o el romero) tienen hojas pequeñas, duras o aromáticas?', o: ['Para perder menos agua por evaporación y resistir el sol y el viento seco', 'Para absorber más agua de la lluvia por las hojas', 'Para captar la poca luz de bosques muy sombríos'], a: 0, why: 'Es una adaptación al biotopo seco: las hojas pequeñas y cubiertas de cera reducen la transpiración para conservar el agua.' },
+        { t: 'sort', q: 'Clasifica estos ecosistemas según sean principalmente terrestres o acuáticos.', cats: ['Ecosistemas terrestres', 'Ecosistemas acuáticos'], items: [{ x: 'Hayedo del Moncayo', c: 0 }, { x: 'Estepa de los Monegros', c: 0 }, { x: 'Prado alpino pirenaico', c: 0 }, { x: 'Ibón de montaña', c: 1 }, { x: 'Arrecife de coral marino', c: 1 }, { x: 'Río de aguas corrientes', c: 1 }], why: 'Hayedos, estepas y prados se desarrollan en tierra firme; ibones, ríos y arrecifes marinos son ecosistemas acuáticos.' },
+        { t: 'num', q: 'En la lista «luz solar, chopo, roca caliza, nutria, temperatura del agua, esparto», ¿cuántos elementos pertenecen al biotopo (factores abióticos)?', a: 3, why: 'Son <b>3 factores abióticos</b> (sin vida): luz solar, roca caliza y temperatura del agua. Chopo, nutria y esparto son seres vivos (biocenosis).' },
+        { t: 'order', q: 'Ordena de mayor altitud y frío (norte) a menor altitud (valle central) estos ecosistemas aragoneses.', items: ['Cumbres y prados alpinos del Pirineo (más de 2200 m)', 'Bosques de pino silvestre y abeto en valles pirenaicos', 'Estepas y llanuras de la Depresión del Ebro (Monegros)', 'Sotos y galachos en el fondo del valle del Ebro'], why: 'A medida que descendemos desde las cumbres pirenaicas hacia el curso del río Ebro, baja la altitud y cambian la temperatura y la vegetación.' },
+        { t: 'choice', q: '¿Qué es un «galacho» en el tramo medio del río Ebro (como el de Juslibol o La Alfranca en Zaragoza)?', o: ['Un antiguo meandro del río que quedó aislado y forma un humedal rico en vida', 'Un embalse artificial construido para producir electricidad', 'Un salto de agua que nace directamente de un ibón'], a: 0, why: 'Los galachos son antiguos brazos abandonados por el Ebro tras grandes crecidas que conservan agua y albergan aves, anfibios, galápagos y sotos.' },
+        { t: 'tap', q: 'Localiza las dos palabras erróneas en esta descripción sobre ecosistemas de Aragón.', words: ['En', 'la', 'estepa', 'de', 'los', 'Monegros', 'abundan', 'las', 'selvas,', 'y', 'en', 'los', 'ibones', 'del', 'Pirineo', 'nadan', 'tiburones.'], wrong: [8, 16], why: 'Los Monegros son una estepa semiárida con matorrales (nunca selvas), y los ibones pirenaicos son lagos de agua dulce fría con tritones pirenaicos o ranas bermejas (nunca tiburones).' },
+        { t: 'choice', q: '¿Qué diferencia existe entre una población y una comunidad (biocenosis) dentro de un ecosistema?', o: ['Una población agrupa seres de la misma especie; la comunidad reúne a todas las especies del ecosistema', 'Una población incluye rocas y agua; la comunidad solo incluye plantas', 'No hay diferencia: las dos palabras significan únicamente un solo individuo'], a: 0, why: 'Todos los sarrios de un valle forman una población; la suma de sarrios, pinos, insectos, hongos y aves del valle forma la biocenosis.' }
+      ]
+    },
+    {
+      title: 'Cadenas tróficas y relaciones biológicas',
+      intro: [
+        { i: '🌿', h: 'Niveles de una cadena trófica', p: 'Una <b>cadena trófica</b> muestra quién se alimenta de quién:<br>1. <b>Productores</b>: plantas y algas que fabrican su alimento (fotosíntesis).<br>2. <b>Consumidores primarios</b>: herbívoros que comen productores (conejo, saltamontes).<br>3. <b>Consumidores secundarios y terciarios</b>: carnívoros y superdepredadores (zorro, águila real).<br>4. <b>Descomponedores</b>: hongos y bacterias que reciclan los restos en minerales.' },
+        { i: '🕸️', h: 'De cadenas a redes tróficas', p: 'En la naturaleza casi ningún animal come una sola cosa. Varias cadenas tróficas se entrelazan formando una <b>red trófica</b>. Si desaparece una especie (por ejemplo, los insectos polinizadores o los conejos), repercute en muchos otros seres vivos de la red.' },
+        { i: '🤝', h: 'Relaciones entre seres vivos', p: '<b>Misma especie (intraespecíficas)</b>: <b>sociedades</b> organizadas (abejas, hormigas) o <b>competencia</b> por territorio y alimento.<br><b>Distinta especie (interespecíficas)</b>: <b>depredación</b> (uno caza al otro), <b>mutualismo</b> (los dos se benefician, como abeja y flor), <b>parasitismo</b> (el parásito perjudica al huésped, como la pulga) y <b>comensalismo</b> (uno se beneficia sin dañar al otro).' }
+      ],
+      ex: [
+        { t: 'order', q: 'Ordena esta cadena trófica de un bosque aragonés desde el productor hasta el consumidor terciario.', items: ['Bellota y hojas de encina (productor)', 'Ratón de campo (consumidor primario)', 'Culebra de escalera (consumidor secundario)', 'Águila calzada (consumidor terciario)'], why: 'La energía entra por las plantas (productores), pasa al herbívoro (ratón), luego al carnívoro intermedio (culebra) y al superdepredador (águila).' },
+        { t: 'match', q: 'Une cada eslabón de la cadena alimentaria con su función.', pairs: [['Productores', 'Fabrican materia orgánica con luz solar (plantas y algas)'], ['Consumidores primarios', 'Herbívoros que se alimentan directamente de plantas'], ['Consumidores secundarios', 'Carnívoros que comen a los herbívoros'], ['Descomponedores', 'Hongos y bacterias que convierten restos en sales minerales']], why: 'Gracias a los descomponedores el ciclo se cierra, pues devuelven al suelo las sales minerales que necesitan de nuevo los productores.' },
+        { t: 'sort', q: 'Clasifica estos organismos de un ecosistema según su nivel trófico.', cats: ['Productor', 'Consumidor', 'Descomponedor'], items: [{ x: 'Romero silvestre', c: 0 }, { x: 'Alga verde de río', c: 0 }, { x: 'Saltamontes', c: 1 }, { x: 'Zorro rojo', c: 1 }, { x: 'Hongo descomponedor de hojarasca', c: 2 }, { x: 'Bacteria recicladora del suelo', c: 2 }], why: 'Romero y algas son autótrofos (productores); saltamontes y zorros son consumidores; hongos y bacterias descomponedores reciclan la materia muerta.' },
+        { t: 'choice', q: '¿Qué ocurriría en un ecosistema si desaparecieran por completo los organismos descomponedores (hongos y bacterias)?', o: ['Se acumularían hojas y restos muertos y el suelo perdería nutrientes para las plantas', 'Las plantas crecerían el doble de rápido sin necesidad de sales minerales', 'Los consumidores terciarios se volverían productores autótrofos'], a: 0, why: 'Los descomponedores son los recicladores del ecosistema: sin ellos la materia muerta no volvería al suelo en forma de sales minerales.' },
+        { t: 'tf', q: 'Una red trófica es una representación realista porque muestra muchas cadenas alimentarias conectadas entre sí.', a: true, why: 'Verdadero: un zorro come conejos, ratones, insectos y frutos, así que participa en varias cadenas que se cruzan formando una red.' },
+        { t: 'tf', q: 'En el parasitismo, tanto el parásito como el ser vivo al que parasita salen muy beneficiados.', a: false, why: 'Falso: en el parasitismo solo se beneficia el parásito (como una garrapata o un piojo), mientras que el huésped resulta perjudicado.' },
+        { t: 'match', q: 'Relaciona cada relación entre seres vivos con un ejemplo real.', pairs: [['Mutualismo', 'Abeja que recoge néctar y poliniza la flor'], ['Parasitismo', 'Garrapata que chupa la sangre de un ciervo'], ['Comensalismo', 'Rémora que viaja pegada al tiburón sin dañarlo'], ['Depredación', 'Águila real que caza una liebre'], ['Sociedad', 'Colmena de abejas con reina, obreras y zánganos']], why: 'En el mutualismo los dos ganan; en el parasitismo uno gana y otro pierde; en el comensalismo uno gana y el otro no sufre daño; en las sociedades hay reparto de tareas.' },
+        { t: 'choice', q: 'Dos ciervos macho luchan en otoño por el territorio y las hembras. ¿Qué relación mantienen?', o: ['Competencia intraespecífica (entre individuos de la misma especie)', 'Comensalismo entre especies distintas', 'Mutualismo cooperativo'], a: 0, why: 'Cuando dos individuos de la misma especie compiten por un recurso limitado (espacio, comida o pareja), se da una relación de competencia.' },
+        { t: 'sort', q: 'Clasifica estas relaciones biológicas según se den entre individuos de la misma especie o de especies distintas.', cats: ['Misma especie (intraespecífica)', 'Especies distintas (interespecífica)'], items: [{ x: 'Hormiguero con obreras y reina (sociedad)', c: 0 }, { x: 'Bandada de grullas que migran juntas', c: 0 }, { x: 'Dos pinos silvestres que compiten por la luz', c: 0 }, { x: 'Liquen: alga y hongo en mutualismo (simbiosis)', c: 1 }, { x: 'Lobo que caza un corzo (depredación)', c: 1 }, { x: 'Muérdago que extrae savia de un pino', c: 1 }], why: 'Sociedades, bandadas y la competencia entre dos pinos se dan dentro de la misma especie; depredación, mutualismo (simbiosis) y parasitismo ocurren entre especies diferentes.' },
+        { t: 'choice', q: 'Cuando el pez payaso se refugia entre los tentáculos de la anémona y ahuyenta a peces que intentan morderla, ¿qué relación establecen?', o: ['Mutualismo, porque las dos especies salen beneficiadas', 'Parasitismo, porque el pez payaso daña a la anémona', 'Depredación, porque la anémona devora al pez payaso'], a: 0, why: 'Es mutualismo porque los dos obtienen ventaja: refugio para el pez payaso y defensa frente a depredadores para la anémona.' },
+        { t: 'num', q: 'En la cadena trófica «Hierba → Saltamontes → Lagartija → Cernícalo», ¿qué número de orden (del 1 al 4) ocupa el consumidor secundario?', a: 3, why: '1 es la hierba (productor), 2 es el saltamontes (consumidor primario) y <b>3 es la lagartija (consumidor secundario)</b>.' },
+        { t: 'tap', q: 'Caza las dos palabras equivocadas en esta explicación sobre cadenas tróficas y relaciones.', words: ['Los', 'animales', 'herbívoros', 'son', 'descomponedores', 'que', 'comen', 'plantas,', 'y', 'las', 'pulgas', 'practican', 'el', 'mutualismo', 'con', 'los', 'perros.'], wrong: [4, 13], why: 'Los herbívoros son <b>consumidores primarios</b> (no descomponedores), y las pulgas mantienen una relación de <b>parasitismo</b> con los perros porque los perjudican.' }
+      ]
+    },
+    {
+      title: 'Biodiversidad y espacios protegidos de Aragón',
+      intro: [
+        { i: '🦋', h: 'La biodiversidad y sus amenazas', p: 'La <b>biodiversidad</b> es la variedad de seres vivos y ecosistemas del planeta. Hoy está amenazada por la <b>contaminación</b> del aire y las aguas, la <b>deforestación</b> (tala e incendios), el <b>cambio climático</b> y las <b>especies invasoras</b>, organismos traídos de fuera que desplazan a las especies autóctonas.' },
+        { i: '🐚', h: 'El mejillón cebra en el Ebro', p: 'Un ejemplo cercano de <b>especie invasora</b> es el <b>mejillón cebra</b> en la cuenca del Ebro. Es un molusco pequeño con rayas en la concha que se reproduce rapidísimo, tapona tuberías y canales de riego y compite por el alimento y el espacio con los mejillones autóctonos de río, alterando el ecosistema.' },
+        { i: '🏞️', h: 'Espacios protegidos de Aragón', p: 'En Aragón existen zonas naturales con protección legal:<br>• <b>Parque Nacional de Ordesa y Monte Perdido</b> (Huesca, Pirineos): único parque nacional aragonés, famoso por sus cañones glaciares, hayedos y quebrantahuesos.<br>• <b>Parque Natural del Moncayo</b> (Zaragoza, Sistema Ibérico): conserva desde encinares hasta hayedos en altura.<br>• Destacan también los <b>Galachos del Ebro</b> y la <b>Laguna de Gallocanta</b> (grullas).' }
+      ],
+      ex: [
+        { t: 'choice', q: '¿Qué significa exactamente la palabra «biodiversidad»?', o: ['La variedad de seres vivos, especies y ecosistemas que existen en la Tierra', 'Solo la cantidad de animales vertebrados de un parque natural', 'El conjunto de rocas, agua y factores abióticos del paisaje'], a: 0, why: '«Bio» significa vida y «diversidad» variedad: abarca la riqueza de especies, ecosistemas e información genética.' },
+        { t: 'match', q: 'Relaciona cada amenaza para los ecosistemas con su efecto principal.', pairs: [['Deforestación', 'Desaparición de bosques por incendios o talas abusivas'], ['Contaminación', 'Vertidos tóxicos, plásticos y gases dañan agua, aire y suelo'], ['Cambio climático', 'Altera temperaturas y lluvias y descoloca los ciclos vitales'], ['Especies invasoras', 'Organismos foráneos que desplazan a la fauna o flora local']], why: 'La actividad humana provoca estas cuatro grandes presiones sobre la biodiversidad; conocerlas nos ayuda a combatirlas.' },
+        { t: 'choice', q: '¿Por qué el mejillón cebra es un problema tan grave en los ríos y embalses de la cuenca del Ebro?', o: ['Porque es una especie invasora que tapona tuberías y desplaza a los moluscos autóctonos del río', 'Porque es un molusco depredador que devora a los peces del Ebro', 'Porque vierte metales pesados tóxicos directamente en el agua'], a: 0, why: 'Al carecer de depredadores suficientes aquí, el mejillón cebra invade canales y embalses, tapona conducciones y compite por el alimento (plancton) con las especies nativas del Ebro.' },
+        { t: 'tf', q: 'Para evitar propagar el mejillón cebra de un pantano o río a otro es fundamental limpiar, vaciar y secar bien embarcaciones, botas y cañas de pesca.', a: true, why: 'Verdadero: sus larvas microscópicas viajan ocultas en restos de agua o barro; limpiar y secar el equipo frena su expansión.' },
+        { t: 'tf', q: 'El único parque nacional situado en Aragón es el Parque Natural del Moncayo, en la provincia de Teruel.', a: false, why: 'Falso: el único <b>parque nacional</b> de Aragón es el de <b>Ordesa y Monte Perdido</b> (en Huesca). El <b>Moncayo</b> es un <b>parque natural</b> en la provincia de Zaragoza.' },
+        { t: 'match', q: 'Une cada espacio natural protegido de Aragón con su localización y rasgo más conocido.', pairs: [['Parque Nacional de Ordesa y Monte Perdido', 'Pirineos (Huesca): cañones, glaciares y quebrantahuesos'], ['Parque Natural del Moncayo', 'Sistema Ibérico (Zaragoza): pisos de encinar, hayedo y pinar'], ['Laguna de Gallocanta', 'Entre Zaragoza y Teruel: humedal clave para grullas'], ['Sotos y Galachos del Ebro', 'Junto al Ebro: antiguos meandros con bosque de ribera']], why: 'Aragón protege paisajes muy diversos: alta montaña pirenaica, sierra ibérica, lagunas esteparias y humedales fluviales.' },
+        { t: 'sort', q: 'Clasifica estas acciones humanas según perjudiquen o protejan la biodiversidad y los ecosistemas.', cats: ['Perjudica al ecosistema', 'Protege al ecosistema'], items: [{ x: 'Soltar una mascota exótica (como una tortuga) en un río', c: 0 }, { x: 'Dejar basuras o encender fuego en el monte', c: 0 }, { x: 'Talar bosques sin reforestar después', c: 0 }, { x: 'Reducir, reutilizar y reciclar residuos', c: 1 }, { x: 'Usar transporte público o bicicleta y ahorrar agua', c: 1 }, { x: 'Respetar los senderos y no molestar a la fauna', c: 1 }], why: 'Liberar mascotas exóticas origina especies invasoras y abandonar basura daña a la fauna; reciclar, ahorrar recursos y respetar el entorno conserva la vida.' },
+        { t: 'choice', q: '¿Qué diferencia principal hay entre un parque nacional y un parque natural en España?', o: ['El parque nacional tiene la máxima protección estatal y el parque natural admite usos sostenibles', 'El parque nacional está siempre en ciudades y el parque natural solo bajo el mar', 'No existe ninguna diferencia: ambos nombres significan exactamente lo mismo'], a: 0, why: 'Los parques nacionales (como Ordesa y Monte Perdido) tienen la máxima protección estatal por su valor único y escasa alteración humana.' },
+        { t: 'order', q: 'Ordena los pisos de vegetación que atraviesas al subir por la ladera del Parque Natural del Moncayo, desde la base hasta la cumbre.', items: ['Encinar y cultivos en las zonas bajas', 'Robledal (rebollar) a media altura', 'Hayedo húmedo de gran belleza', 'Pinar de montaña y matorral de cumbre'], why: 'Al ganar altitud en el Moncayo desciende la temperatura y varía la humedad, formando franjas escalonadas desde las encinas hasta las cumbres.' },
+        { t: 'num', q: '¿Cuántos parques nacionales existen actualmente dentro de la comunidad autónoma de Aragón?', a: 1, why: 'Aragón cuenta con <b>1 parque nacional</b>: el Parque Nacional de Ordesa y Monte Perdido (Huesca), junto con varios parques naturales y reservas.' },
+        { t: 'tap', q: 'Caza las dos palabras erróneas en esta ficha sobre espacios protegidos y conservación en Aragón.', words: ['El', 'Parque', 'Nacional', 'de', 'Ordesa', 'está', 'en', 'Teruel,', 'y', 'el', 'mejillón', 'cebra', 'es', 'una', 'especie', 'autóctona', 'del', 'Ebro.'], wrong: [7, 15], why: 'Ordesa y Monte Perdido se sitúa en <b>Huesca</b> (no en Teruel), y el mejillón cebra es una peligrosa especie <b>invasora</b> (no autóctona).' },
+        { t: 'choice', q: '¿Cuál de estas medidas cotidianas ayuda más directamente a reducir los residuos y proteger los bosques y ríos?', o: ['Aplicar la regla de las 3R (reducir, reutilizar y reciclar) y evitar plásticos de un solo uso', 'Dejar el grifo abierto mientras nos lavamos los dientes', 'Tirar toallitas húmedas y aceite usado por el desagüe'], a: 0, why: 'Consumir de forma responsable, ahorrar agua y energía y no arrojar residuos al agua protege tanto los ecosistemas locales como el planeta.' }
+      ]
+    }
+  ]
+});
+
+})();
+/* ---- m46.js ---- */
+(function(){
+Adv.register(46, {
+  stations: [
+    {
+      title: 'Fuentes, cronología y Prehistoria en Aragón',
+      intro: [
+        { i: '🔎', h: 'Las fuentes y las cinco edades de la historia', p: 'Para investigar el pasado usamos <b>fuentes históricas</b>: <b>materiales</b> (herramientas, monedas, edificios), <b>escritas</b> (cartas, leyes, libros), <b>orales</b> (relatos y entrevistas) y <b>gráficas</b> (pinturas, mapas, fotos).<br>Dividimos la historia humana en cinco etapas: <b>Prehistoria</b> (hasta la escritura), <b>Edad Antigua</b> (hasta el 476 d. C.), <b>Edad Media</b> (hasta 1492), <b>Edad Moderna</b> (hasta 1789) y <b>Edad Contemporánea</b> (hasta hoy).' },
+        { i: '⏳', h: 'Cronología: a. C., d. C. y cálculo de siglos', p: 'Contamos los años desde el nacimiento de Cristo: los años <b>a. C.</b> (antes de Cristo) se cuentan hacia atrás (el 500 a. C. es anterior al 200 a. C.) y los <b>d. C.</b> (después de Cristo) hacia delante.<br>Un <b>siglo</b> dura <b>100 años</b> y se escribe en números romanos. Si el año no acaba en 00, quita las dos últimas cifras y <b>suma 1</b> (476 → 4+1 = siglo V; 218 a. C. → 2+1 = siglo III a. C.). Si acaba en 00, no sumes 1 (1800 → siglo XVIII).' },
+        { i: '🪨', h: 'La Prehistoria y el arte rupestre aragonés', p: '• <b>Paleolítico</b>: cazadores-recolectores <b>nómadas</b>, piedra tallada, fuego y cuevas.<br>• <b>Neolítico</b>: surge la <b>agricultura y ganadería</b>; vida <b>sedentaria</b> en aldeas, piedra pulida, cerámica y telar.<br>• <b>Edad de los Metales</b>: cobre, bronce y hierro; primeras ciudades, comercio y megalitos.<br>En Aragón brilla el <b>arte rupestre del arco mediterráneo</b> (Patrimonio Mundial), con escenas al aire libre en el <b>río Vero</b> (Huesca), <b>Albarracín</b> (Teruel) o <b>Caspe</b>.' }
+      ],
+      ex: [
+        {
+          t: 'sort',
+          q: 'Clasifica cada ejemplo según el tipo de fuente histórica al que pertenece.',
+          cats: ['Fuente material', 'Fuente escrita', 'Fuente oral'],
+          items: [
+            { x: 'Una vasija de cerámica y un hacha de piedra', c: 0 },
+            { x: 'Los restos de una muralla y unas monedas antiguas', c: 0 },
+            { x: 'Una carta antigua y un código de leyes en pergamino', c: 1 },
+            { x: 'Un tratado de paz escrito en latín y una crónica antigua', c: 1 },
+            { x: 'El relato grabado de un abuelo contando su infancia', c: 2 },
+            { x: 'Una canción popular transmitida de voz en voz', c: 2 }
+          ],
+          why: 'Las fuentes materiales son objetos y restos físicos; las escritas usan textos; y las orales recogen testimonios hablados o cantados.'
+        },
+        {
+          t: 'num',
+          q: '¿Cuántos años comprende un siglo?',
+          a: 100,
+          u: 'años',
+          why: 'Un siglo equivale a 100 años (mientras que una década son 10 años, un lustro son 5 años y un milenio son 1000 años).'
+        },
+        {
+          t: 'choice',
+          q: 'Si una batalla ocurrió en el año 218 a. C., ¿a qué siglo pertenece?',
+          o: ['Siglo III a. C.', 'Siglo II a. C.', 'Siglo I a. C.', 'Siglo XXI a. C.'],
+          a: 0,
+          why: 'Como 218 no termina en 00, quitamos las dos últimas cifras (2) y sumamos 1 (2 + 1 = 3): pertenece al siglo III a. C.'
+        },
+        {
+          t: 'order',
+          q: 'Ordena de la más antigua a la más reciente las cinco grandes etapas en las que dividimos el pasado humano.',
+          items: ['Prehistoria', 'Edad Antigua', 'Edad Media', 'Edad Moderna', 'Edad Contemporánea'],
+          why: 'La Prehistoria da paso a la Edad Antigua y, tras el fin del Imperio romano de Occidente, llegan la Edad Media, la Edad Moderna y la Edad Contemporánea.'
+        },
+        {
+          t: 'tf',
+          q: 'El año 600 a. C. es más antiguo que el año 150 a. C.',
+          a: true,
+          why: 'Antes de Cristo (a. C.) los años se cuentan hacia atrás: cuanto mayor es el número, más lejos está en el pasado.'
+        },
+        {
+          t: 'tf',
+          q: 'En el Paleolítico los grupos humanos ya vivían en grandes ciudades amuralladas, practicaban la agricultura y fundían hierro.',
+          a: false,
+          why: 'En el Paleolítico eran nómadas que cazaban, pescaban y recolectaban con piedra tallada; la agricultura surgió en el Neolítico y los metales después.'
+        },
+        {
+          t: 'match',
+          q: 'Une cada etapa de la Prehistoria con su avance o forma de vida principal.',
+          pairs: [
+            ['Paleolítico', 'Nómadas que cazan, recolectan y usan piedra tallada'],
+            ['Neolítico', 'Sedentarios con agricultura, ganadería y cerámica'],
+            ['Edad de los Metales', 'Uso de cobre, bronce y hierro; ciudades y comercio']
+          ],
+          why: 'La Prehistoria evoluciona de cazadores nómadas (Paleolítico) a agricultores sedentarios (Neolítico) y artesanos metalúrgicos (Edad de los Metales).'
+        },
+        {
+          t: 'choice',
+          q: '¿Qué gran invento marca el final de la Prehistoria y el comienzo de la Edad Antigua?',
+          o: [
+            'La invención de la escritura',
+            'El descubrimiento del fuego',
+            'La llegada de Colón a América en 1492',
+            'La caída del Imperio romano de Occidente'
+          ],
+          a: 0,
+          why: 'La aparición de los primeros documentos escritos (hacia el 3500-3000 a. C.) marca el inicio de la Edad Antigua.'
+        },
+        {
+          t: 'tap',
+          q: 'Caza las dos palabras equivocadas en este resumen sobre el Neolítico.',
+          words: ['En', 'el', 'Neolítico', 'los', 'grupos', 'humanos', 'inventaron', 'la', 'imprenta,', 'se', 'hicieron', 'nómadas', 'y', 'trabajaron', 'la', 'piedra', 'pulida.'],
+          wrong: [8, 11],
+          why: 'En el Neolítico no existía la imprenta (inventaron la cerámica y el telar, además de la agricultura y la ganadería) y se hicieron <b>sedentarios</b>, no nómadas.'
+        },
+        {
+          t: 'num',
+          q: 'El año 1492 marca el inicio de la Edad Moderna. ¿A qué siglo corresponde el año 1492? (Escribe el número).',
+          a: 15,
+          why: 'Quitamos las dos últimas cifras de 1492 (queda 14) y sumamos 1 porque no acaba en 00: 14 + 1 = 15 (siglo XV).'
+        },
+        {
+          t: 'choice',
+          q: '¿Qué rasgo caracteriza al arte rupestre del arco mediterráneo conservado en abrigos de zonas aragonesas como el río Vero o Albarracín?',
+          o: [
+            'Se pintó en abrigos rocosos al aire libre con escenas de caza y figuras humanas',
+            'Se esculpió en mármol dentro de grandes teatros romanos',
+            'Consiste en pirámides de ladrillo construidas en la Edad Media'
+          ],
+          a: 0,
+          why: 'Declarado Patrimonio de la Humanidad por la UNESCO, el arte rupestre levantino aragonés destaca por sus escenas humanas y de caza pintadas al aire libre.'
+        },
+        {
+          t: 'sort',
+          q: 'Clasifica estos rasgos según correspondan al Paleolítico o al Neolítico.',
+          cats: ['Paleolítico', 'Neolítico'],
+          items: [
+            { x: 'Vida nómada en busca de caza y frutos', c: 0 },
+            { x: 'Herramientas de piedra tallada y dominio del fuego', c: 0 },
+            { x: 'Cultivo de cereales y cría de ganado', c: 1 },
+            { x: 'Poblados estables, vasijas de cerámica y tejidos', c: 1 }
+          ],
+          why: 'El Paleolítico se basa en la caza nómada y la piedra tallada; el Neolítico introduce la producción de alimentos, el sedentarismo, la cerámica y el tejido.'
+        }
+      ]
+    },
+    {
+      title: 'Pueblos prerromanos y colonizadores del Mediterráneo',
+      intro: [
+        { i: '🏺', h: 'Los íberos en la costa y el valle del Ebro', p: 'Antes de Roma, el este y sur peninsular y gran parte del <b>valle del Ebro</b> estaban poblados por los <b>íberos</b> (en Aragón hubo poblados destacados como el <b>Cabezo de Alcalá</b> en Azaila, Teruel).<br>Vivían en poblados fortificados en alto, cultivaban cereales, vid y olivo, hacían cerámica a <b>torno</b>, acuñaban <b>moneda</b> y conocían la <b>escritura</b>.' },
+        { i: '🛡️', h: 'Celtas y celtíberos en la Meseta y el Sistema Ibérico', p: '• Los <b>celtas</b> habitaban el norte y oeste peninsular en aldeas fortificadas de casas circulares llamadas <b>castros</b>; vivían de la ganadería y dominaban el <b>hierro</b>, sin usar moneda ni escritura.<br>• En las tierras del <b>Sistema Ibérico</b> (como parte de Teruel y el sur y oeste de Zaragoza: <i>Bilbilis</i>, <i>Contrebia Belaisca</i> o <i>Segeda</i>) vivían los <b>celtíberos</b>, que mezclaron rasgos celtas e íberos y forjaron excelentes armas de hierro.' },
+        { i: '⛵', h: 'Colonizadores: fenicios, griegos y cartagineses', p: 'Atraídos por los metales (cobre, plata, estaño) y el comercio, llegaron por el Mediterráneo tres pueblos colonizadores:<br>• <b>Fenicios</b>: fundaron <i>Gadir</i> (Cádiz) y trajeron el <b>alfabeto</b> y el torno alfarero.<br>• <b>Griegos</b>: fundaron <i>Emporion</i> (Ampurias) y difundieron la <b>moneda</b>, la vid y el olivo.<br>• <b>Cartagineses</b>: controlaron <i>Ebusus</i> (Ibiza) y fundaron <i>Cartago Nova</i> (Cartagena); su choque con Roma provocó las <b>guerras púnicas</b>.' }
+      ],
+      ex: [
+        {
+          t: 'match',
+          q: 'Une cada pueblo prerromano de la península ibérica con su modo de vida y rasgo principal.',
+          pairs: [
+            ['Íberos', 'Costa mediterránea y valle del Ebro; con escritura y moneda'],
+            ['Celtas', 'Ganadería, metalurgia del hierro y sin moneda ni escritura'],
+            ['Celtíberos', 'Armas de hierro en las sierras del interior y la Meseta']
+          ],
+          why: 'Los íberos poblaron el levante y el valle del Ebro con escritura y moneda; los celtas practicaban la ganadería y la forja del hierro; y los celtíberos destacaron por sus armas de hierro en el interior.'
+        },
+        {
+          t: 'sort',
+          q: 'Clasifica estos pueblos de la Edad Antigua según fueran pueblos prerromanos peninsulares o colonizadores venidos por el Mediterráneo.',
+          cats: ['Pueblo prerromano', 'Pueblo colonizador'],
+          items: [
+            { x: 'Íberos', c: 0 },
+            { x: 'Celtas', c: 0 },
+            { x: 'Celtíberos', c: 0 },
+            { x: 'Fenicios', c: 1 },
+            { x: 'Griegos', c: 1 },
+            { x: 'Cartagineses', c: 1 }
+          ],
+          why: 'Íberos, celtas y celtíberos habitaban ya la península antes de Roma; fenicios, griegos y cartagineses llegaron navegando por el Mediterráneo para comerciar.'
+        },
+        {
+          t: 'choice',
+          q: '¿Qué gran aportación cultural introdujeron los fenicios en la península ibérica y sirve de base a nuestra escritura actual?',
+          o: [
+            'El alfabeto',
+            'El derecho romano y los acueductos de piedra',
+            'El calendario juliano y el hormigón romano',
+            'La construcción de grandes calzadas militares por toda Hispania'
+          ],
+          a: 0,
+          why: 'Los fenicios difundieron el alfabeto fonético y el torno alfarero en sus contactos comerciales con los pueblos del sur y levante; las calzadas, el derecho o los acueductos llegaron siglos después con Roma.'
+        },
+        {
+          t: 'tf',
+          q: 'Los celtíberos habitaban zonas del Sistema Ibérico (como el oeste de Zaragoza y parte de Teruel) y combinaban rasgos culturales celtas e íberos.',
+          a: true,
+          why: 'En tierras aragonesas convivieron íberos en el valle del Ebro y celtíberos en las sierras del Sistema Ibérico y valle del Jalón.'
+        },
+        {
+          t: 'tf',
+          q: 'Los pueblos celtas del norte y oeste peninsular fueron quienes fundaron las colonias comerciales de Emporion y Rhode en el Mediterráneo.',
+          a: false,
+          why: 'Emporion (Ampurias) y Rhode (Rosas) fueron colonias fundadas por navegantes griegos, no por los celtas del interior y noroeste.'
+        },
+        {
+          t: 'match',
+          q: 'Une cada pueblo colonizador del Mediterráneo con una aportación o rasgo que lo caracteriza.',
+          pairs: [
+            ['Fenicios', 'Llegaron desde Oriente, fundaron Gadir y trajeron el torno alfarero'],
+            ['Griegos', 'Difundieron la moneda y los cultivos de la vid y el olivo'],
+            ['Cartagineses', 'Controlaron Ebusus y chocaron con Roma en las guerras púnicas']
+          ],
+          why: 'Los fenicios fundaron Gadir (Cádiz) y trajeron el torno; los griegos difundieron la moneda, la vid y el olivo; y los cartagineses controlaron Ebusus (Ibiza) antes de enfrentarse a Roma.'
+        },
+        {
+          t: 'choice',
+          q: '¿Cómo se llamaban los poblados fortificados con casas de planta circular típicos de los pueblos celtas?',
+          o: ['Castros', 'Dólmenes', 'Anfiteatros', 'Acueductos'],
+          a: 0,
+          why: 'Los castros eran poblados amurallados situados en alto con viviendas circulares de piedra y techo vegetal.'
+        },
+        {
+          t: 'tap',
+          q: 'Caza las dos palabras erróneas en este resumen sobre los pueblos colonizadores.',
+          words: ['Los', 'fenicios,', 'griegos', 'y', 'cartagineses', 'navegaron', 'por', 'el', 'Cantábrico', 'fundando', 'colonias', 'costeras', 'e', 'introdujeron', 'el', 'torno', 'alfarero', 'y', 'la', 'pólvora.'],
+          wrong: [8, 19],
+          why: 'Los colonizadores navegaron por el mar <b>Mediterráneo</b> e introdujeron avances como el <b>torno alfarero</b> o la moneda, nunca la pólvora.'
+        },
+        {
+          t: 'order',
+          q: 'Ordena cronológicamente la llegada de estos pueblos mediterráneos a la península ibérica (del más antiguo al más reciente).',
+          items: [
+            'Llegada de los primeros comerciantes fenicios desde Oriente',
+            'Expansión de las colonias griegas por la costa oriental',
+            'Consolidación del dominio cartaginés en el sur y levante',
+            'Desembarco romano en la península al inicio de la conquista (218 a. C.)'
+          ],
+          why: 'Primero llegaron los fenicios (hacia el siglo VIII a. C.), después los griegos, más tarde los cartagineses ampliaron su control y en el 218 a. C. desembarcaron los romanos.'
+        },
+        {
+          t: 'choice',
+          q: '¿Cómo se llama el importante poblado ibérico conservado en Azaila (Teruel), ejemplo de ciudad prerromana en el valle del Ebro?',
+          o: [
+            'El Cabezo de Alcalá',
+            'El palacio de la Aljafería',
+            'La catedral de Jaca',
+            'El monasterio de Piedra'
+          ],
+          a: 0,
+          why: 'El yacimiento del Cabezo de Alcalá, en Azaila (Teruel), muestra calles, casas, murallas y cerámica de una próspera ciudad del valle del Ebro.'
+        },
+        {
+          t: 'choice',
+          q: '¿Cuál fue el motivo principal por el que fenicios, griegos y cartagineses establecieron colonias en nuestras costas?',
+          o: [
+            'El comercio marítimo y el acceso a metales como el cobre, la plata y el estaño',
+            'Fundar aldeas ganaderas en las cumbres nevadas del interior',
+            'Construir grandes calzadas militares hacia el centro de Europa'
+          ],
+          a: 0,
+          why: 'La península ibérica era famosa en el Mediterráneo antiguo por su riqueza minera y su posición estratégica para el comercio.'
+        },
+        {
+          t: 'num',
+          q: 'Los pueblos colonizadores llegaron a la península durante el I milenio a. C. ¿Cuántos años dura un milenio?',
+          a: 1000,
+          u: 'años',
+          why: 'Un milenio equivale a 1000 años (es decir, 10 siglos).'
+        }
+      ]
+    },
+    {
+      title: 'Hispania romana, la romanización y Caesaraugusta',
+      intro: [
+        { i: '🦅', h: 'La conquista de Hispania y la romanización', p: 'Los romanos desembarcaron en <b>Emporion</b> en el <b>218 a. C.</b> durante las guerras púnicas contra Cartago y tardaron dos siglos en conquistar toda la península (hasta el <b>19 a. C.</b>, con <b>Augusto</b>), venciendo la dura resistencia de ciudades como <b>Numancia</b>.<br>Llamaron a la península <b>Hispania</b> y la dividieron en provincias; con la división de <b>Augusto</b>, todo Aragón quedó integrado en la provincia <b>Tarraconense</b>.' },
+        { i: '🏛️', h: 'El legado romano y la colonia de Caesaraugusta', p: 'Con la <b>romanización</b>, Hispania adoptó el <b>latín</b> (origen del castellano, aragonés y catalán), el <b>derecho romano</b> y una red de <b>calzadas</b>, puentes y <b>acueductos</b>.<br>En época del emperador <b>Augusto</b> (hacia el 14 a. C.) se fundó junto al Ebro la colonia de <b>Caesaraugusta</b> (Zaragoza), de la que conservamos el <b>teatro</b>, <b>foro</b>, <b>termas</b>, <b>puerto fluvial</b> y muralla. También destacaron <i>Osca</i>, <i>Bilbilis</i> y <i>Turiaso</i>.' },
+        { i: '🏚️', h: 'Fin del Imperio romano de Occidente (476 d. C.)', p: 'Hispania dio a Roma pensadores como <b>Séneca</b>, al poeta hispanorromano <b>Marcial</b> (nacido en <i>Bilbilis</i>) y emperadores como <b>Trajano</b> y <b>Adriano</b>.<br>Sin embargo, a partir del siglo III el Imperio sufrió crisis económicas y la presión de los pueblos germánicos en sus fronteras. En el año <b>476 d. C.</b> cayó el <b>Imperio romano de Occidente</b>, cerrando la <b>Edad Antigua</b> y abriendo la <b>Edad Media</b>.' }
+      ],
+      ex: [
+        {
+          t: 'num',
+          q: '¿En qué año d. C. cayó el Imperio romano de Occidente, marcando el fin de la Edad Antigua?',
+          a: 476,
+          why: 'En el año 476 d. C. fue depuesto el último emperador romano de Occidente, hecho que marca el comienzo de la Edad Media.'
+        },
+        {
+          t: 'num',
+          q: 'La conquista romana de Hispania empezó en el 218 a. C. y terminó en el 19 a. C. ¿Cuántos años transcurrieron entre esas dos fechas?',
+          a: 199,
+          u: 'años',
+          why: 'Restamos 218 − 19 = 199 años (casi dos siglos de luchas hasta dominar toda la península).'
+        },
+        {
+          t: 'choice',
+          q: '¿En honor a qué emperador romano recibió su nombre la colonia de Caesaraugusta?',
+          o: [
+            'Emperador Augusto (César Augusto)',
+            'Emperador Trajano',
+            'Emperador Nerón',
+            'Emperador Adriano'
+          ],
+          a: 0,
+          why: 'El emperador Octavio Augusto fundó la colonia para soldados veteranos y le dio su propio nombre oficial: Caesaraugusta.'
+        },
+        {
+          t: 'match',
+          q: 'Une cada obra o edificio romano con su función en las ciudades de Hispania.',
+          pairs: [
+            ['Acueducto', 'Transportar agua potable hasta la ciudad'],
+            ['Calzada', 'Vía empedrada para comunicar ciudades y legiones'],
+            ['Teatro', 'Representar comedias y tragedias ante el público'],
+            ['Termas', 'Baños públicos y lugar de reunión ciudadana']
+          ],
+          why: 'La ingeniería y urbanismo romanos dotaron a Hispania de agua corriente, caminos resistentes, espectáculos y baños públicos.'
+        },
+        {
+          t: 'sort',
+          q: 'Clasifica estos elementos según formen parte del legado de la romanización en Hispania o pertenezcan a otras épocas.',
+          cats: ['Legado de la romanización', 'Ajeno a Roma'],
+          items: [
+            { x: 'El latín, base del castellano, aragonés y catalán', c: 0 },
+            { x: 'El derecho romano y la red de calzadas y acueductos', c: 0 },
+            { x: 'El teatro, foro y puerto fluvial de Caesaraugusta', c: 0 },
+            { x: 'Las torres mudéjares de ladrillo y cerámica vidriada', c: 1 },
+            { x: 'La máquina de vapor y el ferrocarril industrial', c: 1 }
+          ],
+          why: 'Roma dejó la lengua latina, las leyes, el trazado urbano y las grandes obras públicas; el mudéjar es medieval y el tren pertenece al siglo XIX.'
+        },
+        {
+          t: 'tf',
+          q: 'Hispania llegó a estar tan romanizada que dio a Roma emperadores de origen hispano como Trajano y Adriano.',
+          a: true,
+          why: 'Trajano (nacido en Itálica, cerca de Sevilla) y su sucesor Adriano (de familia hispana de Itálica) gobernaron el Imperio romano en el siglo II d. C.'
+        },
+        {
+          t: 'tf',
+          q: 'La ciudad celtíbera de Numancia se rindió de inmediato y sin combatir cuando llegaron las primeras legiones romanas.',
+          a: false,
+          why: 'Numancia resistió durante años a los ejércitos romanos y se convirtió en un símbolo de resistencia antes de caer en el 133 a. C.'
+        },
+        {
+          t: 'match',
+          q: 'Une cada nombre latino de ciudad romana en el actual territorio de Aragón con su ciudad actual.',
+          pairs: [
+            ['Caesaraugusta', 'Zaragoza'],
+            ['Osca', 'Huesca'],
+            ['Bilbilis', 'Calatayud'],
+            ['Turiaso', 'Tarazona']
+          ],
+          why: 'Muchas ciudades actuales de Aragón conservan el recuerdo o la evolución del nombre de sus antiguas ciudades romanas.'
+        },
+        {
+          t: 'order',
+          q: 'Ordena cronológicamente estos acontecimientos de la presencia romana en la península ibérica.',
+          items: [
+            'Desembarco romano en Emporion (218 a. C.)',
+            'Guerras celtibéricas y conquista del interior peninsular (siglo II a. C.)',
+            'Fundación de la colonia romana de Caesaraugusta (hacia el 14 a. C.)',
+            'Caída del Imperio romano de Occidente'
+          ],
+          why: 'Roma entró en el 218 a. C., sometió el interior peninsular en el siglo II a. C., fundó Caesaraugusta hacia el 14 a. C. y su Imperio occidental cayó en el siglo V d. C.'
+        },
+        {
+          t: 'tap',
+          q: 'Caza las dos palabras equivocadas en este texto sobre Caesaraugusta y la romanización.',
+          words: ['En', 'tiempos', 'del', 'Alto', 'Imperio', 'se', 'fundó', 'junto', 'al', 'río', 'Tajo', 'la', 'colonia', 'de', 'Caesaraugusta,', 'cuyos', 'habitantes', 'hablaban', 'griego', 'y', 'construyeron', 'teatro', 'y', 'termas.'],
+          wrong: [10, 18],
+          why: 'Caesaraugusta se fundó junto al río <b>Ebro</b> y sus habitantes adoptaron el <b>latín</b> como lengua común de todo el Imperio occidental.'
+        },
+        {
+          t: 'choice',
+          q: '¿A qué provincia romana de Hispania pertenecía todo el actual territorio de Aragón en tiempos de Augusto?',
+          o: ['Tarraconense (Tarraconensis)', 'Bética', 'Lusitania'],
+          a: 0,
+          why: 'Con la división de Augusto, las tierras del valle del Ebro y los Pirineos formaban parte de la extensa provincia Hispania Tarraconensis.'
+        },
+        {
+          t: 'choice',
+          q: '¿Qué célebre poeta hispanorromano nació en Bilbilis y triunfó en Roma con sus epigramas?',
+          o: ['Marcial', 'Séneca', 'Trajano', 'Quintiliano'],
+          a: 0,
+          why: 'Marco Valerio Marcial nació en Bilbilis (siglo I d. C.) y fue un célebre poeta latino; Séneca nació en Corduba, Trajano procedía de Itálica y Quintiliano nació en Calagurris (Calahorra).'
+        }
+      ]
+    }
+  ]
+});
+
+})();
+/* ---- m47.js ---- */
+(function(){
+Adv.register(47, {
+  stations: [
+    {
+      title: 'Visigodos, Al-Ándalus, Taifa de Zaragoza y Aljafería',
+      intro: [
+        { i: '⚔️', h: 'El reino visigodo de Toledo', p: 'Tras la caída del Imperio romano de Occidente (<b>476 d. C.</b>), los <b>visigodos</b> —un pueblo germánico— formaron un reino que unificó casi toda la península ibérica con capital en <b>Toledo</b>.<br>Adoptaron el latín, las leyes romanas y, desde el rey <b>Recaredo</b> (589), la religión católica. Destacaron en la orfebrería (coronas votivas) y en pequeñas iglesias de piedra con arcos de herradura.' },
+        { i: '🕌', h: 'Llegada musulmana (711) y etapas de Al-Ándalus', p: 'En el año <b>711</b>, tropas musulmanas vencieron a los visigodos en la batalla de <b>Guadalete</b> y conquistaron casi toda la península, a la que llamaron <b>Al-Ándalus</b>.<br>Sus grandes etapas fueron: <b>Emirato</b> de Córdoba (711-929), <b>Califato de Córdoba</b> (929-1031, con Abderramán III, etapa de mayor esplendor), <b>reinos de taifas</b> (desde 1031, pequeños reinos independientes), imperios norteafricanos y <b>Reino nazarí de Granada</b> (hasta 1492).' },
+        { i: '🏰', h: 'La Taifa de Zaragoza y el palacio de la Aljafería', p: 'Durante cuatro siglos Zaragoza fue <b>Saraqusta</b> y desarrolló sistemas de regadío y ciencia. En el siglo XI, la <b>taifa de Zaragoza</b> alcanzó un gran brillo cultural.<br>Su rey <b>Al-Muqtadir</b> mandó construir en el siglo XI el <b>palacio de la Aljafería</b>, joya islámica con arcos lobulados y yeserías. En <b>1118</b>, Alfonso I el Batallador conquistó Zaragoza; hoy la Aljafería es la sede de las <b>Cortes de Aragón</b>.' }
+      ],
+      ex: [
+        {
+          t: 'num',
+          q: '¿En qué año comenzó la conquista musulmana de la península ibérica tras la batalla de Guadalete?',
+          a: 711,
+          why: 'En el año 711 cruzaron el estrecho de Gibraltar las tropas dirigidas por Tarik y derrotaron al último rey visigodo, don Rodrigo.'
+        },
+        {
+          t: 'order',
+          q: 'Ordena cronológicamente estas etapas de la península ibérica desde el fin de Roma hasta el final de Al-Ándalus.',
+          items: [
+            'Reino visigodo',
+            'Emirato de Córdoba',
+            'Califato de Córdoba',
+            'Reinos de taifas',
+            'Reino nazarí de Granada'
+          ],
+          why: 'Tras el reino visigodo, Al-Ándalus pasó por el Emirato, el Califato de Córdoba, la división en reinos de taifas y finalmente el Reino nazarí de Granada.'
+        },
+        {
+          t: 'choice',
+          q: '¿Qué ciudad eligieron los visigodos como capital definitiva de su reino en la península ibérica desde el siglo VI?',
+          o: ['Toledo', 'Zaragoza', 'Valencia', 'Granada'],
+          a: 0,
+          why: 'Los visigodos establecieron su capital en Toledo, ciudad desde la que gobernaron y celebraron los Concilios de Toledo.'
+        },
+        {
+          t: 'choice',
+          q: '¿En qué etapa de Al-Ándalus se fragmentó el territorio en pequeños reinos independientes como el de Saraqusta (Zaragoza)?',
+          o: [
+            'En los reinos de taifas',
+            'En el Emirato de Córdoba',
+            'En el Califato de Córdoba',
+            'En el Reino nazarí de Granada'
+          ],
+          a: 0,
+          why: 'Tras la crisis del Califato en 1031, Al-Ándalus se dividió en numerosos reinos pequeños llamados reinos de taifas, entre los que destacó la taifa de Zaragoza.'
+        },
+        {
+          t: 'tf',
+          q: 'El Califato de Córdoba fue la etapa de mayor esplendor político, científico y cultural de Al-Ándalus.',
+          a: true,
+          why: 'Durante el Califato (siglo X y comienzos del XI), Córdoba destacó en toda Europa por su riqueza, sus bibliotecas, su ciencia y monumentos como Medina Azahara o la ampliación de su mezquita.'
+        },
+        {
+          t: 'tf',
+          q: 'El palacio de la Aljafería de Zaragoza fue construido en el siglo VI por los visigodos como fortaleza defensiva.',
+          a: false,
+          why: 'La Aljafería fue construida en época andalusí (siglo XI) por orden del rey taifa Al-Muqtadir y constituye uno de los grandes palacios islámicos medievales.'
+        },
+        {
+          t: 'match',
+          q: 'Une cada personaje histórico con su papel durante el reino visigodo o Al-Ándalus.',
+          pairs: [
+            ['Recaredo', 'Rey visigodo que adoptó la religión católica en el año 589'],
+            ['Abderramán III', 'Proclamó el Califato de Córdoba en el año 929'],
+            ['Al-Muqtadir', 'Gobernante andalusí que dio brillo cultural a Saraqusta en el siglo XI'],
+            ['Alfonso I el Batallador', 'Rey aragonés que conquistó la ciudad de Zaragoza']
+          ],
+          why: 'Recaredo unificó la religión del reino visigodo; Abderramán III inició el Califato; Al-Muqtadir gobernó Saraqusta en el siglo XI; y Alfonso I el Batallador tomó Zaragoza.'
+        },
+        {
+          t: 'sort',
+          q: 'Clasifica estos rasgos o monumentos según pertenezcan al Reino visigodo o a Al-Ándalus.',
+          cats: ['Reino visigodo', 'Al-Ándalus'],
+          items: [
+            { x: 'Unificación de leyes en latín y adopción del catolicismo en el reino', c: 0 },
+            { x: 'Coronas votivas de orfebrería e iglesias de piedra con arco de herradura', c: 0 },
+            { x: 'La mezquita de Córdoba y la ciudad palatina de Medina Azahara', c: 1 },
+            { x: 'Arquitectura islámica con arcos lobulados y finas yeserías', c: 1 },
+            { x: 'Esplendor científico y cultural en ciudades como Córdoba y Saraqusta', c: 1 }
+          ],
+          why: 'El reino visigodo heredó el latín y brilló en la orfebrería y pequeñas iglesias; Al-Ándalus destacó por su arquitectura islámica, sus ciudades y sus avances científicos.'
+        },
+        {
+          t: 'tap',
+          q: 'Caza las dos palabras equivocadas en este texto sobre los orígenes de Al-Ándalus.',
+          words: ['En', 'el', 'siglo', 'VIII,', 'los', 'musulmanes', 'entraron', 'en', 'la', 'península', 'y', 'fundaron', 'Al-Ándalus,', 'cuyo', 'califato', 'tuvo', 'su', 'capital', 'en', 'Madrid', 'antes', 'de', 'dividirse', 'en', 'castros.'],
+          wrong: [19, 24],
+          why: 'La capital del Califato estuvo en <b>Córdoba</b> (no en Madrid) y en 1031 se fragmentó en distintos reinos; en Al-Ándalus tampoco vivían en <b>castros</b> (poblados fortificados celtas).'
+        },
+        {
+          t: 'choice',
+          q: '¿Qué institución autonómica de Aragón tiene hoy su sede en el palacio de la Aljafería de Zaragoza?',
+          o: [
+            'Las Cortes de Aragón',
+            'El Gobierno de Aragón',
+            'El Justicia de Aragón',
+            'El Ayuntamiento de Zaragoza'
+          ],
+          a: 0,
+          why: 'Tras ser palacio taifa y palacio real cristiano, la Aljafería alberga en la actualidad a las Cortes de Aragón (el parlamento aragonés).'
+        },
+        {
+          t: 'num',
+          q: '¿En qué año conquistó Alfonso I el Batallador la ciudad de Zaragoza, incorporándola al Reino de Aragón?',
+          a: 1118,
+          why: 'En diciembre de 1118, Alfonso I el Batallador tomó Zaragoza y poco después extendió el reino por el valle del Ebro y el Jalón.'
+        },
+        {
+          t: 'choice',
+          q: '¿Qué gran legado dejaron los siglos andalusíes en la agricultura de las riberas del Ebro y de toda la península?',
+          o: [
+            'La mejora del regadío mediante acequias y norias y cultivos como el arroz y los cítricos',
+            'La introducción de cultivos procedentes de América como la patata, el tomate y el maíz',
+            'El abandono del regadío en las vegas para practicar únicamente una agricultura de secano'
+          ],
+          a: 0,
+          why: 'Los agrónomos andalusíes perfeccionaron la red de acequias y azudes para aprovechar el agua de los ríos e introdujeron nuevos cultivos de huerta; la patata o el tomate llegaron siglos después desde América.'
+        }
+      ]
+    },
+    {
+      title: 'Sociedad feudal y nacimiento de la Corona de Aragón',
+      intro: [
+        { i: '🏰', h: 'Los reinos cristianos y la sociedad feudal', p: 'En las montañas del norte nacieron núcleos cristianos (Asturias-León, Castilla, Navarra, Aragón y condados catalanes) que avanzaron hacia el sur.<br>La sociedad era <b>feudal y estamental</b>: la <b>nobleza</b> (guerreros con castillos) y el <b>clero</b> (rezaban y copiaban libros en monasterios) eran <b>privilegiados</b> y no pagaban impuestos; el <b>estado llano</b> (campesinos y la burguesía urbana de comerciantes y artesanos en <b>gremios</b>) trabajaba y pagaba tributos.' },
+        { i: '👑', h: 'De Ramiro I (1035) a la unión de 1137', p: 'El condado pirenaico de Aragón nació como reino en <b>1035</b>, cuando <b>Ramiro I</b> pasó a ser el primer rey de Aragón.<br>Más tarde, <b>Alfonso I el Batallador</b> conquistó Zaragoza (1118) y el valle medio del Ebro. En <b>1137</b>, el compromiso entre <b>Petronila de Aragón</b> y el conde de Barcelona <b>Ramón Berenguer IV</b> unió dinásticamente ambos territorios, dando origen a la <b>Corona de Aragón</b>. Su hijo <b>Alfonso II</b> heredó ambos territorios y gobernó ya como primer rey de la Corona de Aragón.' },
+        { i: '⛵', h: 'Expansión de la Corona: Jaime I el Conquistador', p: 'Dentro de la Corona de Aragón cada territorio mantuvo sus propias <b>leyes (fueros)</b>, lengua e instituciones (como las Cortes y el <b>Justicia de Aragón</b>).<br>En el siglo XIII, el rey <b>Jaime I el Conquistador</b> conquistó las <b>Islas Baleares</b> (Mallorca en 1229) y el <b>Reino de Valencia</b> (1238). Después, la Corona se expandió por el Mediterráneo (Sicilia, Cerdeña y Nápoles) como gran potencia comercial.' }
+      ],
+      ex: [
+        {
+          t: 'sort',
+          q: 'Clasifica cada grupo social o tarea en su estamento correspondiente de la sociedad feudal medieval.',
+          cats: ['Nobleza', 'Clero', 'Estado llano (campesinos y burguesía)'],
+          items: [
+            { x: 'Caballeros y señores que defendían el reino desde sus castillos', c: 0 },
+            { x: 'Guerreros propietarios de grandes tierras hereditarias', c: 0 },
+            { x: 'Abades y monjes dedicados a la vida monástica', c: 1 },
+            { x: 'Obispos y sacerdotes dedicados a la oración y la enseñanza', c: 1 },
+            { x: 'Campesinos que cultivaban las tierras de los señores', c: 2 },
+            { x: 'Artesanos urbanos y comerciantes de las ciudades', c: 2 }
+          ],
+          why: 'En la sociedad estamental, la nobleza defendía, el clero rezaba y conservaba la cultura, y el estado llano producía alimentos y artesanía.'
+        },
+        {
+          t: 'num',
+          q: '¿En qué año nació el Reino de Aragón con Ramiro I como su primer monarca?',
+          a: 1035,
+          why: 'En el año 1035, tras la muerte de Sancho III el Mayor, su hijo Ramiro I convirtió el antiguo condado pirenaico en el Reino de Aragón.'
+        },
+        {
+          t: 'choice',
+          q: '¿Qué dos personajes protagonizaron en 1137 la unión dinástica entre el Reino de Aragón y el Condado de Barcelona?',
+          o: [
+            'Petronila de Aragón y Ramón Berenguer IV',
+            'Isabel de Castilla y Fernando de Aragón',
+            'Ramiro I y Abderramán III',
+            'Alfonso I y Agustina de Aragón'
+          ],
+          a: 0,
+          why: 'Los esponsales de Petronila, heredera de Aragón, y Ramón Berenguer IV, conde de Barcelona, en 1137 dieron nacimiento a la Corona de Aragón.'
+        },
+        {
+          t: 'tf',
+          q: 'En la sociedad estamental medieval, la nobleza y el clero formaban los estamentos privilegiados y estaban exentos de pagar los impuestos ordinarios.',
+          a: true,
+          why: 'Los privilegios se heredaban por nacimiento o cargo eclesiástico: nobleza y clero tenían leyes propias y no pagaban tributos directos.'
+        },
+        {
+          t: 'tf',
+          q: 'Al nacer la Corona de Aragón en el siglo XII, Aragón, Cataluña y más tarde Valencia perdieron sus leyes e instituciones propias para obedecer una sola ley uniforme.',
+          a: false,
+          why: 'La Corona de Aragón era una unión dinástica de territorios que conservaron sus propios fueros, Cortes, moneda e instituciones como el Justicia de Aragón.'
+        },
+        {
+          t: 'match',
+          q: 'Une cada figura histórica de Aragón con su hecho más destacado.',
+          pairs: [
+            ['Ramiro I', 'Primer rey de Aragón tras convertir el condado en reino'],
+            ['Alfonso I el Batallador', 'Conquistó Zaragoza y gran parte del valle del Ebro'],
+            ['Alfonso II', 'Heredó Aragón y Barcelona como primer rey de la Corona'],
+            ['Jaime I el Conquistador', 'Impulsó la gran expansión marítima del siglo XIII']
+          ],
+          why: 'Desde el primer rey Ramiro I y la conquista del valle del Ebro con Alfonso I, la Corona unida con Alfonso II creció hasta la gran expansión del siglo XIII.'
+        },
+        {
+          t: 'order',
+          q: 'Ordena cronológicamente estos hitos de la historia medieval de Aragón.',
+          items: [
+            'Nacimiento del Reino de Aragón con Ramiro I',
+            'Conquista de Zaragoza por Alfonso I el Batallador',
+            'Unión del Reino de Aragón y el Condado de Barcelona',
+            'Reinado de Jaime I el Conquistador'
+          ],
+          why: 'Primero nació el Reino de Aragón en el siglo XI, a comienzos del siglo XII se conquistó Zaragoza, poco después se produjo la unión con Barcelona y en el siglo XIII reinó Jaime I.'
+        },
+        {
+          t: 'num',
+          q: '¿En qué año conquistó Jaime I el Conquistador el Reino de Valencia?',
+          a: 1238,
+          why: 'Tras tomar Mallorca en 1229, Jaime I conquistó el Reino de Valencia en <b>1238</b>, incorporándolo a la Corona de Aragón.'
+        },
+        {
+          t: 'tap',
+          q: 'Caza las dos palabras equivocadas en este texto sobre las conquistas de Jaime I el Conquistador.',
+          words: ['En', 'el', 'siglo', 'XIII,', 'el', 'rey', 'Jaime', 'I', 'el', 'Conquistador', 'amplió', 'la', 'Corona', 'de', 'Aragón', 'con', 'la', 'conquista', 'de', 'Canarias', 'y', 'del', 'Reino', 'de', 'Galicia.'],
+          wrong: [19, 24],
+          why: 'Jaime I conquistó las <b>Islas Baleares</b> y el <b>Reino de Valencia</b> en el siglo XIII, no Canarias ni Galicia.'
+        },
+        {
+          t: 'choice',
+          q: 'En las ciudades medievales que crecieron a partir de los siglos XI y XII, ¿cómo se llamaban las asociaciones de artesanos de un mismo oficio?',
+          o: ['Gremios', 'Taifas', 'Castros', 'Legiones'],
+          a: 0,
+          why: 'Los gremios agrupaban a herreros, tejedores, zapateros o carpinteros de una ciudad para regular precios, calidad y aprendizaje.'
+        },
+        {
+          t: 'choice',
+          q: '¿Qué era exactamente un «feudo» en la Edad Media?',
+          o: [
+            'Una extensión de tierra que un rey o señor entregaba a un vasallo a cambio de fidelidad y ayuda militar',
+            'El taller donde trabajaban los maestros y aprendices de un oficio',
+            'El tributo en grano que el clero pagaba a los campesinos',
+            'La muralla exterior que rodeaba los burgos medievales'
+          ],
+          a: 0,
+          why: 'El feudalismo se basaba en el pacto de vasallaje: el señor entregaba un feudo (tierras y campesinos) y el vasallo le juraba lealtad y servicio armado.'
+        },
+        {
+          t: 'sort',
+          q: 'Clasifica estos territorios según fueran conquistados directamente por Jaime I en el siglo XIII o incorporados en la expansión mediterránea posterior.',
+          cats: ['Conquistados por Jaime I', 'Expansión mediterránea posterior'],
+          items: [
+            { x: 'Mallorca e Ibiza (Islas Baleares)', c: 0 },
+            { x: 'Reino de Valencia', c: 0 },
+            { x: 'Sicilia', c: 1 },
+            { x: 'Cerdeña', c: 1 },
+            { x: 'Nápoles', c: 1 }
+          ],
+          why: 'Jaime I incorporó Mallorca y Valencia en el siglo XIII; después sus sucesores ampliaron la Corona por Sicilia, Cerdeña y Nápoles.'
+        }
+      ]
+    },
+    {
+      title: 'Tres culturas, peregrinaciones y arte medieval en Aragón',
+      intro: [
+        { i: '🤝', h: 'Tres culturas y el Camino de Santiago aragonés', p: 'En la Edad Media convivieron en la península <b>cristianos</b>, <b>musulmanes</b> y <b>judíos</b>, alternando conflictos con intercambios científicos (como la Escuela de Traductores de Toledo). Los musulmanes en tierra cristiana eran los <b>mudéjares</b>; los cristianos en Al-Ándalus, <b>mozárabes</b>; y los judíos vivían en <b>juderías</b>.<br>Además, el <b>Camino de Santiago aragonés</b> entra en la provincia de Huesca por el puerto del <b>Somport</b> y pasa por <b>Jaca</b> hacia Compostela.' },
+        { i: '⛪', h: 'Del románico pirenaico al esplendor gótico', p: '• <b>Arte románico (siglos XI-XII)</b>: muros gruesos, pocas ventanas, <b>arcos de medio punto</b> y <b>bóvedas de cañón</b>. Ejemplos en Aragón: la <b>catedral de Jaca</b> (con su ajedrezado jaqués), el <b>monasterio de San Juan de la Peña</b> y el <b>castillo de Loarre</b>.<br>• <b>Arte gótico (siglos XIII-XV)</b>: templos altos y luminosos con <b>arco apuntado</b>, bóveda de crucería, arbotantes y grandes <b>vidrieras</b>, como en parte de <b>La Seo</b> de Zaragoza o la <b>catedral de Huesca</b>.' },
+        { i: '🧱', h: 'El arte mudéjar de Aragón, Patrimonio Mundial', p: 'El <b>mudéjar aragonés</b> fusiona la tradición constructiva <b>islámica</b> con las estructuras cristianas románicas y góticas. Usa <b>ladrillo</b> con dibujos geométricos, brillante <b>cerámica vidriada</b> de colores, yeso tallado y techumbres de madera.<br>Declarado <b>Patrimonio de la Humanidad</b> por la UNESCO, brilla en las <b>torres de Teruel</b> (El Salvador, San Martín, San Pedro y la catedral), <b>La Seo</b> y San Pablo en Zaragoza, <b>Calatayud</b> o <b>Tobed</b>.' }
+      ],
+      ex: [
+        {
+          t: 'sort',
+          q: 'Clasifica estas características arquitectónicas según pertenezcan al arte románico o al arte gótico.',
+          cats: ['Arte románico', 'Arte gótico'],
+          items: [
+            { x: 'Arco de medio punto (semicircular) y bóveda de cañón', c: 0 },
+            { x: 'Muros muy gruesos, poca altura e interior poco iluminado', c: 0 },
+            { x: 'Plantas macizas y ventanas pequeñas de aspecto sólido', c: 0 },
+            { x: 'Arco apuntado (ojival) y bóveda de crucería', c: 1 },
+            { x: 'Gran altura, arbotantes exteriores y amplias vidrieras de colores', c: 1 },
+            { x: 'Grandes rosetones luminosos y muros esbeltos', c: 1 }
+          ],
+          why: 'El románico es sobrio y macizo con arcos de medio punto; el gótico logra mucha más altura y luz con el arco apuntado y los arbotantes.'
+        },
+        {
+          t: 'choice',
+          q: '¿Cuáles son los materiales más característicos que distinguen al arte mudéjar de Aragón?',
+          o: [
+            'El ladrillo, la cerámica vidriada de colores, el yeso y la madera',
+            'La piedra sillar con grandes ventanales y vidrieras góticas',
+            'El mármol blanco y los mosaicos romanos',
+            'Los bloques de granito megalítico sin mortero'
+          ],
+          a: 0,
+          why: 'Los alarifes mudéjares aprovecharon el barro cocido (ladrillo y cerámica vidriada), el yeso y la madera, materiales abundantes en Aragón.'
+        },
+        {
+          t: 'tf',
+          q: 'El arte mudéjar de Aragón está declarado Patrimonio de la Humanidad por la UNESCO en monumentos de Teruel y de la provincia de Zaragoza.',
+          a: true,
+          why: 'En 1986 la UNESCO declaró Patrimonio Mundial el mudéjar de Teruel y en 2001 amplió el reconocimiento al conjunto del mudéjar aragonés.'
+        },
+        {
+          t: 'tf',
+          q: 'Los edificios del arte románico destacan por su enorme altura y por tener muros muy finos repletos de grandes vidrieras ojivales.',
+          a: false,
+          why: 'Esos rasgos corresponden al arte gótico; el románico tenía muros gruesos, ventanas pequeñas e interiores recogidos y con poca luz.'
+        },
+        {
+          t: 'match',
+          q: 'Une cada monumento medieval aragonés con su estilo artístico o rasgo principal.',
+          pairs: [
+            ['Monasterio de San Juan de la Peña y castillo de Loarre', 'Joyas del arte románico aragonés'],
+            ['La catedral de Huesca', 'Templo aragonés con destacado estilo gótico'],
+            ['Las torres de El Salvador y San Martín (Teruel)', 'Monumentos emblemáticos del arte mudéjar']
+          ],
+          why: 'Aragón conserva monumentos excepcionales de cada estilo medieval: románico en el Pirineo y Loarre, gótico en Huesca y mudéjar en Teruel y Zaragoza.'
+        },
+        {
+          t: 'choice',
+          q: '¿Por qué puerto pirenaico de la provincia de Huesca entra el Camino de Santiago aragonés rumbo a Jaca?',
+          o: [
+            'El puerto del Somport',
+            'El puerto de Roncesvalles',
+            'El puerto de Bielsa',
+            'El puerto del Portalet'
+          ],
+          a: 0,
+          why: 'Los peregrinos del Camino de Santiago aragonés cruzan los Pirineos por el puerto del Somport hacia Jaca; Roncesvalles está en Navarra y Bielsa y el Portalet unen Huesca con Francia, pero no forman parte de esta ruta jacobea histórica.'
+        },
+        {
+          t: 'tap',
+          q: 'Caza las dos palabras equivocadas en este texto sobre el arte mudéjar aragonés.',
+          words: ['El', 'arte', 'mudéjar', 'aragonés', 'combina', 'la', 'tradición', 'griega', 'con', 'estructuras', 'cristianas', 'y', 'brilla', 'con', 'yeserías', 'y', 'techumbres', 'en', 'Zaragoza', 'y', 'Galicia.'],
+          wrong: [7, 20],
+          why: 'El arte mudéjar de Aragón une la tradición constructiva <b>islámica</b> (no griega) con la cristiana, y tiene sus grandes focos en <b>Teruel</b>, Zaragoza, Calatayud o Tobed (no en Galicia).'
+        },
+        {
+          t: 'match',
+          q: 'Une cada grupo de población de la España medieval con su descripción correcta.',
+          pairs: [
+            ['Mudéjares', 'Musulmanes que vivían en territorio cristiano'],
+            ['Mozárabes', 'Cristianos que vivían en territorio de Al-Ándalus'],
+            ['Judíos', 'Comunidad que habitaba en barrios llamados juderías']
+          ],
+          why: 'Estos tres nombres identifican a los grupos culturales y religiosos que convivieron en los reinos cristianos y en Al-Ándalus.'
+        },
+        {
+          t: 'order',
+          q: 'Ordena cronológicamente estos estilos artísticos presentes en la península ibérica durante la Edad Media.',
+          items: [
+            'Arte visigodo en Hispania',
+            'Arte califal de Al-Ándalus',
+            'Arte románico en el Pirineo aragonés',
+            'Arte gótico en las grandes catedrales'
+          ],
+          why: 'Tras el arte visigodo y el arte califal de Al-Ándalus (siglo X), se difundieron el arte románico (siglos XI-XII) y el arte gótico (siglos XIII-XV).'
+        },
+        {
+          t: 'choice',
+          q: '¿En qué catedral aragonesa destaca la decoración escultórica llamada «ajedrezado jaqués»?',
+          o: [
+            'La catedral de Jaca',
+            'La catedral de Huesca',
+            'La basílica del Pilar',
+            'La catedral de Teruel'
+          ],
+          a: 0,
+          why: 'La catedral de Jaca (siglo XI, estilo románico) difundió este motivo decorativo en piedra por todo el Camino de Santiago aragonés.'
+        },
+        {
+          t: 'num',
+          q: '¿Cuántas grandes culturas religiosas convivieron en la península ibérica durante la Edad Media?',
+          a: 3,
+          u: 'culturas',
+          why: 'Se habla de la «España de las tres culturas» por la convivencia, entre intercambios y conflictos, de cristianos, musulmanes y judíos.'
+        },
+        {
+          t: 'choice',
+          q: '¿Cuál fue una de las funciones culturales más importantes de monasterios medievales como San Juan de la Peña?',
+          o: [
+            'Conservar y copiar a mano libros y documentos antiguos en forma de códices',
+            'Acuñar la moneda del reino y organizar las ferias marítimas',
+            'Dirigir las asociaciones gremiales de herreros y zapateros de las ciudades',
+            'Cobrar los portazgos de los puertos de montaña y dirigir las Cortes'
+          ],
+          a: 0,
+          why: 'En los escritorios de los monasterios, los monjes copiaron e ilustraron manuscritos (códices) a mano —siglos antes de inventarse la imprenta— que salvaron gran parte del saber de la Antigüedad.'
+        }
+      ]
+    }
+  ]
+});
+
+})();
+/* ---- m48.js ---- */
+(function(){
+Adv.register(48, {
+  stations: [
+    {
+      title: 'Reyes Católicos, 1492 y Renacimiento',
+      intro: [
+        { i: '👑', h: 'Los Reyes Católicos y la unión dinástica', p: 'El matrimonio entre <b>Isabel I de Castilla</b> y <b>Fernando II de Aragón</b> unió las dos coronas bajo unos mismos reyes, aunque cada territorio conservó sus propias <b>leyes, Cortes, fueros y monedas</b>. Los <b>Reyes Católicos</b> reforzaron la autoridad real y en <b>enero de 1492</b> conquistaron el último reino musulmán de la península: el <b>Reino nazarí de Granada</b>.' },
+        { i: '⛵', h: '1492: Colón llega a América y nace la Edad Moderna', p: 'Con el apoyo de los Reyes Católicos, el navegante <b>Cristóbal Colón</b> partió con dos carabelas (la Pinta y la Niña) y una nao (la Santa María) buscando una ruta occidental hacia Asia. El <b>12 de octubre de 1492</b> llegó a América, hecho que marca en España el inicio de la <b>Edad Moderna</b> (1492–1789).' },
+        { i: '🖨️', h: 'La imprenta, el Humanismo y el Renacimiento', p: 'Hacia mediados del siglo XV, el alemán <b>Johannes Gutenberg</b> inventó en Europa la <b>imprenta de tipos móviles</b>, que abarató y multiplicó los libros. Esto impulsó el <b>Humanismo</b> (centrado en la razón y el ser humano) y el <b>Renacimiento</b>, estilo artístico nacido en <b>Italia</b> e inspirado en Grecia y Roma con genios como <b>Leonardo da Vinci</b> o <b>Miguel Ángel</b>, y en Aragón la <b>Lonja de Zaragoza</b>.' }
+      ],
+      ex: [
+        { t: 'choice', q: '¿Qué significó la «unión dinástica» entre Isabel I de Castilla y Fernando II de Aragón?', o: ['Compartieron los mismos reyes, pero cada corona conservó sus leyes, Cortes y monedas', 'Aragón desapareció al instante y adoptó todas las leyes castellanas', 'Ambos reinos se unieron con Francia bajo un único parlamento', 'Cada reino conservó su independencia, pero con un único ejército y una sola moneda'], a: 0, why: 'La unión dinástica de los Reyes Católicos significó tener una misma pareja reinante, manteniendo cada reino sus instituciones, fueros y fronteras interiores.' },
+        { t: 'num', q: '¿En qué año tomaron los Reyes Católicos el Reino de Granada y llegó la expedición de Cristóbal Colón a América?', a: 1492, why: 'El año <b>1492</b> concentra el fin del Reino nazarí de Granada (enero) y la llegada de Colón a América (12 de octubre), marcando el inicio de la Edad Moderna.' },
+        { t: 'order', q: 'Ordena cronológicamente estos acontecimientos del inicio de la Edad Moderna.', items: ['Invención de la imprenta de tipos móviles por Gutenberg', 'Matrimonio de Isabel de Castilla y Fernando de Aragón', 'Toma de Granada (comienzos de ese año)', 'Llegada de Colón a América (meses después)'], why: 'La imprenta nació hacia 1450; Isabel y Fernando se casaron en 1469; y en 1492 culminó la conquista de Granada en enero y Colón llegó a América en octubre.' },
+        { t: 'match', q: 'Une cada personaje histórico de los siglos XV y XVI con su aportación.', pairs: [['Isabel y Fernando', 'Unión dinástica de Castilla y Aragón'], ['Cristóbal Colón', 'Navegante que dirigió la expedición desde Castilla hasta América'], ['Johannes Gutenberg', 'Imprenta europea de tipos móviles'], ['Leonardo da Vinci', 'Pintor, anatomista e inventor del Renacimiento italiano']], why: 'Estos cuatro nombres impulsaron los cambios políticos, geográficos, tecnológicos y artísticos que abrieron la Edad Moderna.' },
+        { t: 'sort', q: 'Clasifica estos rasgos según pertenezcan a la Edad Media o al Humanismo y el Renacimiento.', cats: ['Edad Media', 'Humanismo y Renacimiento'], items: [{ x: 'Teocentrismo: Dios como único centro de la cultura', c: 0 }, { x: 'Copia lenta y manual de libros en los monasterios', c: 0 }, { x: 'Arte románico y arte gótico', c: 0 }, { x: 'Antropocentrismo: valor del ser humano y de la razón', c: 1 }, { x: 'Difusión rápida del saber gracias a la imprenta', c: 1 }, { x: 'Uso de la perspectiva y la proporción en pintura y escultura', c: 1 }], why: 'Frente al mundo medieval, el Humanismo y el Renacimiento situaron al ser humano en el centro, aplicaron la perspectiva y difundieron ideas mediante la imprenta.' },
+        { t: 'tf', q: 'La imprenta de tipos móviles de Gutenberg permitió multiplicar la producción de libros y difundir con rapidez las ideas humanistas.', a: true, why: 'Al reutilizar letras metálicas móviles, se pudieron imprimir cientos de ejemplares mucho más rápido y barato que copiándolos a mano.' },
+        { t: 'tf', q: 'Tras la conquista del Reino de Granada por los Reyes Católicos, todavía quedaron varios reinos musulmanes independientes en la península ibérica.', a: false, why: 'El Reino nazarí de Granada era el último reino musulmán de la península ibérica; tras su conquista ya no quedó ningún otro.' },
+        { t: 'choice', q: '¿Qué tres embarcaciones formaron la primera expedición de Cristóbal Colón hacia el oeste?', o: ['La nao Santa María y las carabelas Pinta y Niña', 'Tres galeras de guerra venecianas', 'Dos carracas venecianas y un bergantín', 'Dos galeones portugueses y una galera'], a: 0, why: 'Colón zarpó del puerto de Palos de la Frontera con dos carabelas ligeras (la Pinta y la Niña) y una nao mayor (la Santa María).' },
+        { t: 'tap', q: 'Caza las dos palabras equivocadas en esta oración sobre el Renacimiento y el Humanismo.', words: ['El', 'Renacimiento', 'nació', 'en', 'Alemania', 'y', 'el', 'Humanismo', 'rechazó', 'la', 'cultura', 'de', 'Grecia', 'y', 'Roma.'], wrong: [4, 8], why: 'El Renacimiento nació en <b>Italia</b> (ciudades como Florencia o Roma) y el Humanismo <b>recuperó</b> o admiró la cultura clásica grecorromana.' },
+        { t: 'choice', q: '¿Cuál era el objetivo inicial del primer viaje de Cristóbal Colón al navegar hacia el oeste por el océano Atlántico?', o: ['Encontrar una nueva ruta marítima hacia Asia y las islas de las especias', 'Cartografiar únicamente las islas Canarias y el archipiélago de las Azores', 'Abrir una ruta comercial directa con Inglaterra y los puertos de Flandes', 'Cruzar el Mediterráneo oriental hasta la ciudad de Constantinopla'], a: 0, why: 'Tras el bloqueo de las rutas por el Mediterráneo oriental, Colón buscó llegar a Asia navegando hacia occidente, sin saber que América estaba en medio.' },
+        { t: 'tf', q: 'La Lonja de Zaragoza, construida en el siglo XVI para reunir a los mercaderes, es una fortaleza románica de la Edad Media.', a: false, why: 'La Lonja de Zaragoza (1541–1551) no es medieval: es uno de los edificios civiles más destacados del <b>Renacimiento aragonés</b>, levantado en ladrillo en la Edad Moderna.' },
+        { t: 'match', q: 'Une cada figura destacada del Renacimiento y del Humanismo con su obra.', pairs: [['Antonio de Nebrija', 'Primera «Gramática de la lengua castellana»'], ['Miguel Ángel', 'Escultura del «David» y frescos de la Capilla Sixtina'], ['Rafael Sanzio', 'Pintor renacentista autor de «La escuela de Atenas»'], ['El Greco', 'Pintor en Toledo, autor de «El entierro del conde de Orgaz»']], why: 'El Renacimiento dejó obras universales en pintura, escultura y lengua tanto en Italia como en España.' }
+      ]
+    },
+    {
+      title: 'Los Austrias, crisis del XVII y Siglo de Oro',
+      intro: [
+        { i: '🌍', h: 'Carlos I, Felipe II y la vuelta al mundo', p: 'En el siglo XVI reinaron los primeros <b>Austrias</b>. <b>Carlos I</b> heredó un vasto imperio europeo y las primeras tierras americanas (que amplió durante su reinado). En esa etapa, <b>Magallanes</b> y <b>Juan Sebastián Elcano</b> completaron la <b>primera vuelta al mundo (1519–1522)</b>. Su hijo <b>Felipe II</b> fijó la capital en Madrid y sumó Portugal en <b>1580</b>, creando un imperio global.' },
+        { i: '📉', h: 'La crisis del siglo XVII y los validos', p: 'En el siglo XVII gobernaron los Austrias menores (<b>Felipe III</b>, <b>Felipe IV</b> y <b>Carlos II</b>), quienes dejaron el gobierno en manos de consejeros llamados <b>validos</b>. España sufrió graves <b>epidemias, malas cosechas, crisis económica y derrotas</b> militares que hicieron perder territorios en Europa y su supremacía.' },
+        { i: '🎭', h: 'El Siglo de Oro español: letras y pintura', p: 'Pese a la crisis política y económica, entre los siglos XVI y XVII España vivió el <b>Siglo de Oro</b> de sus artes. En literatura brillaron <b>Miguel de Cervantes</b> (<i>Don Quijote de la Mancha</i>, 1605), el dramaturgo <b>Lope de Vega</b> y los poetas <b>Quevedo</b> y <b>Góngora</b>. En pintura barroca destacó <b>Diego Velázquez</b> (<i>Las meninas</i>).' }
+      ],
+      ex: [
+        { t: 'choice', q: '¿Qué demostraron Fernando de Magallanes y Juan Sebastián Elcano con su expedición marítima de 1519 a 1522?', o: ['Completaron la primera vuelta al mundo por mar, comprobando en la práctica la esfericidad de la Tierra', 'Encontraron un canal natural que cruzaba Centroamérica sin rodear el continente', 'Llegaron a Japón navegando directamente por el polo Norte', 'Comprobaron que América y Asia formaban un único continente sin océano entre medias'], a: 0, why: 'Magallanes inició la expedición en 1519 y, tras su muerte en Filipinas, el marino vasco Juan Sebastián Elcano completó la circunnavegación en 1522.' },
+        { t: 'sort', q: 'Clasifica cada hecho según corresponda al siglo XVI (Carlos I y Felipe II) o al siglo XVII (Austrias menores).', cats: ['Siglo XVI (Carlos I y Felipe II)', 'Siglo XVII (Austrias menores)'], items: [{ x: 'Primera vuelta al mundo de Magallanes y Elcano', c: 0 }, { x: 'Construcción de El Escorial y triunfo en Lepanto', c: 0 }, { x: 'Vasto imperio de Carlos I en Europa y expansión por América', c: 0 }, { x: 'Pérdida de Portugal y derrotas militares en Europa', c: 1 }, { x: 'Revueltas internas y debilitamiento exterior de la monarquía', c: 1 }, { x: 'Reinados de Felipe III, Felipe IV y Carlos II hasta el año 1700', c: 1 }], why: 'El siglo XVI fue la época de mayor poder imperial con Carlos I y Felipe II; el siglo XVII estuvo marcado por los Austrias menores, las revueltas internas, las derrotas militares y las pérdidas territoriales.' },
+        { t: 'match', q: 'Une cada figura genial del Siglo de Oro español con su obra o especialidad.', pairs: [['Miguel de Cervantes', 'Autor de «Don Quijote de la Mancha»'], ['Diego Velázquez', 'Pintor barroco en la corte, autor de «Las meninas»'], ['Lope de Vega', 'Gran dramaturgo creador de la comedia nueva («Fuenteovejuna»)'], ['Quevedo y Góngora', 'Maestros de la poesía barroca española']], why: 'Aunque el siglo XVII fue duro económica y políticamente, literatura y arte alcanzaron cumbres universales en el llamado Siglo de Oro.' },
+        { t: 'num', q: '¿En qué año se publicó la primera parte de «Don Quijote de la Mancha», de Miguel de Cervantes?', a: 1605, why: 'La primera parte de «El ingenioso hidalgo don Quijote de la Mancha» se publicó en <b>1605</b>, y la segunda parte salió en 1615.' },
+        { t: 'tf', q: 'En la primera vuelta al mundo, la nao Victoria comandada por Juan Sebastián Elcano regresó a España rodeando el sur de África por el océano Índico.', a: true, why: 'De las cinco naves que partieron con Magallanes en 1519, solo la nao Victoria completó el viaje en 1522 al mando de Elcano cruzando el Índico y rodeando África.' },
+        { t: 'tf', q: 'Durante todo el siglo XVII, el Imperio español disfrutó de su mayor paz, abundancia económica y crecimiento de la población.', a: false, why: 'El siglo XVII sufrió una profunda crisis: guerras continuas, malas cosechas, epidemias de peste, ruina agrícola y endeudamiento de la hacienda real.' },
+        { t: 'order', q: 'Ordena cronológicamente estos hechos de la etapa de los Austrias en España.', items: ['Carlos I comienza a reinar en España', 'Primera circunnavegación completa de la Tierra', 'Victoria cristiana en la batalla de Lepanto', 'Cervantes publica el «Quijote» y Velázquez pinta «Las meninas»'], why: 'Carlos I inició la dinastía en 1516; en su reinado terminó la vuelta al mundo (1522); bajo Felipe II llegó el triunfo de Lepanto (1571); y el XVII trajo el esplendor del Siglo de Oro.' },
+        { t: 'choice', q: '¿Qué era un «valido» en la corte española del siglo XVII?', o: ['Un hombre de máxima confianza del rey que asumía de hecho las tareas de gobierno', 'Un tipo de moneda de plata traída desde México', 'El capitán que mandaba los barcos hacia las islas Filipinas', 'Un artista encargado de tallar escudos de madera'], a: 0, why: 'Los Austrias menores dejaron el gobierno diario en manos de validos como el duque de Lerma (con Felipe III) o el conde-duque de Olivares (con Felipe IV).' },
+        { t: 'tap', q: 'Caza las dos palabras equivocadas en esta oración sobre los Austrias del siglo XVI.', words: ['En', 'el', 'siglo', 'XVI,', 'Felipe', 'II,', 'hijo', 'de', 'Carlos', 'I,', 'fijó', 'la', 'capital', 'en', 'Barcelona', 'y', 'sumó', 'Francia', 'en', '1580.'], wrong: [14, 17], why: 'Felipe II, hijo de Carlos I, fijó la capital en <b>Madrid</b> (no en Barcelona) y sumó <b>Portugal</b> en 1580 (no Francia).' },
+        { t: 'choice', q: '¿Por qué llamamos «Siglo de Oro» al periodo artístico y literario de los siglos XVI y XVII en España?', o: ['Por la extraordinaria calidad e influencia universal de sus escritores, dramaturgos y pintores', 'Porque fue la etapa de mayor paz militar y riqueza agrícola del siglo XVII', 'Porque el rey premiaba todas las obras de teatro con monedas de oro', 'Porque fue la época en que no existió ningún conflicto ni epidemia'], a: 0, why: 'El talento de autores como Cervantes, Lope de Vega, Calderón, Quevedo, Góngora y pintores como Velázquez o Murillo convirtió esa etapa en una edad dorada cultural.' },
+        { t: 'tf', q: 'En el cuadro «Las meninas», Diego Velázquez pintó a la infanta Margarita junto a sus damas y se retrató a sí mismo frente a un gran lienzo.', a: true, why: '«Las meninas» (1656) es una obra maestra del Barroco por su dominio de la luz, la perspectiva y la inclusión del propio Velázquez en la escena.' },
+        { t: 'match', q: 'Une cada monarca de los Austrias con un hecho destacado de su reinado.', pairs: [['Carlos I', 'Fue emperador del Sacro Imperio (Carlos V) y abdicó en 1556'], ['Felipe II', 'Imperio global con Portugal y derrota de la Armada Invencible'], ['Felipe IV', 'Rey del siglo XVII que gobernó con el conde-duque de Olivares'], ['Carlos II', 'Último Austria; su muerte sin hijos causó la Guerra de Sucesión']], why: 'Los cinco reyes de la casa de Austria gobernaron España durante casi dos siglos, entre 1516 y 1700.' }
+      ]
+    },
+    {
+      title: 'Los Borbones, Nueva Planta, Ilustración y Goya',
+      intro: [
+        { i: '⚜️', h: 'Guerra de Sucesión, Borbones y Nueva Planta', p: 'Al morir <b>Carlos II</b> sin hijos en <b>1700</b> estalló la <b>Guerra de Sucesión</b> (1701–1714) entre <b>Felipe de Borbón</b> (apoyado por Castilla) y el <b>archiduque Carlos</b> (apoyado por la Corona de Aragón). Venció <b>Felipe V</b>, reconocido en el <b>Tratado de Utrecht (1713)</b>; con el <b>Decreto de Nueva Planta (1707)</b> abolió los fueros políticos aragoneses e impuso el <b>centralismo</b>.' },
+        { i: '💡', h: 'La Ilustración y el reinado de Carlos III', p: 'En el siglo XVIII triunfó la <b>Ilustración</b>, que defendía la <b>razón, la ciencia y la educación</b> para lograr el progreso. Reyes como <b>Carlos III</b> practicaron el <b>despotismo ilustrado</b> («todo para el pueblo, pero sin el pueblo»): impulsaron carreteras, escuelas, sociedades científicas y obras como el <b>Canal Imperial de Aragón</b>.' },
+        { i: '🎨', h: 'Francisco de Goya en el siglo XVIII', p: 'El genial pintor aragonés <b>Francisco de Goya</b> nació en <b>Fuendetodos</b> (Zaragoza) en <b>1746</b>. Pintó bóvedas en la <b>Basílica del Pilar</b>, diseñó alegres <b>cartones para tapices</b> sobre costumbres populares (como <i>El quitasol</i> o <i>La gallina ciega</i>), fue nombrado <b>pintor de cámara</b> del rey y grabó críticas ilustradas como <i>Los caprichos</i>.' }
+      ],
+      ex: [
+        { t: 'choice', q: '¿Qué nueva dinastía llegó al trono español con Felipe V tras la Guerra de Sucesión?', o: ['Los Borbones', 'Los Austrias', 'Los visigodos', 'Los almohades'], a: 0, why: 'Felipe V, nieto del rey francés Luis XIV, inauguró la dinastía de los Borbones en España al comienzo del siglo XVIII.' },
+        { t: 'num', q: '¿En qué año promulgó Felipe V el Decreto de Nueva Planta para el Reino de Aragón?', a: 1707, why: 'Tras la batalla de Almansa, Felipe V promulgó el 29 de junio de <b>1707</b> el Decreto de Nueva Planta para los reinos de Aragón y Valencia.' },
+        { t: 'choice', q: '¿Qué consecuencias tuvo el Decreto de Nueva Planta para Aragón?', o: ['Suprimió las Cortes, la Diputación y el Justicia de Aragón, implantando el centralismo castellano', 'Amplió las competencias de las Cortes de Aragón y creó aduanas interiores', 'Mantuvo intactos los fueros políticos aragoneses pero trasladó la capital a Valencia', 'Dividió Aragón en tres repúblicas independientes bajo protección austriaca'], a: 0, why: 'Los Decretos de Nueva Planta acabaron con las instituciones de gobierno propias de la Corona de Aragón para unificar el Estado bajo la autoridad central.' },
+        { t: 'match', q: 'Une cada protagonista, tratado o medida de la Guerra de Sucesión con su papel.', pairs: [['Felipe V', 'Candidato francés apoyado por Castilla que conservó el trono'], ['Archiduque Carlos de Austria', 'Pretendiente austriaco derrotado en la guerra'], ['Tratado de Utrecht', 'Puso fin a la guerra internacional y cedió Gibraltar y Menorca'], ['Decretos de Nueva Planta', 'Reforma jurídico-administrativa de Felipe V en la Corona de Aragón']], why: 'La Guerra de Sucesión cambió la dinastía reinante, el mapa territorial de España en Europa y la organización interna de la Corona de Aragón.' },
+        { t: 'tf', q: 'Durante la Guerra de Sucesión española, la Corona de Aragón apoyó al archiduque Carlos porque temía perder sus fueros bajo el modelo centralista francés.', a: true, why: 'Aragón, Cataluña, Valencia y Mallorca respaldaron al archiduque Carlos para defender su sistema pactista y sus fueros propios.' },
+        { t: 'tf', q: 'Los pensadores de la Ilustración en el siglo XVIII rechazaban el avance científico y defendían prohibir la educación pública.', a: false, why: 'La Ilustración («Siglo de las Luces») defendió justo lo contrario: usar la razón, la ciencia y la educación para combatir la ignorancia y mejorar la vida.' },
+        { t: 'sort', q: 'Clasifica estos rasgos según correspondan a los Decretos de Nueva Planta o al movimiento de la Ilustración.', cats: ['Decretos de Nueva Planta', 'La Ilustración (siglo XVIII)'], items: [{ x: 'Desaparición de los fueros políticos propios de Aragón', c: 0 }, { x: 'Unificación del sistema fiscal y uso del castellano en los tribunales', c: 0 }, { x: 'Eliminación de las aduanas interiores entre Castilla y Aragón', c: 0 }, { x: 'Confianza en la razón, la ciencia y la educación para progresar', c: 1 }, { x: 'Creación de Sociedades Económicas de Amigos del País', c: 1 }, { x: 'Impulso de obras útiles como el Canal Imperial de Aragón', c: 1 }], why: 'Felipe V impuso la centralización con los Decretos de Nueva Planta a inicios del siglo, mientras la Ilustración promovió reformas científicas y económicas.' },
+        { t: 'order', q: 'Ordena cronológicamente estos acontecimientos del siglo XVIII en España y Aragón.', items: ['Muerte de Carlos II e inicio de la Guerra de Sucesión', 'Decreto de Nueva Planta de Felipe V para Aragón', 'Nacimiento de Francisco de Goya en Aragón', 'Reinado reformista e ilustrado de Carlos III'], why: 'La guerra comenzó al empezar el siglo; en 1707 llegó la Nueva Planta a Aragón; Goya nació en 1746; y Carlos III reinó desde 1759.' },
+        { t: 'choice', q: '¿Qué quería decir el lema «todo para el pueblo, pero sin el pueblo» del despotismo ilustrado de Carlos III?', o: ['El rey impulsaba reformas para modernizar el país, pero manteniendo su poder absoluto sin voto ciudadano', 'Todos los ciudadanos votaban cada ley en asambleas mensuales', 'El monarca renunciaba al trono para proclamar una república', 'El rey compartía el poder legislativo con un parlamento elegido por sufragio universal'], a: 0, why: 'El despotismo ilustrado buscaba el progreso material y educativo, pero sin ceder soberanía ni derechos políticos a los súbditos.' },
+        { t: 'tap', q: 'Caza las dos palabras equivocadas sobre la trayectoria de Francisco de Goya en el siglo XVIII.', words: ['Francisco', 'de', 'Goya', 'nació', 'en', 'Toledo', 'en', '1746', 'y', 'diseñó', 'cartones', 'para', 'monedas', 'antes', 'de', 'ser', 'pintor', 'de', 'cámara.'], wrong: [5, 12], why: 'Francisco de Goya nació en el municipio aragonés de <b>Fuendetodos</b> (Zaragoza) y diseñó alegres cartones para <b>tapices</b> en Madrid.' },
+        { t: 'num', q: '¿En qué año se firmó el Tratado de Utrecht, que puso fin a la dimensión internacional de la Guerra de Sucesión española?', a: 1713, why: 'El <b>Tratado de Utrecht</b> se firmó en <b>1713</b>: reconoció a Felipe V como rey de España y cedió Gibraltar, Menorca y territorios en Europa a otras potencias.' },
+        { t: 'choice', q: '¿Qué conjunto de obras realizó Francisco de Goya durante el siglo XVIII antes de la guerra contra Napoleón?', o: ['Pinturas murales en el Pilar, escenas costumbristas para la corte y los grabados de «Los caprichos»', 'Esculturas en mármol para fuentes mitológicas de los jardines italianos', 'Retratos barrocos de Felipe IV y escenas mitológicas en la corte de los Austrias', 'Planos neoclásicos de palacios reales y tratados de arquitectura militar'], a: 0, why: 'En el siglo XVIII Goya pintó en Zaragoza (el Pilar, Aula Dei), trabajó al servicio de la corte como pintor de cámara y grabó «Los caprichos» (1799).' }
+      ]
+    }
+  ]
+});
+
+})();
+/* ---- m49.js ---- */
+(function(){
+Adv.register(49, {
+  stations: [
+    {
+      title: 'Educación vial y movilidad segura',
+      intro: [
+        { i: '🚶', h: 'Peatones y pasajeros responsables', p: 'Como <b>peatones</b>, debemos caminar por la acera, mirar a ambos lados antes de cruzar por el <b>paso de peatones</b> y evitar distracciones con el móvil o auriculares; en carreteras sin acera se va por la <b>izquierda</b> para ver los vehículos de frente. En coche, el <b>cinturón</b> es obligatorio siempre y hasta los <b>135 cm</b> hay que usar sillita homologada.' },
+        { i: '🚲', h: 'Normas para bicicletas y patinetes (VMP)', p: 'La bici y el patinete eléctrico (<b>VMP</b>) son vehículos: no deben circular por las aceras ni con auriculares. En bici, el <b>casco</b> es obligatorio para menores de <b>16 años</b> en toda vía; de noche hacen falta <b>luz blanca delante y roja detrás</b>. En patinete eléctrico (VMP) la edad mínima legal en España es de <b>15 años</b>, el <b>casco</b> es obligatorio, solo viaja <b>una persona</b> y nunca por aceras ni autopistas.' },
+        { i: '🚸', h: 'Formas y colores de las señales de tráfico', p: 'Las señales verticales hablan por su forma y color:<br>• <b>Triángulo con borde rojo</b>: advierte de un <b>peligro</b>.<br>• <b>Círculo con borde rojo</b>: indica una <b>prohibición</b>.<br>• <b>Círculo de fondo azul</b>: señala una <b>obligación</b>.<br>• <b>Cuadrado o rectángulo</b> (azul, blanco o verde): ofrece <b>indicación o información</b>.' }
+      ],
+      ex: [
+        { t: 'match', q: 'Une la forma y el color de cada señal vertical de tráfico con el tipo de mensaje que transmite.', pairs: [['Triángulo con borde rojo', 'Señal de peligro o advertencia'], ['Círculo con borde rojo', 'Señal de prohibición'], ['Círculo de fondo azul', 'Señal de obligación'], ['Cuadrado o rectángulo azul', 'Señal de indicación o información']], why: 'Reconocer la forma y el color de las señales permite interpretarlas de un vistazo aunque todavía no leas sus símbolos.' },
+        { t: 'num', q: 'En España, el casco en bicicleta es obligatorio en cualquier vía (ciudad y carretera) para todos los menores de… ¿cuántos años?', a: 16, u: 'años', why: 'La normativa española exige el uso obligatorio del casco a todos los menores de <b>16 años</b> en cualquier vía, y a todas las edades en carretera.' },
+        { t: 'num', q: '¿Hasta qué estatura máxima (en centímetros) es obligatorio que un menor de edad viaje en coche con un sistema de retención infantil homologado?', a: 135, u: 'cm', why: 'Los menores de estatura igual o inferior a <b>135 cm</b> deben usar un sistema de retención infantil adaptado (y se recomienda seguir usándolo hasta los 150 cm).' },
+        { t: 'choice', q: 'Si caminas por una carretera fuera de poblado que no tiene acera ni zona peatonal, ¿por qué lado debes ir como norma general?', o: ['Por el arcén o borde izquierdo, de frente a los vehículos que se acercan', 'Por el centro exacto de la calzada para ocupar más espacio', 'Por el borde derecho, dando la espalda a los coches que llegan detrás', 'Cambiando continuamente de un lado a otro'], a: 0, why: 'Caminar por la izquierda fuera de poblado te permite ver llegar de cara a los vehículos y reaccionar a tiempo.' },
+        { t: 'sort', q: 'Clasifica estas acciones en bicicleta o patinete eléctrico (VMP) según sean seguras o estén prohibidas.', cats: ['Conducta segura y permitida', 'Conducta prohibida o peligrosa'], items: [{ x: 'Señalizar los giros con el brazo antes de cambiar de dirección', c: 0 }, { x: 'Llevar prenda reflectante fuera de poblado cuando hay poca luz', c: 0 }, { x: 'Usar casco en VMP cumpliendo la edad mínima de 15 años', c: 0 }, { x: 'Soltarse de manos del manillar mientras se circula', c: 1 }, { x: 'Agarrarse a un coche o autobús en marcha', c: 1 }, { x: 'Usar auriculares o mirar el móvil mientras se conduce', c: 1 }], why: 'En bici o VMP hay que señalizar los giros, hacerse visible con reflectantes, cumplir la edad mínima y llevar casco; soltar el manillar, remolcarse o usar el móvil o auriculares resulta muy peligroso.' },
+        { t: 'tf', q: 'Aunque el semáforo para peatones esté en verde, siempre debemos comprobar que los vehículos se han detenido por completo antes de cruzar.', a: true, why: 'Un conductor podría distraerse o no frenar a tiempo; mirar antes de bajar a la calzada evita atropellos.' },
+        { t: 'tf', q: 'Si el trayecto en coche es corto y vas sentado en los asientos traseros, no hace falta abrocharse el cinturón de seguridad.', a: false, why: 'El cinturón es obligatorio en todos los asientos y en cualquier desplazamiento, pues muchos accidentes ocurren en trayectos cortos cercanos a casa.' },
+        { t: 'order', q: 'Ordena los pasos recomendados para cruzar una calle por un paso de peatones sin semáforo.', items: ['Detenerse en la acera junto al bordillo sin invadir la calzada', 'Mirar a la izquierda, luego a la derecha y de nuevo a la izquierda', 'Esperar a que los coches se detengan por completo y nos vean', 'Cruzar en línea recta con atención y sin mirar el teléfono móvil'], why: 'Parar, mirar a ambos lados, confirmar que los conductores ceden el paso y cruzar sin distracciones garantiza un cruce seguro.' },
+        { t: 'choice', q: 'Cuando circulas en bicicleta y llegas a un paso de peatones sin carril bici pintado, ¿cómo debes cruzar?', o: ['Bajando de la bicicleta y cruzando a pie empujándola', 'Cruzando montado en la bicicleta, pues tiene prioridad automática sobre los coches', 'Bajando solo si el semáforo está en rojo, pero montado si está en verde', 'Circulando en paralelo con peatones por la acera hasta el otro lado'], a: 0, why: 'Para disfrutar de la prioridad del peatón en un paso de cebra convencional debes descender de la bicicleta y cruzar caminando.' },
+        { t: 'tap', q: 'Caza las dos palabras equivocadas en esta norma sobre la circulación en bicicleta.', words: ['Al', 'circular', 'en', 'bicicleta', 'de', 'noche,', 'debes', 'llevar', 'luz', 'verde', 'delante', 'y', 'circular', 'por', 'la', 'acera.'], wrong: [9, 15], why: 'De noche las bicicletas deben llevar luz <b>blanca</b> delante (y roja detrás), y circular por el carril bici o la <b>calzada</b>, nunca por la acera.' },
+        { t: 'choice', q: 'Ves una señal vertical redonda con fondo azul y el dibujo blanco de una bicicleta. ¿Qué significa?', o: ['Vía reservada y obligatoria para ciclos', 'Obligación de bajar de la bicicleta y cruzar caminando', 'Carril compartido obligatorio solo para peatones', 'Peligro por cruce frecuente de ciclistas'], a: 0, why: 'Las señales circulares de fondo azul indican obligación; con una bicicleta blanca señalan una vía obligatoria para ciclos.' },
+        { t: 'tf', q: 'Los patinetes eléctricos (VMP) tienen prohibido circular por las aceras, las zonas peatonales, las autopistas y las autovías.', a: true, why: 'Para proteger a los peatones y a los propios usuarios de VMP, solo pueden circular por vías urbanas autorizadas o carriles habilitados.' }
+      ]
+    },
+    {
+      title: 'Derechos, igualdad y convivencia pacífica',
+      intro: [
+        { i: '🕊️', h: 'Derechos humanos y Derechos de la Infancia', p: 'La <b>Declaración Universal de los Derechos Humanos (1948)</b> reconoce la dignidad e igualdad de todas las personas. Además, la <b>Convención sobre los Derechos del Niño (1989)</b>, aprobada por la <b>ONU</b> y promovida por organismos como <b>UNICEF</b>, garantiza a los menores de 18 años el derecho a la salud, la <b>educación</b>, el <b>juego</b>, la protección y a ser escuchados, y rechaza el <b>trabajo infantil</b>.' },
+        { i: '🤝', h: 'Igualdad y respeto a toda diversidad', p: 'La <b>igualdad efectiva entre mujeres y hombres</b> implica las mismas oportunidades y <b>corresponsabilidad</b> en las tareas de casa y los cuidados, rechazando estereotipos. También debemos respetar la <b>diversidad cultural y funcional</b>, facilitando que todas las personas —con cualquier origen o capacidad— se sientan incluidas.' },
+        { i: '💬', h: 'Frente al acoso escolar: empatía y mediación', p: 'El <b>acoso escolar (<i>bullying</i>)</b> es un maltrato <b>intencionado y repetido</b> en el tiempo (también en internet o <b>ciberacoso</b>). Quien lo observa no debe reírse ni callar: hay que apoyar a la víctima y <b>pedir ayuda</b> a un adulto. Ante conflictos cotidianos, la <b>escucha activa</b>, la empatía y la <b>mediación</b> logran acuerdos justos.' }
+      ],
+      ex: [
+        { t: 'num', q: '¿En qué año aprobó la ONU la Convención sobre los Derechos del Niño, celebrada cada 20 de noviembre?', a: 1989, why: 'La Convención sobre los Derechos del Niño se aprobó el 20 de noviembre de <b>1989</b> y es el tratado de derechos humanos más ratificado del mundo.' },
+        { t: 'choice', q: '¿Qué agencia de las Naciones Unidas se dedica en todo el mundo a defender y promover los derechos de la infancia?', o: ['UNICEF', 'UNESCO', 'OMS', 'FAO'], a: 0, why: 'UNICEF (Fondo de las Naciones Unidas para la Infancia) defiende los derechos de niñas y niños; la UNESCO trata educación y cultura, la OMS la salud y la FAO la alimentación.' },
+        { t: 'sort', q: 'Clasifica estas situaciones según favorezcan la igualdad y la inclusión o muestren discriminación.', cats: ['Igualdad e inclusión', 'Discriminación o estereotipo'], items: [{ x: 'Repartir las tareas domésticas entre todas las personas de la casa', c: 0 }, { x: 'Colocar rampas y pictogramas para compañeros con diversidad funcional', c: 0 }, { x: 'Valorar y aprender costumbres de compañeros de otros países', c: 0 }, { x: 'Decir que una profesión o deporte es «solo para chicos o chicas»', c: 1 }, { x: 'Burlarse del acento o de la forma de vestir de una compañera', c: 1 }, { x: 'Apartar de un juego en el patio a alguien por su discapacidad', c: 1 }], why: 'La igualdad real requiere eliminar prejuicios de género, respetar todas las culturas y garantizar accesibilidad e inclusión para todas las capacidades.' },
+        { t: 'tf', q: 'El acoso escolar (<i>bullying</i>) se distingue de una discusión puntual porque supone un daño intencionado y repetido hacia la misma persona.', a: true, why: 'Para hablar de acoso escolar debe haber intención de dañar, repetición en el tiempo y desigualdad de poder entre quien acosa y quien lo sufre.' },
+        { t: 'tf', q: 'Si ves que insultan o dejan de lado a un compañero todos los días en el patio, lo mejor es reírte y no contárselo a ningún adulto.', a: false, why: 'El silencio y las risas fortalecen al acosador; apoyar a quien sufre y avisar al profesorado o a las familias es fundamental para detener el acoso.' },
+        { t: 'match', q: 'Une cada habilidad o valor para la convivencia pacífica con su significado.', pairs: [['Empatía', 'Ponerse en el lugar de otra persona y comprender sus emociones'], ['Escucha activa', 'Atender de verdad a quien habla sin interrumpir ni juzgar'], ['Tolerancia', 'Respetar ideas, costumbres y formas de ser distintas a las propias'], ['Asertividad', 'Expresar opiniones y límites con calma, respeto y firmeza']], why: 'Practicar la empatía, la escucha activa, la tolerancia y la asertividad previene conflictos y mejora la convivencia en el aula.' },
+        { t: 'choice', q: '¿Cuál es el propósito de la mediación cuando dos compañeros tienen un conflicto en el centro escolar?', o: ['Facilitar que dialoguen con respeto y encuentren juntos una solución justa para ambos', 'Imponer automáticamente una sanción sin escuchar antes a los implicados', 'Separar a los dos compañeros sin buscar ningún acuerdo ni explicación', 'Pedir al resto de la clase que vote quién tiene toda la culpa'], a: 0, why: 'En la mediación nadie impone un castigo; una persona mediadora ayuda a escucharse y pactar una salida satisfactoria.' },
+        { t: 'order', q: 'Ordena los pasos adecuados para resolver pacíficamente un conflicto en el aula mediante el diálogo.', items: ['Parar la discusión y recuperar la calma sin gritar ni insultar', 'Expresar por turnos lo ocurrido y escuchar activamente a la otra parte', 'Proponer posibles soluciones entre todos sin culpar ni descalificar', 'Acordar una solución justa y comprometerse a cumplirla'], why: 'Calmarse, dialogar por turnos con escucha activa, proponer opciones y acordar una solución justa permite transformar el conflicto en aprendizaje.' },
+        { t: 'tap', q: 'Caza las dos palabras equivocadas sobre los derechos recogidos para la infancia.', words: ['La', 'Convención', 'sobre', 'los', 'Derechos', 'del', 'Niño', 'niega', 'el', 'derecho', 'a', 'la', 'educación', 'y', 'permite', 'el', 'trabajo', 'infantil.'], wrong: [7, 14], why: 'La Convención sobre los Derechos del Niño <b>garantiza</b> el derecho a la educación y al juego y <b>prohíbe</b> la explotación y el trabajo infantil.' },
+        { t: 'choice', q: '¿Qué significa la «corresponsabilidad» en las familias dentro de la igualdad entre mujeres y hombres?', o: ['Compartir por igual los cuidados, las decisiones y las tareas del hogar entre todos', 'Asignar las tareas domésticas a una sola persona según los roles tradicionales', 'Limitar la igualdad al trabajo fuera de casa sin repartir las tareas del hogar', 'Dejar todas las decisiones familiares únicamente en manos de la persona mayor'], a: 0, why: 'La corresponsabilidad reparte de forma equilibrada el tiempo y el esfuerzo de las tareas domésticas y familiares entre mujeres y hombres.' },
+        { t: 'tf', q: 'La Convención sobre los Derechos del Niño reconoce que niñas y niños tienen derecho a opinar y a ser escuchados en los asuntos que les afectan.', a: true, why: 'Escuchar la voz de la infancia en la familia, la escuela y el municipio es un derecho fundamental recogido en la Convención.' },
+        { t: 'choice', q: 'Un amigo comparte en un chat una foto ridiculizando a una compañera de clase. ¿Cómo debes actuar frente al ciberacoso?', o: ['No reenviar la foto, apoyar a la compañera y avisar a tu familia o al profesorado', 'Reenviar la imagen a más grupos para ganar popularidad', 'Guardarla sin decir nada para no meterte en problemas', 'Reenviarla solo a tu grupo cercano para comentarla en privado'], a: 0, why: 'El ciberacoso amplifica el daño en redes; cortar la difusión, acompañar a la víctima y pedir ayuda adulta frena la agresión.' }
+      ]
+    },
+    {
+      title: 'Participación, consumo justo y ODS 2030',
+      intro: [
+        { i: '🗳️', h: 'Participación ciudadana y pensamiento crítico', p: 'Participar es mejorar nuestra comunidad: en el colegio, eligiendo <b>delegados de aula</b> o aportando ideas en el <b>Consejo Escolar</b>; en el municipio, en <b>consejos infantiles</b>, asociaciones o voluntariado. Para decidir con criterio hace falta <b>pensamiento crítico</b>: contrastar datos, detectar bulos y analizar la publicidad.' },
+        { i: '🌱', h: 'Consumo responsable, huella ecológica y comercio justo', p: 'Antes de comprar debemos distinguir entre una <b>necesidad real</b> y un <b>deseo</b> pasajero. Todo producto deja una <b>huella ecológica</b> (recursos usados y residuos generados). Elegir <b>comercio justo</b> asegura precios y salarios dignos para los productores y respeto al entorno.' },
+        { i: '🌐', h: 'Los Objetivos de Desarrollo Sostenible (Agenda 2030)', p: 'En <b>2015</b>, los países de la ONU aprobaron la <b>Agenda 2030</b> con <b>17 Objetivos de Desarrollo Sostenible (ODS)</b> para erradicar la pobreza, proteger el planeta y lograr la paz y la igualdad antes del año <b>2030</b>. Incluyen educación de calidad (ODS 4), igualdad de género (ODS 5), acción por el clima (ODS 13) y paz, justicia e instituciones sólidas (ODS 16).' }
+      ],
+      ex: [
+        { t: 'num', q: '¿Cuántos Objetivos de Desarrollo Sostenible (ODS) forman la Agenda 2030 de las Naciones Unidas?', a: 17, u: 'objetivos', why: 'La Agenda 2030 reúne <b>17 objetivos</b> interconectados que abarcan bienestar social, economía sostenible y cuidado ambiental.' },
+        { t: 'num', q: '¿En qué año aprobaron los países de la ONU la Agenda 2030 y sus Objetivos de Desarrollo Sostenible?', a: 2015, why: 'La Agenda 2030 fue aprobada por la Asamblea General de la ONU en septiembre de <b>2015</b> con el horizonte puesto en 2030.' },
+        { t: 'choice', q: '¿Qué mide la «huella ecológica» de nuestro estilo de vida o de un producto?', o: ['La cantidad de recursos naturales empleados y los residuos o emisiones que genera sobre el planeta', 'El precio final que paga un consumidor por un producto en el comercio', 'El porcentaje de superficie agrícola dedicada a cultivos sin pesticidas', 'El presupuesto anual que dedica un municipio a recoger los residuos urbanos'], a: 0, why: 'La huella ecológica evalúa el impacto humano sobre los ecosistemas al producir lo que consumimos y absorber los desechos.' },
+        { t: 'match', q: 'Une cada concepto de ciudadanía responsable con su definición.', pairs: [['Delegado de aula', 'Portavoz elegido para trasladar las propuestas de su clase'], ['Consejo infantil', 'Órgano municipal donde niñas y niños proponen mejoras'], ['Voluntariado', 'Colaboración solidaria y desinteresada por el bien común'], ['Bulo o noticia falsa', 'Información engañosa difundida sin base real para confundir']], why: 'Participar como delegado o en un consejo infantil, hacer voluntariado y detectar bulos son pilares de una ciudadanía activa y crítica.' },
+        { t: 'sort', q: 'Clasifica estas actitudes según muestren participación ciudadana responsable o falta de compromiso cívico.', cats: ['Participación ciudadana activa', 'Falta de compromiso cívico'], items: [{ x: 'Llevar propuestas de mejora a la asamblea o consejo infantil', c: 0 }, { x: 'Participar en una campaña solidaria o de limpieza en el barrio', c: 0 }, { x: 'Comprobar en fuentes fiables una noticia antes de compartirla', c: 0 }, { x: 'Difundir un rumor falso por mensajería sin verificarlo', c: 1 }, { x: 'Estropear los bancos del parque pensando que «ya los arreglarán»', c: 1 }, { x: 'No participar en elecciones de clase porque «da todo igual»', c: 1 }], why: 'Una comunidad funciona mejor cuando todos participan en las decisiones, cuidan lo común y contrastan la información.' },
+        { t: 'tf', q: 'En el colegio, el alumnado también ejerce su participación eligiendo representantes de clase o haciendo propuestas de mejora.', a: true, why: 'Las asambleas de aula, los delegados y la participación estudiantil entrenan la vida democrática desde la escuela.' },
+        { t: 'tf', q: 'El comercio justo consiste en pagar lo menos posible a los agricultores para aumentar las ganancias de las grandes marcas.', a: false, why: 'El comercio justo asegura condiciones laborales seguras y precios justos a pequeños productores, prohibiendo la explotación infantil.' },
+        { t: 'order', q: 'Ordena los pasos para llevar a cabo un proyecto de participación ciudadana en el colegio o el barrio.', items: ['Detectar una necesidad o mejora común en el colegio o en el barrio', 'Debatir en grupo y redactar una propuesta concreta y viable', 'Presentar la propuesta ante la asamblea o el consejo infantil', 'Colaborar activamente en poner en marcha la mejora aprobada'], why: 'La participación ciudadana sigue un proceso democrático: identificar qué mejorar, pensar soluciones en grupo, proponerlas en los órganos de representación e implicarse para hacerlas realidad.' },
+        { t: 'choice', q: '¿Qué significa aplicar el «pensamiento crítico» ante la publicidad y las redes sociales?', o: ['Analizar las razones y comprobar los datos antes de aceptar o comprar algo', 'Bloquear o insultar a todas las personas que opinan diferente', 'Comprar automáticamente todo lo que aparece en anuncios llamativos', 'Creer cualquier mensaje que llegue reenviado muchas veces'], a: 0, why: 'El pensamiento crítico nos ayuda a tomar decisiones libres e informadas sin dejarnos manipular por bulos o anuncios engañosos.' },
+        { t: 'tap', q: 'Caza las dos palabras equivocadas en este resumen sobre los Objetivos de Desarrollo Sostenible.', words: ['La', 'Agenda', '2030', 'recoge', '50', 'Objetivos', 'de', 'Desarrollo', 'Sostenible', 'para', 'aumentar', 'la', 'pobreza', 'y', 'cuidar', 'el', 'planeta.'], wrong: [4, 10], why: 'La Agenda 2030 establece <b>17</b> Objetivos de Desarrollo Sostenible para <b>erradicar</b> la pobreza y proteger el planeta.' },
+        { t: 'match', q: 'Relaciona estos Objetivos de Desarrollo Sostenible (ODS) con la meta que persiguen.', pairs: [['ODS 4: Educación de calidad', 'Asegurar aprendizaje inclusivo para todas las personas'], ['ODS 5: Igualdad de género', 'Garantizar los mismos derechos a mujeres y niñas'], ['ODS 13: Acción por el clima', 'Frenar el cambio climático y reducir emisiones'], ['ODS 16: Paz, justicia e instituciones sólidas', 'Promover sociedades pacíficas, justas y sin violencia']], why: 'Cada ODS aborda un reto concreto de la humanidad, pero todos se apoyan entre sí para lograr un mundo sostenible.' },
+        { t: 'tf', q: 'La huella ecológica de una persona disminuye cuanto más plástico de un solo uso gasta y más aparatos tira sin reparar.', a: false, why: 'Todo lo contrario: derrochar plásticos y tirar objetos reparables aumenta la huella ecológica; reducir, reutilizar y reparar la disminuye.' }
+      ]
+    }
+  ]
+});
+
+})();

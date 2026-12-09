@@ -1,6 +1,6 @@
 # Guía para autores de misiones (Lara · Aventura / Biblioteca)
 
-Cada misión del Excel `Misiones6.xlsx` (40 en total) es un fichero `content_src/mNN.js` (NN = id con dos cifras: `m03.js`, `m27.js`).
+Cada misión del Excel `Misiones6.xlsx` (49 en total con las ampliaciones curriculares) es un fichero `content_src/mNN.js` (NN = id con dos cifras: `m03.js`, `m27.js`).
 Los metadatos (título, objetivo de aprendizaje, XP) están en `js/aventura/meta.js`: **lee el objetivo de tu misión y cúbrelo entero**.
 Ejemplos de referencia (léelos antes de escribir): `content_src/m01.js` (Lengua, sin generadores) y `content_src/m12.js` (Matemáticas, con generadores).
 
@@ -36,7 +36,7 @@ Adv.register(ID, {
 ## Reglas de calidad (OBLIGATORIAS)
 
 1. **Cero errores.** Incluye solo datos de los que estés 100 % seguro (fechas, cifras, nombres, reglas ortográficas, definiciones). Si dudas de una cifra o una fecha, NO la uses: pregunta por el concepto. Toda pregunta tiene **una única respuesta correcta indiscutible** y distractores plausibles pero claramente incorrectos. Nada de preguntas trampa ni de matices opinables.
-2. **Currículo de 6.º de Primaria (Aragón, Decreto 111/2022).** Vocabulario y dificultad para niñas de 11–12 años. Cuando el objetivo mencione Aragón (Moncayo, Ebro, Cortes, Justicia, Sitios de Zaragoza…), úsalo con precisión y solo en lo que sepas con certeza.
+2. **Currículo de 6.º de Primaria (Aragón, Orden ECD/1112/2022, modificada por Orden ECD/866/2024).** Vocabulario y dificultad para niñas de 11–12 años. Cuando el objetivo mencione Aragón (Moncayo, Ebro, Cortes, Justicia, Sitios de Zaragoza…), úsalo con precisión y solo en lo que sepas con certeza.
 3. **Sin repeticiones.** No preguntes dos veces lo mismo (ni con distinta redacción) dentro de una misión; el validador rechaza enunciados idénticos. Las tres estaciones deben cubrir partes distintas del objetivo.
 4. **Variedad.** Usa al menos 5 de los 7 tipos fijos cuando el tema lo permita, y reparte los tipos entre estaciones. No pongas solo `choice`.
 5. **Enseñar, no solo evaluar.** `why` (≥12 caracteres) explica **la regla o el motivo**, tanto si aciertan como si fallan («Porque…», con un ejemplo). Es la parte pedagógica más importante.
