@@ -1609,6 +1609,11 @@
 
         <!-- STATS -->
         <div id="screen-stats" class="screen">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.6rem; margin-bottom:0.8rem;">
+                <span style="font-size:0.82rem; opacity:0.7;">Resumen de práctica, habilidades y álbum de 6.º</span>
+                <button class="btn" id="btn-toggle-stats-weekly" style="padding:0.55rem 1.05rem; font-size:0.82rem; background:rgba(139,92,246,0.18); border:1px solid rgba(139,92,246,0.45);" onclick="app.toggleStatsWeeklyReport()">📊 Ver Informe Semanal Familiar</button>
+            </div>
+            <div id="stats-weekly-report-panel" style="display:none; margin-bottom:1.5rem;"></div>
             <!-- KPI Cards Row -->
             <div class="kpi-grid">
                 <div class="kpi-card">
@@ -1691,33 +1696,27 @@
                 <div class="glass-card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; padding:1.2rem 1.8rem;">
                     <div>
                         <h2 style="font-size:1.6rem; font-weight:800; color:white;">🛡️ Panel Familiar de <span id="papi-title-student-name" style="color:var(--primary);">Lara</span></h2>
-                        <p style="opacity:0.7; font-size:0.85rem;">Gestión de misiones y progreso formativo</p>
+                        <p style="opacity:0.7; font-size:0.85rem;">Seguimiento semanal del temario de 6.º, juegos y tareas recomendadas</p>
                     </div>
                     <button class="btn" style="padding:0.4rem 0.9rem; font-size:0.75rem; background:rgba(255,255,255,0.08);" onclick="app.lockPapi()">🔒 Salir del Modo Papi</button>
                 </div>
 
                 <!-- Pestañas Modo Papi -->
                 <div style="display:flex; gap:0.6rem; background:rgba(0,0,0,0.3); padding:0.3rem; border-radius:16px; width:fit-content;">
-                    <div class="segment active" id="tab-papi-ai" onclick="app.switchPapiTab('ai')">📚 Misiones</div>
-                    <div class="segment" id="tab-papi-diagnosis" onclick="app.switchPapiTab('diagnosis')">📊 Diagnóstico & Fallos</div>
+                    <div class="segment active" id="tab-papi-report" onclick="app.switchPapiTab('report')">📊 Informe semanal</div>
+                    <div class="segment" id="tab-papi-diagnosis" onclick="app.switchPapiTab('diagnosis')">🎯 Diagnóstico y Tareas</div>
                 </div>
 
-                <!-- Subsección 1: IA y Misiones para su hija -->
-                <div id="papi-sub-ai" style="display:flex; flex-direction:column; gap:1.5rem;">
-                    <!-- Clave de Gemini -->
-                    <!-- Lista de Misiones de la Alumna -->
-                    <div class="glass-card">
-                        <h3>📚 Misiones Creadas para esta Alumna</h3>
-                        <p style="opacity:0.7; font-size:0.85rem; margin-top:0.35rem;">Las misiones nuevas se crean y validan offline con <code>content_src/</code> + <code>node tools/build.js</code>.</p>
-                        <div id="papi-missions-list" style="display:flex; flex-direction:column; gap:0.5rem; margin-top:1rem;"></div>
-                    </div>
+                <!-- Subsección 1: Informe Semanal Familiar -->
+                <div id="papi-sub-report" style="display:flex; flex-direction:column; gap:1.5rem;">
+                    <div id="papi-weekly-report-box"></div>
                 </div>
 
-                <!-- Subsección 2: Diagnóstico y Fallos de su hija -->
+                <!-- Subsección 2: Diagnóstico, Examen de la Semana y Fallos -->
                 <div id="papi-sub-diagnosis" style="display:none; flex-direction:column; gap:1.5rem;">
                     <div class="glass-card">
-                        <h3 style="color:#fca5a5; margin-bottom:0.5rem;">🎯 Conceptos o Fallos para Reforzar Juntos</h3>
-                        <p style="opacity:0.7; font-size:0.85rem; margin-bottom:1rem;">Registro de operaciones matemáticas o preguntas falladas para repasar:</p>
+                        <h3 style="color:#fca5a5; margin-bottom:0.5rem;">🎯 Diagnóstico y Tareas para Reforzar</h3>
+                        <p style="opacity:0.7; font-size:0.85rem; margin-bottom:1rem;">Destaca temas para repasar en Inicio y revisa el detalle de simulacros, alertas y fallos:</p>
                         <div id="papi-fails-list" style="display:flex; flex-direction:column; gap:0.6rem;"></div>
                     </div>
                 </div>
@@ -1845,6 +1844,7 @@
     <script src="js/aventura/meta.js"></script>
     <script src="js/aventura/engine.js"></script>
     <script src="js/aventura/content.js"></script>
+    <script src="js/aventura/weekly_report.js"></script>
     <script src="js/explora/extra_stories.js"></script>
     <script src="js/explora/pack_01.js"></script>
     <script src="js/explora/pack_02.js"></script>
@@ -2616,6 +2616,43 @@
             },
 
             // --- MODO PAPI (CONTROL PARENTAL DE CADA ALUMNA) ---
+            buildCurrentWeeklyCtx() {
+                const studentName = this.cloudUser ? this.cloudUser.username : (this.data.active || 'Alumna');
+                const grade = (this.cloudUser && this.cloudUser.grade) || (this.curr && this.curr.grade) || '6.º de Primaria';
+                const streak = (this.cloudUser && this.cloudUser.streak_count) || (this.curr && this.curr.streak) || 0;
+                const adv = (this.curr && this.curr.adv) || (this.cloudUser && this.cloudUser.progress && this.cloudUser.progress.adv) || {};
+                const advMeta = window.Adv ? Adv.metaSt() : ((this.cloudUser && this.cloudUser.progress && this.cloudUser.progress.advMeta) || {});
+                const fails = (this.curr && Array.isArray(this.curr.fails)) ? this.curr.fails : [];
+                const metrics = window.Adv ? Adv.metricsSt() : ((this.cloudUser && this.cloudUser.metrics) || {});
+                const history = (this.curr && Array.isArray(this.curr.history)) ? this.curr.history : [];
+                const mastery = (this.curr && this.curr.mastery) ? this.curr.mastery : {};
+                return {
+                    studentName,
+                    grade,
+                    streak,
+                    progress: { adv, advMeta, fails },
+                    metrics,
+                    history,
+                    mastery
+                };
+            },
+
+            renderStatsWeeklyReport() {
+                const panel = document.getElementById('stats-weekly-report-panel');
+                if(!panel || !window.Adv || typeof Adv.renderWeeklyReportHtml !== 'function') return;
+                panel.innerHTML = Adv.renderWeeklyReportHtml(this.buildCurrentWeeklyCtx(), { reportKey: 'stats', canPractice: true });
+            },
+
+            toggleStatsWeeklyReport() {
+                const panel = document.getElementById('stats-weekly-report-panel');
+                const btn = document.getElementById('btn-toggle-stats-weekly');
+                if(!panel) return;
+                const willShow = panel.style.display === 'none' || !panel.style.display;
+                panel.style.display = willShow ? 'block' : 'none';
+                if(willShow) this.renderStatsWeeklyReport();
+                if(btn) btn.textContent = willShow ? '🔽 Ocultar Informe Semanal Familiar' : '📊 Ver Informe Semanal Familiar';
+            },
+
             renderPapi() {
                 const studentName = this.cloudUser ? this.cloudUser.username : (this.data.active || 'tu hija');
                 const sn = document.getElementById('papi-student-name'); if(sn) sn.textContent = studentName;
@@ -2626,19 +2663,30 @@
                 this.switchScreen('home', document.querySelector('[data-lucide="home"]').parentElement);
             },
 
+            renderPapiWeeklyReport() {
+                const box = document.getElementById('papi-weekly-report-box');
+                if(!box) return;
+                if(!window.Adv || typeof Adv.renderWeeklyReportHtml !== 'function') {
+                    box.innerHTML = '<p style="opacity:0.6;font-size:0.85rem;">Cargando informe semanal...</p>';
+                    return;
+                }
+                box.innerHTML = Adv.renderWeeklyReportHtml(this.buildCurrentWeeklyCtx(), { reportKey: 'papi', canPractice: true });
+            },
+
             switchPapiTab(tab) {
-                const ta = document.getElementById('tab-papi-ai');
+                const activeTab = tab === 'diagnosis' ? 'diagnosis' : 'report';
+                const tr = document.getElementById('tab-papi-report');
                 const td = document.getElementById('tab-papi-diagnosis');
-                if(ta) ta.classList.toggle('active', tab === 'ai');
-                if(td) td.classList.toggle('active', tab === 'diagnosis');
+                if(tr) tr.classList.toggle('active', activeTab === 'report');
+                if(td) td.classList.toggle('active', activeTab === 'diagnosis');
 
-                const sa = document.getElementById('papi-sub-ai');
+                const sr = document.getElementById('papi-sub-report');
                 const sd = document.getElementById('papi-sub-diagnosis');
-                if(sa) sa.style.display = tab === 'ai' ? 'flex' : 'none';
-                if(sd) sd.style.display = tab === 'diagnosis' ? 'flex' : 'none';
+                if(sr) sr.style.display = activeTab === 'report' ? 'flex' : 'none';
+                if(sd) sd.style.display = activeTab === 'diagnosis' ? 'flex' : 'none';
 
-                if(tab === 'ai') {
-                    this.renderPapiMissions();
+                if(activeTab === 'report') {
+                    this.renderPapiWeeklyReport();
                 } else {
                     this.renderPapiFails();
                 }
@@ -2912,6 +2960,27 @@
 
                 const sidSafe = this.esc(s.id);
                 const unameSafe = this.esc(s.username);
+                const weeklyAdminHtml = (!isStudentAdmin && window.Adv && typeof Adv.renderWeeklyReportHtml === 'function')
+                    ? Adv.renderWeeklyReportHtml({
+                        studentName: s.username,
+                        grade: s.grade || '6.º de Primaria',
+                        streak: Number(s.streak_count) || 0,
+                        progress: s.progress || {},
+                        metrics: s.metrics || {},
+                        history: (s.progress && s.progress.advMeta && Array.isArray(s.progress.advMeta.history))
+                            ? s.progress.advMeta.history
+                            : ((s.progress && Array.isArray(s.progress.history)) ? s.progress.history : []),
+                        mastery: (s.progress && s.progress.advMeta && s.progress.advMeta.mastery) ? s.progress.advMeta.mastery : {},
+                        usage
+                    }, { reportKey: 'admin_' + s.id, canPractice: false, isAdminPreview: true })
+                    : '';
+
+                const adminTabsHtml = !isStudentAdmin ? `
+                    <div style="display:flex; gap:0.6rem; background:rgba(0,0,0,0.3); padding:0.3rem; border-radius:16px; width:fit-content; margin-bottom:1.2rem;">
+                        <div class="segment active" id="tab-admin-weekly" onclick="app.switchAdminReportTab('weekly')">📊 Informe Semanal (Vista Familiar)</div>
+                        <div class="segment" id="tab-admin-diag" onclick="app.switchAdminReportTab('diag')">🔬 Diagnóstico Técnico</div>
+                    </div>` : '';
+
                 card.innerHTML = `
                     <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:1.2rem; margin-bottom:1.5rem; border-bottom:1px solid rgba(255,255,255,0.08); padding-bottom:1.5rem;">
                         <div style="display:flex; align-items:center; gap:1.2rem;">
@@ -2967,9 +3036,22 @@
                             <div style="font-size:1.1rem; font-weight:700; color:white; margin-top:0.4rem;">${this.esc(this.formatDateDMY(s.last_active_date, 'Hoy'))}</div>
                         </div>
                     </div>
-                    ${recBlock}
-                    ${reportHtml}
+                    ${adminTabsHtml}
+                    ${!isStudentAdmin ? `<div id="admin-weekly-panel" style="display:block;">${weeklyAdminHtml}</div>` : ''}
+                    <div id="admin-diag-panel" style="display:${isStudentAdmin ? 'block' : 'none'};">${recBlock}${reportHtml}</div>
                 `;
+            },
+
+            switchAdminReportTab(mode) {
+                const tw = document.getElementById('tab-admin-weekly');
+                const td = document.getElementById('tab-admin-diag');
+                const pw = document.getElementById('admin-weekly-panel');
+                const pd = document.getElementById('admin-diag-panel');
+                const showWeekly = mode !== 'diag';
+                if(tw) tw.classList.toggle('active', showWeekly);
+                if(td) td.classList.toggle('active', !showWeekly);
+                if(pw) pw.style.display = showWeekly ? 'block' : 'none';
+                if(pd) pd.style.display = showWeekly ? 'none' : 'block';
             },
 
             async adminPromptCreateUser() {
@@ -3287,10 +3369,8 @@
                 if(id==='stats') this.renderStats();
                 if(id==='lumi') this.renderLumiShop();
                 if(id==='papi') {
-                    this.switchPapiTab('ai');
                     this.renderPapi();
-                    this.renderPapiMissions();
-                    this.renderPapiFails();
+                    this.switchPapiTab('report');
                 }
                 if(id==='superadmin') this.setupAdminInterface();
             },
@@ -5621,6 +5701,8 @@
             },
             renderStats() {
                 if(window.Adv) Adv.renderTrophyAlbum();
+                const statsWeeklyPanel = document.getElementById('stats-weekly-report-panel');
+                if(statsWeeklyPanel && statsWeeklyPanel.style.display === 'block') this.renderStatsWeeklyReport();
                 const hist = this.curr.history || [];
                 
                 // --- 1. KPI CARDS CALCULATIONS ---
